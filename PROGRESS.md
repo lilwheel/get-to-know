@@ -120,6 +120,6 @@ Plan: `Getting to Know — Phase 7 Build Plan` (owner's copy). Evaluation and wo
 - [x] P7-1 — Schema, sources and validator (2026-11-29, commit 813afe4; 11 sources added, 0 dropped)
 - [x] P7-2 — Section and setup form (2026-11-29, commit d62e3ee; 10 sample cards)
 - [x] P7-3 — Cards, modes and timers (2026-11-29, commit 8c9bebd; four modes after the owner dropped 1-2-4-All)
-- [ ] P7-4 — Card bank
+- [x] P7-4 — Card bank (2026-11-29, commit 035f3ed; 300 cards, 75 per mode, every age band 74+ per mode)
 - [ ] P7-5 — Online and accessibility check
 - [ ] P7-6 — Final check and deploy
