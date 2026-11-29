@@ -117,7 +117,7 @@ Plan: `Getting to Know — Phase 6 Build Plan` (owner's copy). Evaluation and wo
 Plan: `Getting to Know — Phase 7 Build Plan` (owner's copy). Evaluation and working notes: `docs/PHASE7_EVALUATION.md`. One step at a time; wait for "continue" after each checkpoint.
 
 - [x] P7-0 — Evaluation (2026-11-29, no code changes)
-- [ ] P7-1 — Schema, sources and validator
+- [x] P7-1 — Schema, sources and validator (2026-11-29, commit 813afe4; 11 sources added, 0 dropped)
 - [ ] P7-2 — Section and setup form
 - [ ] P7-3 — Cards, modes and timers
 - [ ] P7-4 — Card bank
