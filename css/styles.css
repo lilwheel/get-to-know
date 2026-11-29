@@ -39,6 +39,11 @@
   /* A deeper apricot for Party mode with 18+ wording: as dark as it can be
      while ink text on it still meets AA (4.63 to 1) */
   --tangerine: #E8963F;
+  /* Sepia "old photo" shades of the three Friends pages, for We go way back.
+     Each keeps ink text at AA or better (6.8, 5.3 and 4.5 to 1). */
+  --sepia-butter: #E3C98C;
+  --sepia-apricot: #DBAA86;
+  --sepia-tangerine: #DD9757;
 
   /* Pressed shades: the same hue a little darker, for buttons being
      pushed. Each is as dark as it can be while ink text still meets AA. */
@@ -283,6 +288,36 @@
   --color-dialog-backdrop: var(--tangerine);
 }
 
+/* We go way back: each Friends page fades to its sepia "old photo" shade,
+   so every mix of switches still looks different. Set by js/app.js while
+   it's on (with Party mode and 18+ wording, or on its own). */
+[data-theme="friends-wayback"] {
+  --color-page: var(--sepia-butter);
+  --color-button-primary-background: var(--butter);
+  --color-button-primary-pressed: var(--butter-shade);
+  --color-accent: var(--apricot);
+  --color-switch-on: var(--apricot);
+  --color-dialog-backdrop: var(--sepia-butter);
+}
+
+[data-theme="friends-party-wayback"] {
+  --color-page: var(--sepia-apricot);
+  --color-button-primary-background: var(--butter);
+  --color-button-primary-pressed: var(--butter-shade);
+  --color-accent: var(--pollen);
+  --color-switch-on: var(--pollen);
+  --color-dialog-backdrop: var(--sepia-apricot);
+}
+
+[data-theme="friends-party-adult-wayback"] {
+  --color-page: var(--sepia-tangerine);
+  --color-button-primary-background: var(--butter);
+  --color-button-primary-pressed: var(--butter-shade);
+  --color-accent: var(--pollen);
+  --color-switch-on: var(--pollen);
+  --color-dialog-backdrop: var(--sepia-tangerine);
+}
+
 /* ==========================================================
    Base: reset and page defaults
    ========================================================== */
@@ -361,7 +396,10 @@ body[data-theme="dating"] .theme-backdrop[data-theme="dating"],
 body[data-theme="friends"] .theme-backdrop[data-theme="friends"],
 body[data-theme="friends-party"] .theme-backdrop[data-theme="friends-party"],
 body[data-theme="dating-adult"] .theme-backdrop[data-theme="dating-adult"],
-body[data-theme="friends-party-adult"] .theme-backdrop[data-theme="friends-party-adult"] {
+body[data-theme="friends-party-adult"] .theme-backdrop[data-theme="friends-party-adult"],
+body[data-theme="friends-wayback"] .theme-backdrop[data-theme="friends-wayback"],
+body[data-theme="friends-party-wayback"] .theme-backdrop[data-theme="friends-party-wayback"],
+body[data-theme="friends-party-adult-wayback"] .theme-backdrop[data-theme="friends-party-adult-wayback"] {
   opacity: 1;
 }
 
@@ -647,6 +685,17 @@ body[data-theme="friends-party-adult"] .theme-backdrop[data-theme="friends-party
 
 .card-toolbar.is-compact .level-indicator {
   min-width: 0;
+}
+
+/* Stacked: even as chips, three switches and the level don't fit on a phone,
+   so the switches take their own row and the level sits below on the right */
+.card-toolbar.is-stacked {
+  flex-wrap: wrap;
+  row-gap: var(--space-small);
+}
+
+.card-toolbar.is-stacked .level-controls {
+  margin-left: auto;
 }
 
 /* ==========================================================

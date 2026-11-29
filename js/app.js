@@ -289,7 +289,11 @@ function isToggleOnHere(toggleName) {
 
 // What the shuffler needs to know about the switches when dealing.
 function dealOptions() {
-  return { includeAdult: isToggleOnHere('adult'), partyMode: isToggleOnHere('party') };
+  return {
+    includeAdult: isToggleOnHere('adult'),
+    partyMode: isToggleOnHere('party'),
+    wayBack: isToggleOnHere('wayBack'),
+  };
 }
 
 // True if a switch can be changed right now. A switch that requires another
@@ -357,12 +361,15 @@ function setToggle(toggleName, isOn) {
 
 // The theme for the open section: its own, or the theme of the last switch
 // in its list that is on and has one (Party mode 'friends-party', then
-// 18+ wording 'friends-party-adult'; Dating's 18+ 'dating-adult').
+// 18+ wording 'friends-party-adult'; Dating's 18+ 'dating-adult'). A switch
+// with a themeModifier that is on adds it to the end ('friends-wayback',
+// 'friends-party-wayback', 'friends-party-adult-wayback').
 function currentThemeName() {
-  const switchThemes = currentToggleNames()
-    .filter((toggleName) => isToggleOnHere(toggleName) && CONFIG.toggles[toggleName].themeWhenOn)
-    .map((toggleName) => CONFIG.toggles[toggleName].themeWhenOn);
-  return switchThemes.length > 0 ? switchThemes[switchThemes.length - 1] : session.section;
+  const onHere = currentToggleNames().filter(isToggleOnHere).map((toggleName) => CONFIG.toggles[toggleName]);
+  const switchThemes = onHere.filter((toggle) => toggle.themeWhenOn).map((toggle) => toggle.themeWhenOn);
+  const baseTheme = switchThemes.length > 0 ? switchThemes[switchThemes.length - 1] : session.section;
+  const modifiers = onHere.filter((toggle) => toggle.themeModifier).map((toggle) => toggle.themeModifier);
+  return [baseTheme, ...modifiers].join('-');
 }
 
 // Read every switch's choice saved earlier in this tab. A switch whose
@@ -412,12 +419,15 @@ function updateToggleStates() {
 
 // Show the toolbar above the card with full words if the switches and the
 // level fit on one line, or as chips (short labels, − and +) if they don't.
-// Runs when the labels change and whenever the toolbar changes width.
+// If even the chips don't fit (three switches on a phone), the switches get
+// a row of their own above the level. Runs when the labels change and
+// whenever the toolbar changes width.
 function fitCardToolbar() {
   const toolbar = elements.cardToolbar;
-  toolbar.classList.remove('is-compact');
-  const doesNotFit = toolbar.scrollWidth > toolbar.clientWidth;
-  toolbar.classList.toggle('is-compact', doesNotFit);
+  const doesNotFit = () => toolbar.scrollWidth > toolbar.clientWidth;
+  toolbar.classList.remove('is-compact', 'is-stacked');
+  toolbar.classList.toggle('is-compact', doesNotFit());
+  toolbar.classList.toggle('is-stacked', doesNotFit());
 }
 
 // Reopen the section so no card with this flag (e.g. 18+) is showing, lined

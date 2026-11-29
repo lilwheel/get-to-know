@@ -4,17 +4,21 @@
 //   general - normal cards
 //   adult   - 18+ cards, mixed in at a fixed rate when the 18+ switch is on
 //   party   - Party mode cards, dealt instead of general ones when Party mode is on
-//   nostalgic - "We go way back" cards (Friends); kept out of normal dealing
+//   nostalgic - "We go way back" cards (Friends), mixed in at a fixed rate
+//               when that switch is on
 // Cards are dealt without repeats. When a general or party pool runs out
 // it is reshuffled, and the card just shown is kept from coming straight
-// back. An 18+ pool is never reshuffled: once its cards are used up, that
-// level deals normal cards only, until Reset. Cards already seen (saved
-// from an earlier visit) start outside their pool. Each kind only works in
-// the section whose toggle it belongs to (see sectionHasToggle in config.js).
+// back. An 18+ or nostalgic pool is never reshuffled: once its cards are
+// used up, that level deals normal cards only, until Reset. Cards already
+// seen (saved from an earlier visit) start outside their pool. Each kind
+// only works in the section whose toggle it belongs to (see
+// sectionHasToggle in config.js).
 //
-// 18+ rate: at a level listed in CONFIG.toggles.adult.oneInEveryByLevel
-// (say 1 in 3), cards are dealt in blocks of 3 with exactly one 18+ card
-// in a random spot in each block. See "The 18+ rate" below.
+// Mixed-in rate: at a level listed in the switch's oneInEveryByLevel in
+// CONFIG (say 1 in 3), cards are dealt in blocks of 3 with exactly one
+// 18+ (or nostalgic) card in a random spot in each block. The other cards
+// come from the main pool: general, or party in Party mode. See "Mixed-in
+// cards" below.
 // ==========================================================
 
 import { CONFIG, sectionHasToggle } from './config.js';
@@ -25,7 +29,7 @@ import { debugLog } from './debug.js';
 // ----------------------------------------------------------
 
 // Build a shuffler over all questions. seenIds lists cards already shown.
-// Dealing takes `options`: { includeAdult, partyMode }, both true or false.
+// Dealing takes `options`: { includeAdult, partyMode, wayBack }, each true or false.
 export function createShuffler(questions, seenIds = []) {
   const state = {
     questionsByPool: groupByPool(questions),
@@ -34,8 +38,8 @@ export function createShuffler(questions, seenIds = []) {
     dealtButNotShownIds: new Set(),
     lastShownIdByPool: new Map(),
     pools: new Map(),
-    // One 18+ rate plan per section and level, created when first needed.
-    adultPlans: new Map(),
+    // One mixed-in rate plan per kind, section and level, created when first needed.
+    mixPlans: new Map(),
   };
   seenIds.filter((id) => state.questionsById.has(id)).forEach((id) => state.seenIds.add(id));
   fillAllPools(state);
@@ -62,17 +66,23 @@ function poolKey(section, level, kind) {
   return `${section}-${level}-${kind}`;
 }
 
+// The kind of pool a question belongs to.
+function kindOf(question) {
+  if (question.adult === true) {
+    return 'adult';
+  }
+  if (question.party === true) {
+    return 'party';
+  }
+  if (question.nostalgic === true) {
+    return 'nostalgic';
+  }
+  return 'general';
+}
+
 // The name of the pool a question belongs to.
 function poolKeyOf(question) {
-  let kind = 'general';
-  if (question.adult === true) {
-    kind = 'adult';
-  } else if (question.party === true) {
-    kind = 'party';
-  } else if (question.nostalgic === true) {
-    kind = 'nostalgic';
-  }
-  return poolKey(question.section, question.level, kind);
+  return poolKey(question.section, question.level, kindOf(question));
 }
 
 // Index every question by its pool once, so dealing never scans the whole bank.
@@ -110,18 +120,20 @@ function shuffle(list) {
 // Dealing
 // ----------------------------------------------------------
 
-// Take the next card for a section and level. If this spot in the current
-// 18+ block is the 18+ one and an 18+ card is left, deal that; otherwise
-// deal from the main pool (general, or party in Party mode), reshuffling it
-// first if it has run out. Returns null only if there are no cards at all.
+// Take the next card for a section and level. If a mixed-in kind (18+ or
+// nostalgic) is on here and this spot in its current block is its spot,
+// deal one of its cards if any are left; otherwise deal from the main pool
+// (general, or party in Party mode), reshuffling it first if it has run
+// out. Returns null only if there are no cards at all.
 function dealNext(state, section, level, options) {
-  const adultPlan = isAdultRateActive(section, level, options) ? getAdultPlan(state, section, level) : null;
-  const wantsAdult = adultPlan !== null && takeNextSlot(adultPlan);
-  const adultPool = adultPoolOf(state, section, level);
+  const mixKind = activeMixKind(section, level, options);
+  const plan = mixKind === null ? null : getMixPlan(state, mixKind, section, level);
+  const wantsMixed = plan !== null && takeNextSlot(plan);
+  const mixPool = mixKind === null ? [] : poolOf(state, section, level, mixKind);
 
   let question;
-  if (wantsAdult && adultPool.length > 0) {
-    question = adultPool.pop();
+  if (wantsMixed && mixPool.length > 0) {
+    question = mixPool.pop();
   } else {
     question = dealFromMainPool(state, section, level, options);
   }
@@ -129,8 +141,8 @@ function dealNext(state, section, level, options) {
     return null;
   }
   state.dealtButNotShownIds.add(question.id);
-  if (adultPlan !== null) {
-    recordPlannedDeal(adultPlan, question, section, level);
+  if (plan !== null) {
+    recordPlannedDeal(plan, question, section, level);
   }
   return question;
 }
@@ -147,9 +159,9 @@ function dealFromMainPool(state, section, level, options) {
   return state.pools.get(key).pop();
 }
 
-// The 18+ cards left to deal at a section and level (empty if there are none).
-function adultPoolOf(state, section, level) {
-  return state.pools.get(poolKey(section, level, 'adult')) || [];
+// The cards of one kind left to deal at a section and level (empty if there are none).
+function poolOf(state, section, level, kind) {
+  return state.pools.get(poolKey(section, level, kind)) || [];
 }
 
 // True if a pool has any cards at all (seen or not).
@@ -170,86 +182,101 @@ function mainPoolKey(state, section, level, options) {
 }
 
 // How many cards are left to deal for a section and level before a
-// reshuffle (used in debug logs), counting 18+ cards when they're on.
+// reshuffle (used in debug logs), counting mixed-in cards when they're on.
 function cardsLeft(state, section, level, options) {
   const mainKey = mainPoolKey(state, section, level, options);
   let total = mainKey === null ? 0 : state.pools.get(mainKey).length;
-  if (isAdultRateActive(section, level, options)) {
-    total += adultPoolOf(state, section, level).length;
+  const mixKind = activeMixKind(section, level, options);
+  if (mixKind !== null) {
+    total += poolOf(state, section, level, mixKind).length;
   }
   return total;
 }
 
 // ----------------------------------------------------------
-// The 18+ rate
-// A plan per section and level counts the cards dealt there while 18+ is
-// on, and picks one random spot per block for the 18+ card. A card that is
-// put back (lined up but never shown) comes off the count, so changing
-// level or flipping a switch doesn't throw the rate off.
+// Mixed-in cards (18+ in Dating, nostalgic in Friends)
+// A plan per kind, section and level counts the cards dealt there while
+// the switch is on, and picks one random spot per block for the mixed-in
+// card. A card that is put back (lined up but never shown) comes off the
+// count, so changing level or flipping a switch doesn't throw the rate off.
 // ----------------------------------------------------------
 
-// True if 18+ cards should be mixed in here: the switch is on, this is the
-// 18+ section, and this level has a rate in CONFIG.
-function isAdultRateActive(section, level, options) {
-  const rate = CONFIG.toggles.adult.oneInEveryByLevel[level];
-  return options.includeAdult === true && sectionHasToggle(section, 'adult') && rate > 0;
+// Each mixed-in kind: its switch in CONFIG.toggles, the dealing option that
+// says it's on, and the debug log name and count labels.
+const MIX_KINDS = {
+  adult: { toggle: 'adult', option: 'includeAdult', logName: '18+ rate', mixedLabel: 'adult', otherLabel: 'regular' },
+  nostalgic: { toggle: 'wayBack', option: 'wayBack', logName: 'Way back mix', mixedLabel: 'nostalgic', otherLabel: 'normal' },
+};
+
+// The kind mixed in here, or null: its switch is on, this is the switch's
+// section, and this level has a rate in CONFIG. The kinds live in different
+// sections, so at most one is ever active.
+function activeMixKind(section, level, options) {
+  const kind = Object.keys(MIX_KINDS).find((name) => {
+    const { toggle, option } = MIX_KINDS[name];
+    const rate = CONFIG.toggles[toggle].oneInEveryByLevel[level];
+    return options[option] === true && sectionHasToggle(section, toggle) && rate > 0;
+  });
+  return kind === undefined ? null : kind;
 }
 
-// The name of the 18+ plan for a section and level, e.g. "dating-3".
-function adultPlanKey(section, level) {
-  return `${section}-${level}`;
+// The name of a plan, e.g. "adult-dating-3" or "nostalgic-friends-1".
+function mixPlanKey(kind, section, level) {
+  return `${kind}-${section}-${level}`;
 }
 
-// The plan for a section and level, made the first time it's needed.
-function getAdultPlan(state, section, level) {
-  const key = adultPlanKey(section, level);
-  if (!state.adultPlans.has(key)) {
-    state.adultPlans.set(key, {
-      blockSize: CONFIG.toggles.adult.oneInEveryByLevel[level],
+// The plan for a kind, section and level, made the first time it's needed.
+function getMixPlan(state, kind, section, level) {
+  const key = mixPlanKey(kind, section, level);
+  if (!state.mixPlans.has(key)) {
+    state.mixPlans.set(key, {
+      kind,
+      blockSize: CONFIG.toggles[MIX_KINDS[kind].toggle].oneInEveryByLevel[level],
       dealtCount: 0,           // cards dealt here so far (minus any put back)
-      adultSpotByBlock: [],    // for each block, which spot (0 to blockSize - 1) is 18+
+      mixedSpotByBlock: [],    // for each block, which spot (0 to blockSize - 1) is mixed in
       plannedIds: new Set(),   // cards dealt under this plan and not yet put back
-      adultDealt: 0,
-      regularDealt: 0,
+      mixedDealt: 0,
+      otherDealt: 0,
     });
   }
-  return state.adultPlans.get(key);
+  return state.mixPlans.get(key);
 }
 
-// Move to the next spot in the plan and say whether it's the 18+ spot.
+// Move to the next spot in the plan and say whether it's the mixed-in spot.
 function takeNextSlot(plan) {
   const blockIndex = Math.floor(plan.dealtCount / plan.blockSize);
-  if (plan.adultSpotByBlock[blockIndex] === undefined) {
-    plan.adultSpotByBlock[blockIndex] = Math.floor(Math.random() * plan.blockSize);
+  if (plan.mixedSpotByBlock[blockIndex] === undefined) {
+    plan.mixedSpotByBlock[blockIndex] = Math.floor(Math.random() * plan.blockSize);
   }
   const spotInBlock = plan.dealtCount % plan.blockSize;
   plan.dealtCount += 1;
-  return spotInBlock === plan.adultSpotByBlock[blockIndex];
+  return spotInBlock === plan.mixedSpotByBlock[blockIndex];
 }
 
 // Count a card dealt under a plan, and log the running totals.
 function recordPlannedDeal(plan, question, section, level) {
   plan.plannedIds.add(question.id);
-  if (question.adult === true) {
-    plan.adultDealt += 1;
+  if (kindOf(question) === plan.kind) {
+    plan.mixedDealt += 1;
   } else {
-    plan.regularDealt += 1;
+    plan.otherDealt += 1;
   }
-  debugLog('18+ rate', { section, level, adult: plan.adultDealt, regular: plan.regularDealt });
+  const { logName, mixedLabel, otherLabel } = MIX_KINDS[plan.kind];
+  debugLog(logName, { section, level, [mixedLabel]: plan.mixedDealt, [otherLabel]: plan.otherDealt });
 }
 
 // Undo the count for a card that was put back, so the plan steps back one spot.
 function unrecordPlannedDeal(state, question) {
-  const plan = state.adultPlans.get(adultPlanKey(question.section, question.level));
-  if (plan === undefined || !plan.plannedIds.has(question.id)) {
-    return;
-  }
-  plan.plannedIds.delete(question.id);
-  plan.dealtCount -= 1;
-  if (question.adult === true) {
-    plan.adultDealt -= 1;
-  } else {
-    plan.regularDealt -= 1;
+  for (const plan of state.mixPlans.values()) {
+    if (plan.plannedIds.has(question.id)) {
+      plan.plannedIds.delete(question.id);
+      plan.dealtCount -= 1;
+      if (kindOf(question) === plan.kind) {
+        plan.mixedDealt -= 1;
+      } else {
+        plan.otherDealt -= 1;
+      }
+    }
   }
 }
 
@@ -319,6 +346,6 @@ function resetAll(state) {
   state.seenIds.clear();
   state.dealtButNotShownIds.clear();
   state.lastShownIdByPool.clear();
-  state.adultPlans.clear();
+  state.mixPlans.clear();
   fillAllPools(state);
 }

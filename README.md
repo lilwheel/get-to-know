@@ -57,7 +57,7 @@ Nothing needs installing apart from Python 3, which is used only for the local s
 | Screen | What's on it |
 | --- | --- |
 | Start screen | Title, one button per section (built from `CONFIG.sections`), and "Reset seen cards". |
-| Card screen | A header with Home on the left, the section name in the middle and Save (the floppy disk) on the right; a toolbar just above the card with the section's gated switches on the left (18+ in Dating; Party mode and 18+ wording in Friends & Teammates) and Go Shallower / three level flowers / Go Deeper on the right; the card stack; and Back / Next at the bottom. |
+| Card screen | A header with Home on the left, the section name in the middle and Save (the floppy disk) on the right; a toolbar just above the card with the section's gated switches on the left (18+ in Dating; Party mode, 18+ wording and We go way back in Friends & Teammates) and Go Shallower / three level flowers / Go Deeper on the right; the card stack; and Back / Next at the bottom. |
 
 Only one screen shows at a time. A third element, the error message, replaces both if the data can't load.
 
@@ -111,15 +111,16 @@ app.js    handleCardShown()  marks it seen, saves progress, reads it to screen
 - The card on screen stays. The two cards behind it are swapped for cards from the new level (`refreshUpcoming`), so the change applies from the next card.
 - If a card is mid-animation, the swap waits until the animation finishes.
 
-### Gated switches: 18+ (Dating), Party mode and 18+ wording (Friends & Teammates)
+### Gated switches: 18+ (Dating), Party mode, 18+ wording and We go way back (Friends & Teammates)
 
-All three switches are the same shared code, set up in `CONFIG.toggles`. Each section lists its switches in `CONFIG.sections` (`toggles: ['adult']`, `['party', 'adultWording']` or `[]`), and `js/app.js` builds one switch per entry from the `#switch-template` in `index.html`.
+All four switches are the same shared code, set up in `CONFIG.toggles`. Each section lists its switches in `CONFIG.sections` (`toggles: ['adult']`, `['party', 'adultWording', 'wayBack']` or `[]`), and `js/app.js` builds one switch per entry from the `#switch-template` in `index.html`.
 
 - Off by default. Turning one on opens a dialog, and only **Confirm** turns it on. Cancel or Escape leaves it off. Turning one off never asks.
   - 18+: "Both of you confirm you are 18 or older."
   - Party mode: a short rules screen. Everyone playing is of legal drinking age; any sip can be non-alcoholic, and no one is forced to drink alcohol; no one has to answer questions or do dares they're not comfortable with; look after each other.
   - 18+ wording: a rules screen too. Everyone playing confirms they are 18 or older; any drink can be non-alcoholic, and no one is forced to drink alcohol; no one has to answer questions or do dares they're not comfortable with; look after each other.
-- **Every switch changes the background while it's on** (`themeWhenOn`): 18+ turns Dating rose (`dating-adult`), Party mode turns Friends apricot (`friends-party`), and 18+ wording on top of Party mode deepens it to tangerine (`friends-party-adult`). With several on, the last one in the section's list wins.
+  - We go way back: "For friends with history. Expect old memories, catch-ups and a few deep cuts. Skip anything you'd rather not answer."
+- **Every switch changes the background while it's on** (`themeWhenOn`): 18+ turns Dating rose (`dating-adult`), Party mode turns Friends apricot (`friends-party`), and 18+ wording on top of Party mode deepens it to tangerine (`friends-party-adult`). With several on, the last one in the section's list wins. We go way back has a `themeModifier` instead: it turns whichever Friends theme is showing to its sepia "old photo" shade (`friends-wayback`, `friends-party-wayback`, `friends-party-adult-wayback`), so every mix of switches looks different.
 - **18+ wording** (`adultWording`) shows Party cards' Classic wording (`text_classic`: "drink" instead of "take a sip", no "harmless", no in-card "or passes"). It has no cards of its own (`cardFlag: null`).
   - It `requires` Party mode: until Party mode is on it is shown dashed and can't be changed (its tooltip says "Turn on Party mode first"), and turning Party mode off turns it off too.
   - Like the other switches, a change applies from the next card. Gentle wording is the default in every new tab.
@@ -131,6 +132,11 @@ All three switches are the same shared code, set up in `CONFIG.toggles`. Each se
   - 18+ cards never repeat. Their pool is not reshuffled: once every 18+ card at a level has been shown, that level deals normal cards only, until "Reset seen cards".
   - If a card is lined up but never shown (after a level change, say), it comes off the count, so the rate holds.
   - Turning it off reopens the section, so no 18+ card stays on screen, waits behind the top card, or can be reached with Back.
+- **We go way back** (`wayBack`, short label "BFF"), for groups who have known each other a long time:
+  - Nostalgic cards (`"nostalgic": true`, 150 of them: 60 / 50 / 40 across levels 1–3) are mixed in exactly like 18+ cards: 1 in every 2 cards at every level (`oneInEveryByLevel` in `CONFIG.toggles.wayBack`), in blocks of 2 with the nostalgic card in a random spot. The shuffler uses one shared "mixed-in" plan for both kinds (`MIX_KINDS` in `js/shuffler.js`).
+  - The other half is whatever would normally be dealt: normal Friends cards, or Party cards (in the chosen wording) when Party mode is on. Nostalgic cards have one wording only.
+  - Nostalgic cards never repeat. When a level's run out, that level carries on with normal cards until "Reset seen cards".
+  - Turning it off doesn't reopen the section (`turnOffClearsVisit: false`): nostalgic cards are friendly cards, so new swipes simply stop including them.
 - **Party mode:**
   - Party cards (`"party": true`) sit in their own pools, which *replace* the normal cards at the same level. If a level has no Party cards, normal cards are used.
   - Party cards show a small **PARTY** badge in the corner, and screen readers hear "Party." first.
@@ -204,7 +210,7 @@ Add `?debug=1` to the address, open the browser's developer tools (F12, or Cmd+O
 | Log message | When | What the details mean |
 | --- | --- | --- |
 | `Restoring place` | Startup | The saved place: `screen`, `section`, `level`, `currentCardId`. `null` means nothing was saved. |
-| `Theme applied` | Every screen change, and whenever a switch changes | `theme`: `neutral`, `icebreaker`, `dating`, `dating-adult`, `friends`, `friends-party` or `friends-party-adult`. |
+| `Theme applied` | Every screen change, and whenever a switch changes | `theme`: `neutral`, `icebreaker`, `dating`, `dating-adult`, `friends`, `friends-party` or `friends-party-adult`, or a Friends theme ending in `-wayback`. |
 | `Card shown` | Every time a card settles on top | `section`, `level`, `cardId`, `party` (true for a Party mode card), and `cardsLeftInPool`: cards left to deal at this level before a reshuffle. |
 | `Card passed` | Pass pressed (Friends & Teammates) | `cardId` of the card that was passed. |
 | `Card saved` | Save pressed | `cardId`, `fileName` and `result`: `downloaded`, `shared`, `cancelled` (share sheet closed) or `preview` (the fallback). |
@@ -214,6 +220,7 @@ Add `?debug=1` to the address, open the browser's developer tools (F12, or Cmd+O
 | `Pool reshuffled` | A pool ran out | `pool` (for example `dating-2-general` or `dating-2-adult`) and how many `cards` it now holds. |
 | `Toggle changed` | A gated switch changed | `toggle` (`adult`, `party` or `adultWording`) and `on` (true or false). |
 | `18+ rate` | Every card dealt in Dating levels 2–3 while 18+ is on | Running totals for that level: `adult` and `regular` cards dealt. They include the two cards waiting behind the top card, so they run two ahead of what you've seen. |
+| `Way back mix` | Every card dealt in Friends while We go way back is on | Running totals for that level: `nostalgic` and `normal` cards dealt (normal includes Party cards in Party mode). Like `18+ rate`, they run two ahead of what you've seen. |
 | `Progress reset` | After Reset is confirmed | — |
 | `Could not read / save / clear saved progress` | Storage is blocked or full | The storage `key`. The app keeps working, but won't remember your place. |
 
@@ -244,7 +251,7 @@ In developer tools, go to **Application** (Chrome) or **Storage** (Firefox), the
 | Problem area | Start here |
 | --- | --- |
 | Which card comes next, repeats, 18+ and Party mode | `js/shuffler.js`: `dealNext`, `mainPoolKey`, `reshufflePool`; `js/app.js`: `dealOptions`, `isToggleOnHere` |
-| How often 18+ cards appear | `js/shuffler.js`, "The 18+ rate" section: `takeNextSlot`, `recordPlannedDeal`, `unrecordPlannedDeal` |
+| How often 18+ or nostalgic cards appear | `js/shuffler.js`, "Mixed-in cards" section: `MIX_KINDS`, `activeMixKind`, `takeNextSlot`, `recordPlannedDeal`, `unrecordPlannedDeal` |
 | What Back shows, or where a reload resumes | `js/app.js`: `getCardAt`, `forgetCardsAfter`, `openSection`, `findResumableQuestion` |
 | Card animations, cards stacking up, Back/Next timing | `js/cards.js`: `showNext`, `showPrevious`, `waitForTransition` |
 | Drag and flick behaviour | `js/swipe.js`: `handlePointerUp`, `getSwipeDirection` |
@@ -427,7 +434,7 @@ A pastel flower field drawn in a comics/manga style (Phase 3; the plan, `PHASE3_
 - **Hard shadows:** a 4 px offset shadow with no blur, like a printed comic. A pressed button moves 2 px towards its shadow and turns its darker shade.
 - **Manga details:** cards are panels with 14 px corners, the footnote is a cream caption box, DARE and PARTY are starburst stickers, and the level indicator is three small flowers. The next card gives one short "pop" when the top card leaves (off for reduced motion).
 - **Short cards:** each card is a CSS size container (`container: card / size`). When a card is under 480 px tall (small phones such as a 375 × 667 screen), the stickers, text, gaps and footnote tighten so nothing spills out. On Party questions the text starts below the PARTY sticker. Checked with the longest card and fact pairs at 375 × 667, 375 × 812 and 820 × 1180.
-- **Card toolbar:** the row above the card is exactly as wide as the card. If the switch and the level controls don't fit on one line with full words, `fitCardToolbar()` in `js/app.js` adds `.is-compact`: the switch shows its `shortLabel` ("18+", "Party") and the level buttons show − and +, while screen readers still hear the full words. The card's height shrinks to the space left (`flex: 0 1 var(--card-max-height)`), so projector-like screens (1280 × 720, 1024 × 600) keep the whole card and its controls on screen. Every button is at least 44 px tall.
+- **Card toolbar:** the row above the card is exactly as wide as the card. If the switch and the level controls don't fit on one line with full words, `fitCardToolbar()` in `js/app.js` adds `.is-compact`: the switch shows its `shortLabel` ("18+", "Party", "BFF") and the level buttons show − and +, while screen readers still hear the full words. If even that doesn't fit (three switches on a phone), it also adds `.is-stacked`: the switches take their own row and the level sits below on the right. The card's height shrinks to the space left (`flex: 0 1 var(--card-max-height)`), so projector-like screens (1280 × 720, 1024 × 600) keep the whole card and its controls on screen. Every button is at least 44 px tall.
 - **Fonts:** Zen Maru Gothic (500 and 700) for questions and body text, Mochiy Pop One for headings, section buttons and stickers. Both are self-hosted in `fonts/`.
 - **Text is always `--ink`**, never a pastel on a pastel.
 
@@ -453,6 +460,7 @@ Every colour, outline, shadow, radius and timing lives in one **Theme tokens** b
 | `--apricot` | #F2A262 | Friends accent (DARE sticker, switch); Party mode page |
 | `--pollen` | #E8AD29 | Reached level flowers; Party mode accent (stickers, switch) |
 | `--tangerine` | #E8963F | Party mode with 18+ wording: page |
+| `--sepia-butter`, `--sepia-apricot`, `--sepia-tangerine` | #E3C98C, #DBAA86, #DD9757 | We go way back: the "old photo" shade of each Friends page (ink text 6.8, 5.3 and 4.5 to 1) |
 | `--leaf-shade`, `--coral-shade`, `--butter-shade` | #95AF71, #ED8B82, #F3C12C | Pressed primary buttons (Party mode uses butter). Each is as dark as it can be while ink text still meets AA |
 
 **Roles** (`--color-*`) say what each colour is for: `page`, `text`, `card-background`, `outline`, `shadow`, `button-background` / `-pressed`, `button-primary-background` / `-pressed`, `accent`, `level-dot-filled`, `switch-off` / `-on` / `-knob`, `focus-ring`, `dialog-backdrop`, `caption-background`, `error-background` / `-text`.
@@ -470,6 +478,9 @@ Every colour, outline, shadow, radius and timing lives in one **Theme tokens** b
 | Friends | `--butter-light` | `--butter` | `--apricot` |
 | Friends, Party mode | `--apricot` | `--butter` | `--pollen`: a starburst PARTY sticker |
 | Friends, Party mode + 18+ wording | `--tangerine` | `--butter` | `--pollen` |
+| Friends, We go way back | `--sepia-butter` | `--butter` | `--apricot` |
+| Friends, Party mode + We go way back | `--sepia-apricot` | `--butter` | `--pollen` |
+| Friends, Party mode + 18+ wording + We go way back | `--sepia-tangerine` | `--butter` | `--pollen` |
 
 Each switch has a theme of its own while it's on (`themeWhenOn` in `CONFIG.toggles`): `dating-adult` (rose), `friends-party` (apricot) and `friends-party-adult` (tangerine). Switching section fades the content out, swaps the theme while nothing is visible, then fades it back in, while the solid page colour cross-fades over 200 ms. Only opacity and transform ever animate.
 
@@ -496,6 +507,7 @@ Everything stays in the browser on the device. Nothing is sent anywhere.
 | `getting-to-know.include-adult` | sessionStorage | `true` if the 18+ switch is on | Closing the tab |
 | `getting-to-know.party-mode` | sessionStorage | `true` if Party mode is on | Closing the tab |
 | `getting-to-know.adult-wording` | sessionStorage | `true` if 18+ wording is on (only while Party mode is on) | Closing the tab, or turning Party mode off |
+| `getting-to-know.way-back` | sessionStorage | `true` if We go way back is on | Closing the tab |
 
 The keys keep the original "getting-to-know" prefix. Renaming them would make returning visitors lose their place.
 
@@ -515,7 +527,8 @@ If saved data is unreadable (edited by hand, or from an old version), `loadPlace
 | `cardLabels` | Dare, Whole table, Pass, Party, 18+ | Words shown on cards. |
 | `levelNames` | Light, Personal, Deep | Level names shown under the dots. |
 | `lowestLevel`, `deepestLevel` | 1, 3 | Level limits. |
-| `toggles` | adult, party, adultWording | The gated switches: label, short label for the compact toolbar (`shortLabel`), which card field they gate (`cardFlag`), sessionStorage key, the confirm dialog's heading, message and button, whether turning off reopens the section, `themeWhenOn` (the theme used while it's on) and, for 18+ wording, `requires: 'party'`. |
+| `toggles` | adult, party, adultWording, wayBack | The gated switches: label, short label for the compact toolbar (`shortLabel`), which card field they gate (`cardFlag`), sessionStorage key, the confirm dialog's heading, message and button, whether turning off reopens the section, `themeWhenOn` (the theme used while it's on) or `themeModifier` (We go way back's `wayback`), and, for 18+ wording, `requires: 'party'`. |
+| `toggles.wayBack.oneInEveryByLevel` | `{ 1: 2, 2: 2, 3: 2 }` | The nostalgic mix: 1 in every 2 cards at every level while We go way back is on. |
 | `toggles.adult.oneInEveryByLevel` | `{ 2: 5, 3: 3 }` | The fixed 18+ rate per level: 1 in every 5 cards at Level 2, 1 in every 3 at Level 3. Levels not listed get no 18+ cards. |
 | `storageKeys` | see [Saved data](#7-saved-data) | Names of the saved progress values (localStorage). |
 | `maxCardsInPage` | 3 | Cards in the page at once. The CSS styles one `data-depth` per card, so change both together. |
@@ -569,7 +582,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.2`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.3`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 

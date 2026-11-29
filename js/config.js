@@ -40,7 +40,7 @@ export const CONFIG = {
       name: 'Friends & Teammates',
       hint: 'Questions for the Whole Table',
       hasPassButton: true,
-      toggles: ['party', 'adultWording'],
+      toggles: ['party', 'adultWording', 'wayBack'],
     },
     dating: {
       name: 'Dating',
@@ -64,6 +64,10 @@ export const CONFIG = {
   //                       just resume from the next swipe
   //   themeWhenOn:        (optional) a theme the page switches to while it's on. With
   //                       several switches on, the last one in the section's list wins.
+  //   themeModifier:      (optional) added to whatever theme is showing while it's on,
+  //                       e.g. 'wayback' turns 'friends-party' into 'friends-party-wayback'
+  //   oneInEveryByLevel:  (optional, switches with cards that mix in) how often its
+  //                       cards come up at each level; see js/shuffler.js
   //   requires:           (optional) another switch that must be on before this one
   //                       can be changed; turning that one off turns this one off too
   toggles: {
@@ -125,6 +129,27 @@ export const CONFIG = {
       turnOffClearsVisit: false,
       requires: 'party',
       themeWhenOn: 'friends-party-adult',
+    },
+    // For groups who've known each other a long time: about half the cards
+    // become nostalgic ones (data/questions.json "nostalgic": true). Works with
+    // Party mode: the other half are then Party cards, in the chosen wording.
+    wayBack: {
+      label: 'We go way back',
+      shortLabel: 'BFF',
+      cardFlag: 'nostalgic',
+      storageKey: 'getting-to-know.way-back',
+      confirm: {
+        heading: 'We go way back',
+        message: "For friends with history. Expect old memories, catch-ups and a few deep cuts. Skip anything you'd rather not answer.",
+        confirmLabel: 'Confirm',
+      },
+      turnOffClearsVisit: false,
+      // While it's on, every Friends theme turns to its sepia "old photo" shade
+      // (friends-wayback, friends-party-wayback, friends-party-adult-wayback).
+      themeModifier: 'wayback',
+      // One nostalgic card in every 2 at each level, in a random spot per block
+      // of 2. When a level's nostalgic cards run out, normal cards carry on.
+      oneInEveryByLevel: { 1: 2, 2: 2, 3: 2 },
     },
   },
 
