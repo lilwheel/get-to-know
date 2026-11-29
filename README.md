@@ -5,7 +5,7 @@
 Swipeable question cards for getting to know each other. There are four sections:
 
 - **Icebreaker:** first dates and people who have just met.
-- **Large Groups:** warm-ups for a whole room (classes, lectures, youth groups, training), ages 12 and up. A setup form picks the group size, audience age, online or in the room, and the modes (Think & Pop, Pair Share, 1-2-4-All, Mix & Mingle, Move). Always clean: no switches. In progress (Phase 7): 10 sample cards for now.
+- **Large Groups:** warm-ups for a whole room (classes, lectures, youth groups, training), ages 12 and up. A setup form (with a Home button) picks the group size, audience age, online or in the room, and the modes (Think & Pop, Pair Share, 1-2-4-All, Mix & Mingle, Move) from a dropdown that lists what is ticked and opens by itself when nothing is. Always clean: no switches. In progress (Phase 7): 10 sample cards for now.
 - **Friends & Teammates:** a group around a table. Questions plus dares (quick activities for the whole table), with a Pass button on every card, an optional Party mode, and "We go way back" for old friends (half the cards become shared memories and catch-ups).
 - **Dating:** couples a few months in. Includes optional 18+ questions.
 
@@ -591,7 +591,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.6`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.11`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 

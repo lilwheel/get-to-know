@@ -241,6 +241,7 @@ export const CONFIG = {
       modes: 'Modes',
       start: 'Start',
       pickMode: 'Pick at least one mode',
+      nonePicked: 'None picked yet',
       notOnline: 'Not available online',
       helpButton: 'About',
       settings: 'Change setup',

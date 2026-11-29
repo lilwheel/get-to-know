@@ -17,7 +17,10 @@ const formElement = document.getElementById('groups-setup-form');
 const onlineInput = document.getElementById('groups-online');
 const startButton = document.getElementById('groups-start');
 const noteElement = document.getElementById('groups-setup-note');
+const modesDropdown = document.getElementById('groups-modes-dropdown');
+const modesPickedElement = document.getElementById('groups-modes-picked');
 const START_VALUE = 'start';
+const HOME_VALUE = 'home';
 let isFormBuilt = false;
 
 // ----------------------------------------------------------
@@ -43,8 +46,8 @@ export function loadGroupsSetup() {
 }
 
 // Show the setup form filled in with `setup`. Resolves with the new setup
-// after Start (and saves it for this tab), or null if the form was closed
-// with Escape.
+// after Start (and saves it for this tab), 'home' if Home was pressed, or
+// null if the form was closed with Escape.
 export function openGroupsSetup(setup) {
   buildFormOnce();
   fillForm(setup);
@@ -54,6 +57,10 @@ export function openGroupsSetup(setup) {
   formElement.querySelector('input[name="size"]:checked').focus();
   return new Promise((resolve) => {
     dialogElement.addEventListener('close', () => {
+      if (dialogElement.returnValue === HOME_VALUE) {
+        resolve(HOME_VALUE);
+        return;
+      }
       if (dialogElement.returnValue !== START_VALUE) {
         resolve(null);
         return;
@@ -93,6 +100,8 @@ function buildFormOnce() {
   document.getElementById('groups-size-legend').textContent = labels.size;
   document.getElementById('groups-age-legend').textContent = labels.age;
   document.getElementById('groups-modes-legend').textContent = labels.modes;
+  document.getElementById('groups-modes-label').textContent = `${labels.modes}:`;
+  document.getElementById('groups-setup-home').addEventListener('click', () => dialogElement.close(HOME_VALUE));
   document.getElementById('groups-online-label').textContent = labels.online;
   startButton.textContent = labels.start;
 
@@ -171,6 +180,8 @@ function fillForm(setup) {
   for (const input of modeInputs()) {
     input.checked = setup.modes.includes(input.value);
   }
+  // Open the Modes dropdown when nothing is ticked yet, so the choices show
+  modesDropdown.open = setup.modes.length === 0;
   updateFormState();
 }
 
@@ -204,9 +215,10 @@ function updateFormState() {
     detail.textContent = available ? '' : settings.labels.notOnline;
     detail.hidden = available;
   }
-  const hasMode = modeInputs().some((input) => input.checked);
-  startButton.disabled = !hasMode;
-  noteElement.textContent = hasMode ? '' : settings.labels.pickMode;
+  const picked = modeInputs().filter((input) => input.checked).map((input) => settings.modes[input.value].name);
+  modesPickedElement.textContent = picked.length > 0 ? picked.join(', ') : settings.labels.nonePicked;
+  startButton.disabled = picked.length === 0;
+  noteElement.textContent = picked.length > 0 ? '' : settings.labels.pickMode;
 }
 
 function modeInputs() {

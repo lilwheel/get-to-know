@@ -11,32 +11,32 @@
   <!-- Release version: the "?v=" tag on the stylesheet and every script.
        GitHub Pages lets browsers keep files for up to 10 minutes; a new tag
        makes them fetch fresh copies straight away. When you release changes,
-       replace every "v=2026-11-29.6" on this page with a new value (the date). -->
-  <link rel="stylesheet" href="css/styles.css?v=2026-11-29.6">
+       replace every "v=2026-11-29.11" on this page with a new value (the date). -->
+  <link rel="stylesheet" href="css/styles.css?v=2026-11-29.11">
   <!-- The import map gives each JavaScript module the same version tag, so the
        modules' own imports (e.g. "./config.js") also load fresh copies.
        Every file in js/ must be listed here. -->
   <script type="importmap">
     {
       "imports": {
-        "./js/app.js": "./js/app.js?v=2026-11-29.6",
-        "./js/card-image.js": "./js/card-image.js?v=2026-11-29.6",
-        "./js/cards.js": "./js/cards.js?v=2026-11-29.6",
-        "./js/config.js": "./js/config.js?v=2026-11-29.6",
-        "./js/debug.js": "./js/debug.js?v=2026-11-29.6",
-        "./js/dialog.js": "./js/dialog.js?v=2026-11-29.6",
-        "./js/feedback.js": "./js/feedback.js?v=2026-11-29.6",
-        "./js/groups.js": "./js/groups.js?v=2026-11-29.6",
-        "./js/save.js": "./js/save.js?v=2026-11-29.6",
-        "./js/shuffler.js": "./js/shuffler.js?v=2026-11-29.6",
-        "./js/storage.js": "./js/storage.js?v=2026-11-29.6",
-        "./js/swipe.js": "./js/swipe.js?v=2026-11-29.6",
-        "./js/theme.js": "./js/theme.js?v=2026-11-29.6",
-        "./js/timing.js": "./js/timing.js?v=2026-11-29.6"
+        "./js/app.js": "./js/app.js?v=2026-11-29.11",
+        "./js/card-image.js": "./js/card-image.js?v=2026-11-29.11",
+        "./js/cards.js": "./js/cards.js?v=2026-11-29.11",
+        "./js/config.js": "./js/config.js?v=2026-11-29.11",
+        "./js/debug.js": "./js/debug.js?v=2026-11-29.11",
+        "./js/dialog.js": "./js/dialog.js?v=2026-11-29.11",
+        "./js/feedback.js": "./js/feedback.js?v=2026-11-29.11",
+        "./js/groups.js": "./js/groups.js?v=2026-11-29.11",
+        "./js/save.js": "./js/save.js?v=2026-11-29.11",
+        "./js/shuffler.js": "./js/shuffler.js?v=2026-11-29.11",
+        "./js/storage.js": "./js/storage.js?v=2026-11-29.11",
+        "./js/swipe.js": "./js/swipe.js?v=2026-11-29.11",
+        "./js/theme.js": "./js/theme.js?v=2026-11-29.11",
+        "./js/timing.js": "./js/timing.js?v=2026-11-29.11"
       }
     }
   </script>
-  <script type="module" src="js/app.js?v=2026-11-29.6"></script>
+  <script type="module" src="js/app.js?v=2026-11-29.11"></script>
 </head>
 <body data-theme="neutral">
   <!-- One background layer per theme; css/styles.css fades between them -->
@@ -151,7 +151,11 @@
          session and the modes. js/groups.js builds the choices from CONFIG.groups. -->
     <dialog id="groups-setup" class="confirm-dialog setup-dialog" aria-labelledby="groups-setup-heading">
       <form id="groups-setup-form" method="dialog" class="setup-form">
-        <h2 id="groups-setup-heading" class="confirm-dialog__heading setup-form__heading"></h2>
+        <!-- Home on the left, like the card screen's header -->
+        <div class="setup-form__header">
+          <button id="groups-setup-home" class="toggle-button" type="button">&larr; Home</button>
+          <h2 id="groups-setup-heading" class="confirm-dialog__heading setup-form__heading"></h2>
+        </div>
         <fieldset class="setup-field">
           <legend id="groups-size-legend" class="setup-field__legend"></legend>
           <div id="groups-size-choices" class="chip-row"></div>
@@ -165,9 +169,18 @@
           <span class="switch__track" aria-hidden="true"></span>
           <span id="groups-online-label" class="switch__label"></span>
         </label>
+        <!-- Modes: a dropdown. Closed, it lists the ticked modes; open, every mode
+             with its tick box and "?" help. Opens by itself when none is ticked. -->
         <fieldset class="setup-field">
-          <legend id="groups-modes-legend" class="setup-field__legend"></legend>
-          <div id="groups-mode-choices" class="mode-list"></div>
+          <legend id="groups-modes-legend" class="visually-hidden"></legend>
+          <details id="groups-modes-dropdown" class="mode-dropdown">
+            <summary class="mode-dropdown__summary">
+              <span id="groups-modes-label" class="mode-dropdown__label"></span>
+              <span id="groups-modes-picked" class="mode-dropdown__picked"></span>
+              <span class="mode-dropdown__arrow" aria-hidden="true">▾</span>
+            </summary>
+            <div id="groups-mode-choices" class="mode-list"></div>
+          </details>
         </fieldset>
         <p id="groups-setup-note" class="setup-form__note" aria-live="polite"></p>
         <div class="confirm-dialog__buttons">

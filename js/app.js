@@ -536,7 +536,8 @@ async function chooseSection(section) {
   if (CONFIG.sections[section].setupForm) {
     applyTheme(section);
     const setup = await openGroupsSetup(session.groupsSetup);
-    if (setup === null) {
+    // Home or Escape: stay on the start screen
+    if (setup === null || setup === 'home') {
       applyTheme('neutral');
       return;
     }
@@ -614,6 +615,10 @@ function createSectionButton(sectionId) {
 // card on top stays; the next cards follow the new setup.
 async function changeGroupsSetup() {
   const setup = await openGroupsSetup(session.groupsSetup);
+  if (setup === 'home') {
+    changeScreenWithFade(showStartScreen);
+    return;
+  }
   if (setup === null) {
     return;
   }

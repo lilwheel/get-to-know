@@ -154,6 +154,8 @@
      there's room for them */
   --setup-dialog-width: min(calc(100vw - var(--space-medium) * 2), 36rem);
   --mode-list-columns: 1fr;
+  --setup-home-width: 6rem;
+  --font-size-setup-heading: clamp(1.05rem, 4.6vw, 1.5rem);
   --tick-box-size: 22px;
   --radius-small: 6px;
   --error-max-width: 32rem;
@@ -199,6 +201,26 @@
 @media (min-width: 640px) {
   :root {
     --mode-list-columns: 1fr 1fr;
+  }
+}
+
+/* Phones: Home takes only its own width and the heading uses the rest of the
+   row (no matching space on the right), so the heading stays on one line */
+@media (max-width: 479px) {
+  :root {
+    --setup-home-width: auto;
+  }
+
+  .setup-form__header {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .setup-form__header::after {
+    display: none;
+  }
+
+  .setup-form__header .toggle-button {
+    padding-inline: var(--space-small);
   }
 }
 
@@ -1318,9 +1340,74 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
   gap: var(--space-small);
 }
 
+/* Home on the left and the heading centred, like the card screen's header */
+.setup-form__header {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: var(--space-small);
+}
+
+/* An empty third column the width of Home keeps the heading centred */
+.setup-form__header::after {
+  content: "";
+  width: var(--setup-home-width);
+}
+
+.setup-form__header .toggle-button {
+  width: var(--setup-home-width);
+  white-space: nowrap;
+}
+
 .setup-form__heading {
   margin: 0;
   text-align: center;
+  font-size: var(--font-size-setup-heading);
+}
+
+/* The Modes dropdown: a chip-like row with an arrow; open, the mode list */
+.mode-dropdown {
+  border: var(--outline-width-thin) solid var(--color-outline);
+  border-radius: var(--radius-medium);
+  background: var(--color-button-background);
+}
+
+.mode-dropdown__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+  min-height: var(--tap-target-small);
+  padding: var(--space-xsmall) var(--space-small);
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Hide the browser's own triangle; ours sits on the right */
+.mode-dropdown__summary::-webkit-details-marker {
+  display: none;
+}
+
+.mode-dropdown__label {
+  font-weight: var(--font-weight-bold);
+}
+
+.mode-dropdown__picked {
+  flex: 1;
+  min-width: 0;
+}
+
+.mode-dropdown__arrow {
+  font-size: var(--font-size-section-name);
+  line-height: 1;
+  transition: transform var(--duration-switch) ease;
+}
+
+.mode-dropdown[open] .mode-dropdown__arrow {
+  transform: rotate(180deg);
+}
+
+.mode-dropdown .mode-list {
+  padding: 0 var(--space-small) var(--space-small);
 }
 
 .setup-field {
@@ -1472,6 +1559,14 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
 
   .setup-field__legend {
     margin-bottom: 0;
+  }
+
+  .mode-dropdown .mode-list {
+    padding: 0 var(--space-xsmall) var(--space-xsmall);
+  }
+
+  .setup-dialog {
+    padding-block: var(--space-small);
   }
 }
 
