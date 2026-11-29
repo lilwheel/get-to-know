@@ -108,6 +108,6 @@ Plan: `Getting to Know — Phase 6 Build Plan` (owner's copy). Evaluation and wo
 - [x] P6-0 — Evaluation (2026-11-29, no code changes)
 - [x] P6-1 — Schema and validator (2026-11-29, commit cc28e58; merged with P6-2 as approved)
 - [x] P6-2 — Footnote cleanup (2026-11-29, commit cc28e58; 731 cards keep a finding, 2,609 show only the source)
-- [ ] P6-3 — Nostalgic cards
+- [x] P6-3 — Nostalgic cards (2026-11-29, commit be5bebc; 60 / 50 / 40, 128 questions and 22 dares, 28 with a finding)
 - [ ] P6-4 — The switch
 - [ ] P6-5 — Final check and deploy
