@@ -1027,5 +1027,53 @@
       "friends"
     ],
     "adult_only": false
+  },
+  {
+    "id": "nostalgia-close-others",
+    "text": "Nostalgic memories usually star the person alongside close others, such as friends, and hold more good feelings than bad ones.",
+    "citation": "Wildschut et al., 2006",
+    "title": "Nostalgia: content, triggers, functions",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17059314/",
+    "evidence": "Descriptions of nostalgic experiences typically featured the self as a protagonist in interactions with close others (e.g., friends) or in momentous events (e.g., weddings). Also, the descriptions contained more expressions of positive than negative affect",
+    "themes": [
+      "nostalgia",
+      "friendship"
+    ],
+    "sections": [
+      "friends"
+    ],
+    "adult_only": false
+  },
+  {
+    "id": "nostalgia-bonds",
+    "text": "Across a set of studies, feeling nostalgic strengthened people's sense of social bonds and lifted their mood and how they saw themselves.",
+    "citation": "Wildschut et al., 2006",
+    "title": "Nostalgia: content, triggers, functions",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17059314/",
+    "evidence": "Studies 5, 6, and 7 investigated the functional utility of nostalgia and established that nostalgia bolsters social bonds, increases positive self-regard, and generates positive affect.",
+    "themes": [
+      "nostalgia",
+      "wellbeing"
+    ],
+    "sections": [
+      "friends"
+    ],
+    "adult_only": false
+  },
+  {
+    "id": "nostalgia-support-others",
+    "text": "Feeling nostalgic made people feel more able to support others emotionally, especially people comfortable relying on others.",
+    "citation": "Wildschut et al., 2010",
+    "title": "Nostalgia as a repository of social connectedness: the role of attachment-related avoidance",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20307130/",
+    "evidence": "nostalgia increased participants' perceived capacity to provide emotional support to others. As in the case of social connectedness, this beneficial effect of nostalgia was significantly stronger when attachment-related avoidance was low (compared with high).",
+    "themes": [
+      "nostalgia",
+      "support"
+    ],
+    "sections": [
+      "friends"
+    ],
+    "adult_only": false
   }
 ]

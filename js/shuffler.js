@@ -4,6 +4,7 @@
 //   general - normal cards
 //   adult   - 18+ cards, mixed in at a fixed rate when the 18+ switch is on
 //   party   - Party mode cards, dealt instead of general ones when Party mode is on
+//   nostalgic - "We go way back" cards (Friends); kept out of normal dealing
 // Cards are dealt without repeats. When a general or party pool runs out
 // it is reshuffled, and the card just shown is kept from coming straight
 // back. An 18+ pool is never reshuffled: once its cards are used up, that
@@ -55,7 +56,8 @@ export function createShuffler(questions, seenIds = []) {
 // Building pools
 // ----------------------------------------------------------
 
-// The name of a pool, e.g. "dating-2-general", "dating-2-adult" or "friends-1-party".
+// The name of a pool, e.g. "dating-2-general", "dating-2-adult", "friends-1-party"
+// or "friends-1-nostalgic".
 function poolKey(section, level, kind) {
   return `${section}-${level}-${kind}`;
 }
@@ -67,6 +69,8 @@ function poolKeyOf(question) {
     kind = 'adult';
   } else if (question.party === true) {
     kind = 'party';
+  } else if (question.nostalgic === true) {
+    kind = 'nostalgic';
   }
   return poolKey(question.section, question.level, kind);
 }

@@ -166,5 +166,26 @@
     "title": "34 Icebreaker Games for Adults That Actually Work",
     "url": "https://teambuilding.com/blog/icebreaker-games",
     "framework": "General"
+  },
+  {
+    "id": "nostalgia-time-capsule",
+    "name": "Conversation Cards",
+    "title": "60 Nostalgia Questions About the 90s and 2000s",
+    "url": "https://conversationcards.lol/decks/nostalgia-questions",
+    "framework": "Nostalgia"
+  },
+  {
+    "id": "nostalgia-best-friends",
+    "name": "Conversation Cards",
+    "title": "60 Questions to Ask Your Best Friend",
+    "url": "https://conversationcards.lol/decks/questions-for-best-friends",
+    "framework": "Nostalgia"
+  },
+  {
+    "id": "nostalgia-benitani",
+    "name": "Beni Tanı",
+    "title": "Questions to Ask Your Friends: 60 That Get Past the Surface",
+    "url": "https://benitaniapp.com/en/blog/questions-to-ask-your-friends",
+    "framework": "Nostalgia"
   }
 ]
