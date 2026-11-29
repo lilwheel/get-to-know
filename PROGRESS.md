@@ -111,3 +111,15 @@ Plan: `Getting to Know — Phase 6 Build Plan` (owner's copy). Evaluation and wo
 - [x] P6-3 — Nostalgic cards (2026-11-29, commit be5bebc; 60 / 50 / 40, 128 questions and 22 dares, 28 with a finding)
 - [x] P6-4 — The switch (2026-11-29, commit d3c8d47; 30 swipes: 15 nostalgic with Party mode off and on, at every level)
 - [x] P6-5 — Final check and deploy (2026-11-29, commit 0eee34b; live on GitHub Pages, release 2026-11-29.3; confirmed by the owner on a phone)
+
+## Phase 7: Big Groups warm-ups
+
+Plan: `Getting to Know — Phase 7 Build Plan` (owner's copy). Evaluation and working notes: `docs/PHASE7_EVALUATION.md`. One step at a time; wait for "continue" after each checkpoint.
+
+- [x] P7-0 — Evaluation (2026-11-29, no code changes)
+- [ ] P7-1 — Schema, sources and validator
+- [ ] P7-2 — Section and setup form
+- [ ] P7-3 — Cards, modes and timers
+- [ ] P7-4 — Card bank
+- [ ] P7-5 — Online and accessibility check
+- [ ] P7-6 — Final check and deploy
