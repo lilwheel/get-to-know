@@ -5,7 +5,10 @@ Checks data/sources.json, data/facts.json and data/questions.json and prints:
   - missing or invalid fields
   - source_ids that are not in sources.json
   - fact_ids that are not in facts.json, facts used outside their sections,
-    18+ facts on cards that aren't 18+, and facts no card uses
+    18+ facts on cards that aren't 18+, and facts no card uses. A fact is
+    optional: a card shows one only where it says something about that card
+  - facts repeated on more than MAX_CARDS_PER_FACT cards (listed by count)
+  - nostalgic cards ("We go way back") outside Friends, or marked party or 18+
   - exact duplicates (after lowercasing and removing punctuation)
   - near-duplicates (word-overlap similarity above 0.8)
   - questions that open like a yes/no question ("Do you...", "Have you...")
@@ -47,15 +50,19 @@ CARD_TYPES = ("question", "dare")
 ADULT_SECTIONS = ("dating",)
 ADULT_ALLOWED_LEVELS = (2, 3)
 PARTY_SECTIONS = ("friends",)
+NOSTALGIC_SECTIONS = ("friends",)
 
+# Every card has these. "fact_id" is optional (only where the finding says
+# something about that card) and "text_classic" only on some party cards.
 QUESTION_FIELDS = ("id", "section", "level", "category", "adult", "type", "party",
-                   "text", "fact_id", "framework", "source_id")
+                   "nostalgic", "text", "framework", "source_id")
 SOURCE_FIELDS = ("id", "name", "title", "url", "framework")
 # Every fact names its study (citation, title, url) and keeps the exact words
 # it was checked against (evidence), so anyone can re-check it.
 FACT_TEXT_FIELDS = ("id", "text", "citation", "title", "url", "evidence")
 
 MAX_FACT_CHARACTERS = 160              # keeps the footnote short on a phone card
+MAX_CARDS_PER_FACT = 15                # a finding repeated more often stops being read
 NEAR_DUPLICATE_THRESHOLD = 0.8         # word-overlap (Jaccard) similarity
 QUESTION_ID_PATTERN = re.compile(r"^(" + "|".join(SECTION_ID_PREFIX.values()) + r")-([123])-(\d{4})$")
 # Questions must be open-ended, so these opening words are flagged.
@@ -203,6 +210,13 @@ def check_unused_facts(facts_by_id, questions):
     return [f"{fact_id}: no card uses this fact" for fact_id in facts_by_id if fact_id not in used_ids]
 
 
+def check_repeated_facts(questions):
+    """Flag facts shown on more than MAX_CARDS_PER_FACT cards, most repeated first."""
+    uses = Counter(q.get("fact_id") for q in questions if isinstance(q, dict) and q.get("fact_id"))
+    return [f"{fact_id}: on {count} cards (max {MAX_CARDS_PER_FACT})"
+            for fact_id, count in uses.most_common() if count > MAX_CARDS_PER_FACT]
+
+
 # ----------------------------------------------------------
 # Question field checks
 # ----------------------------------------------------------
@@ -226,6 +240,8 @@ def check_question_basics(question, label):
         problems.append(f"{label}: type must be 'question' or 'dare'")
     if not isinstance(question.get("party"), bool):
         problems.append(f"{label}: party must be true or false")
+    if not isinstance(question.get("nostalgic"), bool):
+        problems.append(f"{label}: nostalgic must be true or false")
     return problems
 
 
@@ -253,6 +269,11 @@ def check_placement_rules(question, label):
             problems.append(f"{label}: adult cards are only allowed in dating levels 2 and 3")
     if question.get("party") is True and question.get("section") not in PARTY_SECTIONS:
         problems.append(f"{label}: party cards are only allowed in friends")
+    if question.get("nostalgic") is True:
+        if question.get("section") not in NOSTALGIC_SECTIONS:
+            problems.append(f"{label}: nostalgic cards are only allowed in friends")
+        if question.get("party") is True or question.get("adult") is True:
+            problems.append(f"{label}: nostalgic cards can't be party or 18+ cards")
     return problems
 
 
@@ -317,7 +338,10 @@ def check_classic_wording(question, label):
 
 def check_question_fact(question, label, facts_by_id):
     """Check the card's fact exists, is allowed in its section, is 18+ only on 18+
-    cards, and (on Party cards) follows the Party wording rule too."""
+    cards, and (on Party cards) follows the Party wording rule too. A card
+    without a fact is fine: its footnote shows just the source link."""
+    if "fact_id" not in question:
+        return []
     fact = facts_by_id.get(question.get("fact_id"))
     if fact is None:
         return [f"{label}: fact_id '{question.get('fact_id')}' is not in facts.json"]
@@ -393,7 +417,7 @@ def check_duplicate_texts(questions):
 def print_counts(questions):
     """Print a table of cards per section and level, split into the kinds that matter:
     18+ cards (Dating), party cards (Friends), and dares."""
-    totals, adult, party, dares = Counter(), Counter(), Counter(), Counter()
+    totals, adult, party, dares, nostalgic = Counter(), Counter(), Counter(), Counter(), Counter()
     for question in questions:
         if isinstance(question, dict):
             key = (question.get("section"), question.get("level"))
@@ -401,14 +425,18 @@ def print_counts(questions):
             adult[key] += question.get("adult") is True
             party[key] += question.get("party") is True
             dares[key] += question.get("type") == "dare"
-    print("Card counts (total / 18+ / party / dares):")
+            nostalgic[key] += question.get("nostalgic") is True
+    print("Card counts (total / 18+ / party / nostalgic / dares):")
     for section in SECTIONS:
         cells = [f"L{level}: {totals[(section, level)]:>4} / {adult[(section, level)]:>3} / "
-                 f"{party[(section, level)]:>3} / {dares[(section, level)]:>3}" for level in LEVELS]
+                 f"{party[(section, level)]:>3} / {nostalgic[(section, level)]:>3} / "
+                 f"{dares[(section, level)]:>3}" for level in LEVELS]
         print(f"  {section:<11} " + "   ".join(cells))
     print(f"  Total: {len(questions)}")
     classic_count = sum(1 for question in questions if isinstance(question, dict) and "text_classic" in question)
     print(f"  Party cards with Classic wording: {classic_count}")
+    fact_count = sum(1 for question in questions if isinstance(question, dict) and question.get("fact_id"))
+    print(f"  Cards with a research fact: {fact_count} (the rest show only their source)")
 
 
 def main():
@@ -428,6 +456,7 @@ def main():
     problems += check_facts(facts)
     problems += check_questions(questions, sources_by_id, facts_by_id)
     problems += check_unused_facts(facts_by_id, questions)
+    problems += check_repeated_facts(questions)
     problems += check_duplicate_texts(questions)
 
     if problems:

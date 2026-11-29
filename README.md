@@ -161,7 +161,7 @@ All three switches are the same shared code, set up in `CONFIG.toggles`. Each se
 | `js/feedback.js` | A short vibration (where supported) when the card changes. | `playCardChangeFeedback` |
 | `js/storage.js` | Safe read, write and clear for localStorage and sessionStorage. If storage is blocked, the app carries on without saving. | `loadSaved`, `save`, `clearSaved` |
 | `js/timing.js` | Reads animation durations from CSS variables and waits for them. | `readCssDurationMs`, `wait` |
-| `js/card-image.js` | Draws the card on top as a 1080 × 1350 picture with the Canvas API (no library): the theme's colours, the fonts, ink outline and hard shadow, stickers, the "Did you know?" fact with the study's name (no links), the level flowers and the "Getting to Know" credit. The card text shrinks until it fits, so nothing is cut off. | `drawCardImage`, `canvasToPngBlob`, `cardImageFontsReady` |
+| `js/card-image.js` | Draws the card on top as a 1080 × 1350 picture with the Canvas API (no library): the theme's colours, the fonts, ink outline and hard shadow, stickers, the "Did you know?" fact with the study's name (no links), or "Card idea: …" when the card has no fact, the level flowers and the "Getting to Know" credit. The card text shrinks until it fits, so nothing is cut off. | `drawCardImage`, `canvasToPngBlob`, `cardImageFontsReady` |
 | `js/save.js` | Saves the picture on the device, never uploading it: the share sheet on iPhone and iPad ("Save Image" puts it in Photos), a normal download everywhere else, and a full-screen "Press and hold the image to save it" fallback. | `saveImage` |
 | `js/debug.js` | `debugLog()`, the **only** place that writes to the console, and only with `?debug=1`. | `debugLog` |
 | `data/questions.json` | The 3,340 cards for all three sections. See [The question bank](#5-the-question-bank). | — |
@@ -288,17 +288,18 @@ A question:
 
 ```json
 {
-  "id": "date-1-0001",
+  "id": "date-3-0233",
   "section": "dating",
-  "level": 1,
-  "category": "Daily life",
+  "level": 3,
+  "category": "Dreams within conflict",
   "adult": false,
   "type": "question",
   "party": false,
-  "text": "What's been taking up the most space in your head this week, and why?",
-  "fact_id": "aron-36-questions",
-  "framework": "Gottman: Love Maps",
-  "source_id": "gottman-love-maps"
+  "nostalgic": false,
+  "text": "Which part of my dream do you find easiest to support?",
+  "fact_id": "drigotas-michelangelo",
+  "framework": "Gottman: Sound Relationship House",
+  "source_id": "gottman-sound-relationship-house-pdf"
 }
 ```
 
@@ -313,14 +314,14 @@ A dare (Friends & Teammates only):
   "adult": false,
   "type": "dare",
   "party": false,
+  "nostalgic": false,
   "text": "Everyone mimes their dream job at the same time. The table guesses each one.",
-  "fact_id": "improv-uncertainty",
   "framework": "Team: Psychological Safety",
   "source_id": "rework-team-effectiveness"
 }
 ```
 
-The dare example shows the Friends & Teammates format.
+The dare example shows the Friends & Teammates format, and a card without a research fact: its footnote shows only the "Card idea" link.
 
 | Field | Rule |
 | --- | --- |
@@ -331,9 +332,10 @@ The dare example shows the Friends & Teammates format.
 | `adult` | `true` or `false`. `true` only in Dating levels 2 and 3; always `false` in Icebreaker and Friends. |
 | `type` | `"question"` or `"dare"`. Icebreaker and Dating hold only questions. |
 | `party` | `true` or `false`. `true` only in Friends, for Party mode cards. |
+| `nostalgic` | `true` or `false`. `true` only in Friends, for "We go way back" cards; a nostalgic card is never a Party or 18+ card. |
 | `text` | A question must be open-ended (not yes/no), and everyone answers it. A dare is an instruction and must not end with "?". |
 | `text_classic` | Party cards only, and only where the wording changes (69 cards). The Classic wording, shown in Party mode while "Include 18+ wording" is on: "drink"/"drinks" instead of "take a sip", without "harmless" and without the in-card "or passes" (the Pass button stays on every card). Every Party card whose `text` says sip, harmless or "or passes" must have one. Classic changes the wording, not the rules: no finishing or chugging drinks, no shots, no counting drinks, no driving. |
-| `fact_id` | The research finding shown in the footnote. Must match an `id` in `data/facts.json` whose `sections` include this card's section. 18+ facts (`adult_only`) go only on 18+ cards. |
+| `fact_id` | Optional. The research finding shown in the footnote, only where it says something about that card; leave it out otherwise. No fact may be on more than 15 cards. Must match an `id` in `data/facts.json` whose `sections` include this card's section. 18+ facts (`adult_only`) go only on 18+ cards. |
 | `framework` | Must equal the `framework` of the source it cites. |
 | `source_id` | Must match an `id` in `data/sources.json`. |
 
@@ -355,7 +357,7 @@ Only add a source after opening its URL and checking that it loads and matches i
 
 ### Fact format (`data/facts.json`)
 
-Every card's footnote reads "Did you know?" and a short research finding, then two links: **Study** (the finding's source) and **Card idea** (the source in `data/sources.json`). A fact looks like this:
+Every card's footnote has a **Card idea** link (the source in `data/sources.json`). Cards with a `fact_id` also show "Did you know?" and a short research finding, with a **Study** link to its source. A fact looks like this:
 
 ```json
 {
@@ -389,7 +391,7 @@ How the facts were checked (November 2026):
 - Dropped: findings that failed to replicate or are disputed (for example the "collective intelligence" study and prosocial spending), findings with a co-author under misconduct findings where the data's origin couldn't be cleared, a figure whose survey source couldn't be confirmed (Gottman's "9%"), and one from a lab with many retracted papers.
 - Gottman Institute claims that come from the Institute rather than a published paper say "Gottman suggests" or "Gottman's research suggests".
 
-Facts were matched to cards by topic: Icebreaker and Dating by `category`, Friends & Teammates by keywords. Many cards share a fact. To change a card's fact, edit its `fact_id` and run `validate.py`.
+A fact sits only on cards where it says something about that question, and on at most 15 cards, so it stays worth reading (Phase 6: 731 of the 3,340 cards, about 1 in 5, have one; the rest show only their source). To change a card's fact, edit its `fact_id` and run `validate.py`.
 
 ### Checking the data
 
@@ -397,13 +399,13 @@ Facts were matched to cards by topic: Icebreaker and Dating by `category`, Frien
 python3 scripts/validate.py
 ```
 
-It prints a counts table (total, 18+, party and dares for each section and level), then flags:
+It prints a counts table (total, 18+, party, nostalgic and dares for each section and level) and how many cards have a fact, then flags:
 - missing or wrong-type fields, and badly formed ids
-- 18+ cards outside Dating levels 2 and 3, and party cards outside Friends
+- 18+ cards outside Dating levels 2 and 3, party cards outside Friends, and nostalgic cards outside Friends or marked party or 18+
 - Party mode safety: party cards that mention drinking other than "take a sip" (drink, chug, shot, "finish your" and similar)
 - questions that open like a yes/no question, and dares that end with "?"
 - unknown `source_id`s, and a `framework` that doesn't match its source
-- unknown `fact_id`s, facts used outside their `sections`, 18+ facts on cards that aren't 18+, facts with missing fields, texts over 160 characters or non-https links, and facts no card uses
+- unknown `fact_id`s, facts used outside their `sections`, 18+ facts on cards that aren't 18+, facts with missing fields, texts over 160 characters or non-https links, facts no card uses, and facts on more than 15 cards (listed, most repeated first)
 - Party cards whose fact mentions drinking
 - Classic wording (`text_classic`): on a card that isn't a Party card, missing from a Party card that needs it, the same as `text`, still saying sip, harmless or "or passes", or breaking the safety floor (chug, shot, "finish your drink", "shot after shot", "count your drinks", drive and similar)
 - duplicate ids or URLs
@@ -567,7 +569,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-26.18`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.1`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 

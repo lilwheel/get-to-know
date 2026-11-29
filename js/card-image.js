@@ -257,9 +257,10 @@ function drawBody(context, card, area) {
 }
 
 // The narration box at the bottom of the card: "Did you know?" and the fact,
-// then the study's name as plain text (no links in a picture). Returns its top.
+// then the study's name as plain text (no links in a picture). A card without
+// a fact shows just "Card idea: …" instead. Returns the box's top.
 function drawFootnote(context, card, content) {
-  if (!card.factText) {
+  if (!card.factText && !card.sourceName) {
     return content.bottom;
   }
   const fontSize = remPx('--font-size-footnote');
@@ -267,13 +268,16 @@ function drawFootnote(context, card, content) {
   const paddingX = tokenPx('--space-medium');
   const paddingY = tokenPx('--space-small');
   const textWidth = content.width - paddingX * 2;
-  const { factIntro, study } = CONFIG.cardLabels;
+  const { factIntro, study, cardSource } = CONFIG.cardLabels;
 
-  const factLines = wrapRichText(context, [
+  const factLines = card.factText ? wrapRichText(context, [
     { text: factIntro, font: fontString('bold', fontSize) },
     { text: card.factText, font: fontString('body', fontSize) },
-  ], textWidth);
-  const studyText = card.factCitation ? `${study}: ${card.factCitation}` : '';
+  ], textWidth) : [];
+  let studyText = card.factCitation ? `${study}: ${card.factCitation}` : '';
+  if (!card.factText) {
+    studyText = `${cardSource}: ${card.sourceName}`;
+  }
   const boxHeight = paddingY * 2 + lineHeight * (factLines.length + (studyText ? 1 : 0));
   const top = content.bottom - boxHeight;
 

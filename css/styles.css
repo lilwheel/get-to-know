@@ -904,6 +904,12 @@ body[data-theme="friends-party-adult"] .theme-backdrop[data-theme="friends-party
   padding: var(--space-xsmall) 0 0;
 }
 
+/* No finding: the box holds only the "Card idea" link, padded evenly above
+   and below so it sits in the middle */
+.card__footnote--source-only .card__source {
+  padding-bottom: var(--space-xsmall);
+}
+
 /* Short cards (small phones, where the header and controls leave little
    height): smaller stickers, text and gaps, so the card text, Pass and the
    footnote all fit without anything spilling out of the card. */

@@ -139,12 +139,16 @@ function createPassButton(stack, card) {
 
 // Build the footnote: "Did you know?" and a research finding, then two links
 // (opening in a new tab): the study behind the finding, and where the card
-// idea came from. Any part is left out when the card has none (the
-// "no questions" card has no footnote content at all).
+// idea came from. Any part is left out when the card has none. Most cards have
+// no finding, so their footnote is just the "Card idea" link (the "no
+// questions" card has no footnote content at all).
 function createFootnoteElement(card) {
   const { factIntro, study, cardSource } = CONFIG.cardLabels;
   const footnoteElement = document.createElement('footer');
   footnoteElement.className = 'card__footnote';
+  if (!card.factText) {
+    footnoteElement.classList.add('card__footnote--source-only');
+  }
 
   if (card.factText) {
     const factElement = document.createElement('p');
