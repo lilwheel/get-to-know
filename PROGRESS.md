@@ -100,3 +100,14 @@ Plan: `PHASE5_PLAN.md`. Evaluation and working notes: `docs/PHASE5_EVALUATION.md
 ## After Phase 5
 
 - [x] Data audit (2026-11-26): all 78 study and source links re-checked (PubMed IDs, DOIs and page titles match). Every card reviewed for fact and source fit: 1,310 facts re-matched to cards they suit, 255 "Card idea" credits fixed (e.g. Party cards no longer credited to Google research). 24 cards reworded (British "film", Party safety, near-duplicates, Dating cards that assumed the couple lives together).
+
+## Phase 6: We go way back, and leaner footnotes
+
+Plan: `Getting to Know — Phase 6 Build Plan` (owner's copy). Evaluation and working notes: `docs/PHASE6_EVALUATION.md`. One step at a time; wait for "continue" after each checkpoint.
+
+- [x] P6-0 — Evaluation (2026-11-29, no code changes)
+- [ ] P6-1 — Schema and validator
+- [ ] P6-2 — Footnote cleanup
+- [ ] P6-3 — Nostalgic cards
+- [ ] P6-4 — The switch
+- [ ] P6-5 — Final check and deploy
