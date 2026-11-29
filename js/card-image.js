@@ -54,7 +54,8 @@ export function loadCardImageFonts() {
 
 // Draw a card and return the canvas. `card` is what js/app.js builds for
 // the card on screen (text in the current wording, fact, badges), plus the
-// card's `level` and `levelName`.
+// card's `level` and `levelName` (or, in Large Groups, its `modeLabel` and
+// `instruction`).
 export function drawCardImage(card) {
   const { width, height, scale } = CONFIG.cardImage;
   const canvas = document.createElement('canvas');
@@ -92,7 +93,11 @@ export function drawCardImage(card) {
   const bodyTop = card.isParty && card.type !== 'dare' ? Math.max(content.y, stickerBottom) : content.y;
   drawBody(context, card, { x: content.x, width: content.width, top: bodyTop, bottom: footnoteTop - tokenPx('--space-medium') });
 
-  drawLevel(context, card, panel.y + panel.height + 70);
+  if (card.modeLabel) {
+    drawModeLabel(context, card.modeLabel, panel.y + panel.height + 70);
+  } else {
+    drawLevel(context, card, panel.y + panel.height + 70);
+  }
   drawCredit(context, height - 44);
   return canvas;
 }
@@ -217,7 +222,13 @@ function drawBody(context, card, area) {
   const stickerSize = isDare ? tokenPx('--starburst-size-small') : 0;
   const whoSize = remPx('--font-size-footnote');
   const lineHeightRatio = parseFloat(token('--line-height-heading'));
-  const extraHeight = isDare ? stickerSize + gap + gap + whoSize * lineHeightRatio : 0;
+  // Large Groups: the instruction under the question, in muted body text
+  const instructionSize = remPx('--font-size-body');
+  context.font = fontString('body', instructionSize);
+  const instructionLines = card.instruction ? balancedLines(context, card.instruction, area.width) : [];
+  const instructionHeight = instructionLines.length > 0
+    ? gap + instructionLines.length * instructionSize * lineHeightRatio : 0;
+  const extraHeight = (isDare ? stickerSize + gap + gap + whoSize * lineHeightRatio : 0) + instructionHeight;
   const available = area.bottom - area.top;
 
   let fontSize = questionFontMaxPx;
@@ -248,6 +259,13 @@ function drawBody(context, card, area) {
     context.fillText(line, centreX, y + lineHeight * index + fontSize * 0.95);
   });
   y += lines.length * lineHeight;
+  if (instructionLines.length > 0) {
+    context.font = fontString('body', instructionSize);
+    context.fillStyle = token('--color-text-muted');
+    instructionLines.forEach((line, index) => {
+      context.fillText(line, centreX, y + gap + instructionSize * lineHeightRatio * index + instructionSize * 0.95);
+    });
+  }
   if (isDare) {
     context.font = fontString('bold', whoSize);
     context.fillStyle = token('--color-text-muted');
@@ -341,6 +359,12 @@ function drawLevel(context, card, centreY) {
   }
   context.fillStyle = token('--color-text');
   context.fillText(card.levelName, x - flowerGap + nameGap, centreY + fontSize * 0.35);
+}
+
+// Large Groups: the mode and time ("Pair Share · about 2 min") under the card.
+function drawModeLabel(context, label, centreY) {
+  context.font = fontString('bold', 34);
+  drawCentredText(context, label, CONFIG.cardImage.width / 2, centreY, token('--color-text'));
 }
 
 // "Getting to Know", small and centred at the bottom, in ink.

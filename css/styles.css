@@ -155,6 +155,10 @@
   --setup-dialog-width: min(calc(100vw - var(--space-medium) * 2), 36rem);
   --mode-list-columns: 1fr;
   --setup-home-width: 6rem;
+  /* Large Groups cards: the instruction under the question and the mode chip */
+  --font-size-instruction: 1rem;
+  --instruction-max-width: 26rem;
+  --font-size-mode-chip: 0.9375rem;
   --font-size-setup-heading: clamp(1.05rem, 4.6vw, 1.5rem);
   --tick-box-size: 22px;
   --radius-small: 6px;
@@ -998,6 +1002,55 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
   box-shadow: inset 0 0 0 var(--accent-ring-width) var(--color-accent), var(--shadow-hard) var(--color-shadow);
 }
 
+/* Large Groups: how to run the card's mode, under the question */
+.card__instruction {
+  margin: 0;
+  max-width: var(--instruction-max-width);
+  font-size: var(--font-size-instruction);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-heading);
+}
+
+/* Large Groups timers (Think & Pop, Pair Share): a quiet row in the Pass
+   button's place; mauve once time is up */
+.card__timer {
+  align-self: center;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-small);
+  min-height: var(--tap-target-small);
+  margin-bottom: var(--space-medium);
+  padding: var(--space-small) var(--space-medium);
+  border: var(--outline-width-thin) solid var(--color-outline);
+  border-radius: var(--radius-large);
+  background: var(--color-card-background);
+  font-weight: var(--font-weight-bold);
+}
+
+.card__timer.is-done {
+  background: var(--color-accent);
+}
+
+.card__timer-time {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-section-name);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* The mode chip above the card (Large Groups), in the level control's place */
+.mode-chip {
+  flex: none;
+  margin: 0 0 0 auto;
+  padding: var(--space-xsmall) var(--space-medium);
+  border: var(--outline-width-thin) solid var(--color-outline);
+  border-radius: var(--radius-large);
+  background: var(--color-accent);
+  font-size: var(--font-size-mode-chip);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
 /* Pass: sits between the card text and the footnote */
 .card__pass {
   align-self: center;
@@ -1069,8 +1122,13 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
     font-size: var(--font-size-question-compact-long);
   }
 
-  .card__pass {
+  .card__pass,
+  .card__timer {
     margin-bottom: var(--space-small);
+  }
+
+  .card__instruction {
+    font-size: var(--font-size-footnote);
   }
 
   .card__footnote {

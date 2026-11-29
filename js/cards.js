@@ -81,6 +81,9 @@ function createCardElement(stack, card) {
   if (card.canPass) {
     cardElement.append(createPassButton(stack, card));
   }
+  if (card.hasTimer) {
+    cardElement.append(createTimerElement());
+  }
   cardElement.append(createFootnoteElement(card));
   attachSwipe(cardElement, {
     canSwipe: () => cardElement.dataset.depth === '0' && !stack.isAnimating,
@@ -102,6 +105,13 @@ function createBodyElement(card) {
 
   if (card.type !== 'dare') {
     bodyElement.append(textElement);
+    // Large Groups: how to run the card's mode, under the question
+    if (card.instruction) {
+      const instructionElement = document.createElement('p');
+      instructionElement.className = 'card__instruction';
+      instructionElement.textContent = card.instruction;
+      bodyElement.append(instructionElement);
+    }
     return bodyElement;
   }
   const labelElement = document.createElement('p');
@@ -112,6 +122,20 @@ function createBodyElement(card) {
   whoElement.textContent = CONFIG.cardLabels.dareWho;
   bodyElement.append(labelElement, textElement, whoElement);
   return bodyElement;
+}
+
+// Large Groups: the timer row (Think & Pop, Pair Share), in the Pass button's
+// place. js/groups.js runs it on the card on top; it never blocks anything.
+function createTimerElement() {
+  const timerElement = document.createElement('div');
+  timerElement.className = 'card__timer';
+  timerElement.setAttribute('role', 'timer');
+  const labelElement = document.createElement('span');
+  labelElement.className = 'card__timer-label';
+  const timeElement = document.createElement('span');
+  timeElement.className = 'card__timer-time';
+  timerElement.append(labelElement, timeElement);
+  return timerElement;
 }
 
 // Build a small badge for the card's corner: "Party" (a starburst) on

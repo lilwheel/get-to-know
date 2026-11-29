@@ -86,6 +86,71 @@ export function minutesFor(mode, size) {
   return settings.modes[mode].minutesBySize[size];
 }
 
+// What a card shows about its mode: the name, the time for the group size
+// ("about 2 min"), the one-line instruction, and whether it has a timer.
+export function describeMode(mode, size) {
+  const { name, instruction } = settings.modes[mode];
+  return {
+    modeName: name,
+    timeText: settings.labels.time(minutesFor(mode, size)),
+    instruction,
+    hasTimer: Object.hasOwn(settings.timers, mode),
+  };
+}
+
+// ----------------------------------------------------------
+// Card timers (Think & Pop's 10-second think time, Pair Share's 30 + 30)
+// Only the card on top runs one; a new card on top restarts it.
+// ----------------------------------------------------------
+
+let runningTimer = null;
+
+// Count down a mode's steps in its timer element, then show the done line.
+// Uses the clock rather than counting ticks, so it never drifts.
+export function startCardTimer(timerElement, mode) {
+  stopCardTimer();
+  const timer = settings.timers[mode];
+  if (!timerElement || !timer) {
+    return;
+  }
+  const startedAt = Date.now();
+  const totalSeconds = timer.steps.reduce((sum, step) => sum + step.seconds, 0);
+  const show = () => {
+    let elapsed = (Date.now() - startedAt) / 1000;
+    if (elapsed >= totalSeconds) {
+      renderTimer(timerElement, timer.done, '', true);
+      stopCardTimer();
+      return;
+    }
+    for (const step of timer.steps) {
+      if (elapsed < step.seconds) {
+        renderTimer(timerElement, step.label, formatSeconds(Math.ceil(step.seconds - elapsed), step.seconds), false);
+        return;
+      }
+      elapsed -= step.seconds;
+    }
+  };
+  show();
+  runningTimer = setInterval(show, 250);
+}
+
+export function stopCardTimer() {
+  clearInterval(runningTimer);
+  runningTimer = null;
+}
+
+function renderTimer(timerElement, label, time, isDone) {
+  timerElement.querySelector('.card__timer-label').textContent = label;
+  timerElement.querySelector('.card__timer-time').textContent = time;
+  timerElement.classList.toggle('is-done', isDone);
+}
+
+// A short count shows plain seconds ("7"); a half-minute one shows the
+// clock ("0:07"), so the format never changes mid-count.
+function formatSeconds(seconds, stepSeconds) {
+  return stepSeconds >= 30 ? `0:${String(seconds).padStart(2, '0')}` : String(seconds);
+}
+
 // ----------------------------------------------------------
 // Building the form (once, from CONFIG.groups)
 // ----------------------------------------------------------

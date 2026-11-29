@@ -11,32 +11,32 @@
   <!-- Release version: the "?v=" tag on the stylesheet and every script.
        GitHub Pages lets browsers keep files for up to 10 minutes; a new tag
        makes them fetch fresh copies straight away. When you release changes,
-       replace every "v=2026-11-29.11" on this page with a new value (the date). -->
-  <link rel="stylesheet" href="css/styles.css?v=2026-11-29.11">
+       replace every "v=2026-11-29.12" on this page with a new value (the date). -->
+  <link rel="stylesheet" href="css/styles.css?v=2026-11-29.12">
   <!-- The import map gives each JavaScript module the same version tag, so the
        modules' own imports (e.g. "./config.js") also load fresh copies.
        Every file in js/ must be listed here. -->
   <script type="importmap">
     {
       "imports": {
-        "./js/app.js": "./js/app.js?v=2026-11-29.11",
-        "./js/card-image.js": "./js/card-image.js?v=2026-11-29.11",
-        "./js/cards.js": "./js/cards.js?v=2026-11-29.11",
-        "./js/config.js": "./js/config.js?v=2026-11-29.11",
-        "./js/debug.js": "./js/debug.js?v=2026-11-29.11",
-        "./js/dialog.js": "./js/dialog.js?v=2026-11-29.11",
-        "./js/feedback.js": "./js/feedback.js?v=2026-11-29.11",
-        "./js/groups.js": "./js/groups.js?v=2026-11-29.11",
-        "./js/save.js": "./js/save.js?v=2026-11-29.11",
-        "./js/shuffler.js": "./js/shuffler.js?v=2026-11-29.11",
-        "./js/storage.js": "./js/storage.js?v=2026-11-29.11",
-        "./js/swipe.js": "./js/swipe.js?v=2026-11-29.11",
-        "./js/theme.js": "./js/theme.js?v=2026-11-29.11",
-        "./js/timing.js": "./js/timing.js?v=2026-11-29.11"
+        "./js/app.js": "./js/app.js?v=2026-11-29.12",
+        "./js/card-image.js": "./js/card-image.js?v=2026-11-29.12",
+        "./js/cards.js": "./js/cards.js?v=2026-11-29.12",
+        "./js/config.js": "./js/config.js?v=2026-11-29.12",
+        "./js/debug.js": "./js/debug.js?v=2026-11-29.12",
+        "./js/dialog.js": "./js/dialog.js?v=2026-11-29.12",
+        "./js/feedback.js": "./js/feedback.js?v=2026-11-29.12",
+        "./js/groups.js": "./js/groups.js?v=2026-11-29.12",
+        "./js/save.js": "./js/save.js?v=2026-11-29.12",
+        "./js/shuffler.js": "./js/shuffler.js?v=2026-11-29.12",
+        "./js/storage.js": "./js/storage.js?v=2026-11-29.12",
+        "./js/swipe.js": "./js/swipe.js?v=2026-11-29.12",
+        "./js/theme.js": "./js/theme.js?v=2026-11-29.12",
+        "./js/timing.js": "./js/timing.js?v=2026-11-29.12"
       }
     }
   </script>
-  <script type="module" src="js/app.js?v=2026-11-29.11"></script>
+  <script type="module" src="js/app.js?v=2026-11-29.12"></script>
 </head>
 <body data-theme="neutral">
   <!-- One background layer per theme; css/styles.css fades between them -->
@@ -117,6 +117,8 @@
               <span class="chip-icon" aria-hidden="true">+</span><span class="chip-text">Go Deeper</span>
             </button>
           </div>
+          <!-- Large Groups: the card on top's mode and time, in the level's place -->
+          <p id="groups-mode-chip" class="mode-chip" hidden></p>
         </div>
 
         <!-- js/cards.js fills this with up to three cards -->

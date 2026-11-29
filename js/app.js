@@ -13,7 +13,9 @@ import { createCardStack } from './cards.js';
 import { debugLog } from './debug.js';
 import { askToConfirm, isDialogOpen } from './dialog.js';
 import { playCardChangeFeedback } from './feedback.js';
-import { groupsCardMatcher, loadGroupsSetup, openGroupsSetup } from './groups.js';
+import {
+  describeMode, groupsCardMatcher, loadGroupsSetup, openGroupsSetup, startCardTimer, stopCardTimer,
+} from './groups.js';
 import { saveImage } from './save.js';
 import { createShuffler } from './shuffler.js';
 import { clearSaved, loadSaved, save } from './storage.js';
@@ -33,6 +35,7 @@ const elements = {
   toggleSetting: document.getElementById('toggle-setting'),
   groupsSettingsButton: document.getElementById('groups-settings-button'),
   levelControls: document.querySelector('.level-controls'),
+  modeChip: document.getElementById('groups-mode-chip'),
   switchTemplate: document.getElementById('switch-template'),
   cardStack: document.getElementById('card-stack'),
   cardAnnouncer: document.getElementById('card-announcer'),
@@ -140,6 +143,8 @@ function buildCardContent(question) {
     canPass: CONFIG.sections[question.section].hasPassButton,
     isParty: question.party === true,
     isAdult: question.adult === true,
+    // Large Groups: mode name, time for the group size, instruction, timer
+    ...(question.mode ? describeMode(question.mode, session.groupsSetup.size) : {}),
   };
 }
 
@@ -147,6 +152,9 @@ function buildCardContent(question) {
 // and dares say who does them, so the difference isn't only visual.
 function describeForScreenReader(card) {
   const { dare, dareWho, party, adult } = CONFIG.cardLabels;
+  if (card.modeName) {
+    return `${card.modeName}, ${card.timeText}. ${card.text} ${card.instruction}`;
+  }
   let prefix = '';
   if (card.isParty) {
     prefix = `${party}. `;
@@ -240,6 +248,9 @@ function handleCardShown(position) {
     playCardChangeFeedback();
   }
   session.isFirstCardOfVisit = false;
+  if (CONFIG.sections[session.section].setupForm) {
+    showGroupsCard(question);
+  }
   debugLog('Card shown', {
     section: session.section,
     level: question ? question.level : session.level,
@@ -247,6 +258,16 @@ function handleCardShown(position) {
     party: question ? question.party === true : false,
     cardsLeftInPool: session.shuffler.cardsLeft(session.section, session.level, dealOptions()),
   });
+}
+
+// Large Groups: the mode chip above the card says the top card's mode and
+// time, and its timer (if it has one) starts from the beginning.
+function showGroupsCard(question) {
+  const card = buildCardContent(question);
+  elements.modeChip.textContent = card.modeName ? `${card.modeName} · ${card.timeText}` : '';
+  elements.modeChip.hidden = !card.modeName;
+  const timerElement = elements.cardStack.querySelector('.card[data-depth="0"] .card__timer');
+  startCardTimer(timerElement, question ? question.mode : null);
 }
 
 // ----------------------------------------------------------
@@ -492,6 +513,7 @@ function openSection(section, level, resumeCardId) {
   applyTheme(currentThemeName());
   // Large Groups: the gear reopens the setup form; no level controls
   elements.groupsSettingsButton.hidden = !CONFIG.sections[section].setupForm;
+  elements.modeChip.hidden = !CONFIG.sections[section].setupForm;
   elements.levelControls.hidden = !usesLevels;
   if (usesLevels) {
     updateLevelDisplay();
@@ -527,6 +549,7 @@ function closeCardStack() {
   forgetCardsAfter(session.currentPosition);
   session.cardStack.destroy();
   session.cardStack = null;
+  stopCardTimer();
 }
 
 // A section button was pressed: resume that section if it's where you
@@ -625,6 +648,10 @@ async function changeGroupsSetup() {
   session.groupsSetup = setup;
   savePlace('cards');
   session.cardStack.refreshUpcoming();
+  // A new group size changes the time on the chip
+  const question = session.history[session.currentPosition];
+  const card = buildCardContent(question);
+  elements.modeChip.textContent = card.modeName ? `${card.modeName} · ${card.timeText}` : '';
 }
 
 // Connect every button and the arrow keys. Runs once at startup.
@@ -683,14 +710,18 @@ async function saveCurrentCard() {
     // Use the words on screen: a wording change only applies from the next
     // card, so the card on top may still show the other wording.
     const shownText = elements.cardStack.querySelector('.card[data-depth="0"] .card__question');
+    const content = buildCardContent(question);
     const card = {
-      ...buildCardContent(question),
+      ...content,
       ...(shownText ? { text: shownText.textContent } : {}),
       level: question.level,
       levelName: CONFIG.levelNames[question.level],
+      // Large Groups: the mode and time go under the card instead of the level
+      modeLabel: content.modeName ? `${content.modeName} · ${content.timeText}` : '',
     };
     const blob = canvasToPngBlob(drawCardImage(card));
-    const fileName = `${CONFIG.cardImage.fileNamePrefix}-${question.section}-L${question.level}.png`;
+    const fileEnd = question.mode ? question.mode.replaceAll('_', '-') : `L${question.level}`;
+    const fileName = `${CONFIG.cardImage.fileNamePrefix}-${question.section}-${fileEnd}.png`;
     const result = await saveImage(blob, fileName);
     debugLog('Card saved', { cardId: question.id, fileName, result });
     if (result === 'downloaded') {

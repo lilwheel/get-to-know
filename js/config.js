@@ -226,6 +226,20 @@ export const CONFIG = {
         minutesBySize: { small: 2, medium: 2, large: 3 },
       },
     },
+    // The timers on Think & Pop and Pair Share cards. They start by themselves
+    // when the card comes to the top, never hide the question and have no
+    // buttons (some facilitators read the cards while planning, not live).
+    // Each step shows its label and counts down; then `done` shows.
+    timers: {
+      think_pop: {
+        steps: [{ label: 'Think quietly…', seconds: 10 }],
+        done: 'Call out your answers!',
+      },
+      pair_share: {
+        steps: [{ label: 'First speaker', seconds: 30 }, { label: 'Swap! Second speaker', seconds: 30 }],
+        done: "Time's up. Thank your partner!",
+      },
+    },
     labels: {
       heading: 'Set up Large Groups',
       size: 'Group size',
@@ -239,6 +253,8 @@ export const CONFIG = {
       helpButton: 'About',
       settings: 'Change setup',
       about: (minutes, sizeLabel) => `About ${minutes} min with a ${sizeLabel.toLowerCase()} group.`,
+      // The time on each card's mode chip, e.g. "about 2 min"
+      time: (minutes) => `about ${minutes} min`,
       close: 'Close',
     },
   },
