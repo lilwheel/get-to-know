@@ -5,7 +5,7 @@
 Swipeable question cards for getting to know each other. There are four sections:
 
 - **Icebreaker:** first dates and people who have just met.
-- **Large Groups:** warm-ups for a whole room (classes, lectures, youth groups, training), ages 12 and up. A setup form (with a Home button) picks the group size, audience age, online or in the room, and the modes (Think & Pop, Pair Share, 1-2-4-All, Mix & Mingle, Move) from a dropdown that lists what is ticked and opens by itself when nothing is. Always clean: no switches. In progress (Phase 7): 10 sample cards for now.
+- **Large Groups:** warm-ups for a whole room (classes, lectures, youth groups, training), ages 12 and up. A setup form (with a Home button) picks the group size, audience age, online or in the room, and the modes (Think & Pop, Pair Share, Speed Sharing, This or That) from a dropdown that lists what is ticked and opens by itself when nothing is. Always clean: no switches. In progress (Phase 7): 8 sample cards for now.
 - **Friends & Teammates:** a group around a table. Questions plus dares (quick activities for the whole table), with a Pass button on every card, an optional Party mode, and "We go way back" for old friends (half the cards become shared memories and catch-ups).
 - **Dating:** couples a few months in. Includes optional 18+ questions.
 
@@ -174,7 +174,7 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
 | `js/debug.js` | `debugLog()`, the **only** place that writes to the console, and only with `?debug=1`. | `debugLog` |
 | `data/questions.json` | The 3,340 cards for all three sections. See [The question bank](#5-the-question-bank). | — |
 | `fonts/` | Self-hosted web fonts, Latin characters only: Zen Maru Gothic 500 and 700 (body and questions) and Mochiy Pop One (headings and labels), about 41 KB in all, with their licences (`OFL-*.txt`, SIL Open Font License). Nothing is loaded from Google, so no visitor data reaches a third party. | — |
-| `data/sample-groups.json` | 10 Large Groups sample cards (2 per mode) until the real bank is written in Phase 7; then deleted. | — |
+| `data/sample-groups.json` | 8 Large Groups sample cards (2 per mode) until the real bank is written in Phase 7; then deleted. | — |
 | `data/sources.json` | The 38 verified sources the cards were based on (the footnote's "Card idea" link). | — |
 | `data/facts.json` | The 66 checked research findings shown as "Did you know?" in card footnotes, each with its study link. See [Fact format](#fact-format-datafactsjson). | — |
 | `scripts/validate.py` | Offline checker for the three data files (cards, sources and facts). Run it after any data change. | — |
@@ -335,10 +335,10 @@ The dare example shows the Friends & Teammates format, and a card without a rese
 
 | Field | Rule |
 | --- | --- |
-| `id` | `ice-<level>-<4 digits>` for Icebreaker, `date-<level>-<4 digits>` for Dating, `fri-<level>-<4 digits>` for Friends & Teammates, and `grp-<mode>-<4 digits>` for Large Groups (`pop`, `pair`, `124`, `mix` or `move`). Must agree with `section` and `level` (or `mode`), and be unique. |
+| `id` | `ice-<level>-<4 digits>` for Icebreaker, `date-<level>-<4 digits>` for Dating, `fri-<level>-<4 digits>` for Friends & Teammates, and `grp-<mode>-<4 digits>` for Large Groups (`pop`, `pair`, `speed` or `this`). Must agree with `section` and `level` (or `mode`), and be unique. |
 | `section` | `"icebreaker"`, `"dating"`, `"friends"` or `"groups"` (Large Groups). |
 | `level` | `1`, `2` or `3`, as a number, not a string. Large Groups cards have no level. |
-| `mode` | Large Groups only: `"think_pop"`, `"pair_share"`, `"one_two_four"`, `"mix_mingle"` or `"move"`. |
+| `mode` | Large Groups only: `"think_pop"`, `"pair_share"`, `"speed_sharing"` or `"this_or_that"`. |
 | `ages` | Large Groups only: the age bands the card suits, a list of any of `"12-15"`, `"16-18"` and `"adults"`. |
 | `category` | A short topic label, such as "Quirky habits". |
 | `adult` | `true` or `false`. `true` only in Dating levels 2 and 3; always `false` in Icebreaker and Friends. |
@@ -414,7 +414,7 @@ python3 scripts/validate.py
 It prints a counts table (total, 18+, party, nostalgic and dares for each section and level) and how many cards have a fact, then flags:
 - missing or wrong-type fields, and badly formed ids
 - 18+ cards outside Dating levels 2 and 3, party cards outside Friends, and nostalgic cards outside Friends or marked party or 18+
-- Large Groups cards: a level, a missing or unknown `mode` or `ages`, an id that doesn't match the mode, anything but a question, `adult`, `party` or `nostalgic` set to true, a Move card without two or more options joined by "or", and the child-safety word list (romance, alcohol, private details, bodies, money, beliefs and loss). `mode` and `ages` on any other card are flagged too.
+- Large Groups cards: a level, a missing or unknown `mode` or `ages`, an id that doesn't match the mode, anything but a question, `adult`, `party` or `nostalgic` set to true, a This or That card without two or more options joined by "or", and the child-safety word list (romance, alcohol, private details, bodies, money, beliefs and loss). `mode` and `ages` on any other card are flagged too.
 - Party mode safety: party cards that mention drinking other than "take a sip" (drink, chug, shot, "finish your" and similar)
 - questions that open like a yes/no question, and dares that end with "?"
 - unknown `source_id`s, and a `framework` that doesn't match its source

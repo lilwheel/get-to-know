@@ -195,7 +195,7 @@ export const CONFIG = {
     // Each mode: its name, the one-line instruction on its cards, the help
     // text behind its "?" button, an extra line for online sessions (or
     // null when it can't run online), and its time in minutes per group
-    // size. Large adds a minute to Move and Mix & Mingle for walking about.
+    // size. Large adds a minute to Speed Sharing and This or That for walking about.
     modes: {
       think_pop: {
         name: 'Think & Pop',
@@ -211,22 +211,15 @@ export const CONFIG = {
         online: 'Online: use breakout rooms of two.',
         minutesBySize: { small: 2, medium: 2, large: 2 },
       },
-      one_two_four: {
-        name: '1-2-4-All',
-        instruction: 'Think alone, then share in pairs, then in fours. 2 or 3 groups share with the room.',
-        help: 'Think alone, share with a partner, then join another pair to make four. Finally, 2 or 3 groups share their best idea with the room.',
-        online: 'Online: use breakout rooms of two, then four.',
-        minutesBySize: { small: 8, medium: 10, large: 12 },
-      },
-      mix_mingle: {
-        name: 'Mix & Mingle',
+      speed_sharing: {
+        name: 'Speed Sharing',
         instruction: 'Stand up and find a new partner to chat with. Swap partners twice more.',
         help: 'Everyone stands and finds a new partner for a quick chat, then swaps partners for two more rounds.',
         online: null,
         minutesBySize: { small: 4, medium: 5, large: 6 },
       },
-      move: {
-        name: 'Move',
+      this_or_that: {
+        name: 'This or That',
         instruction: 'Walk to the side of the room that matches your answer. 2 or 3 people say why.',
         help: 'The card gives a choice (e.g. "Beach or mountains?") and people walk to the side of the room that matches. Then 2 or 3 people say why.',
         online: null,

@@ -10,7 +10,7 @@ Checks data/sources.json, data/facts.json and data/questions.json and prints:
   - facts repeated on more than MAX_CARDS_PER_FACT cards (listed by count)
   - nostalgic cards ("We go way back") outside Friends, or marked party or 18+
   - Large Groups cards ("groups"): no level, a valid mode and ages, always a
-    question, never 18+, party or nostalgic, Move cards offering two or more
+    question, never 18+, party or nostalgic, This or That cards offering two or more
     options, and the child-safety word list (ages 12 and up)
   - exact duplicates (after lowercasing and removing punctuation)
   - near-duplicates (word-overlap similarity above 0.8); Large Groups cards
@@ -58,8 +58,8 @@ LEVELLED_SECTIONS = ("icebreaker", "dating", "friends")
 # Large Groups: cards have a mode (and the id says which) and the age bands
 # they suit, instead of a level. Ages 12 and up, always clean.
 GROUPS_SECTION = "groups"
-GROUPS_MODE_ID_PART = {"think_pop": "pop", "pair_share": "pair", "one_two_four": "124",
-                       "mix_mingle": "mix", "move": "move"}
+GROUPS_MODE_ID_PART = {"think_pop": "pop", "pair_share": "pair", "speed_sharing": "speed",
+                       "this_or_that": "this"}
 GROUPS_MODES = tuple(GROUPS_MODE_ID_PART)
 GROUPS_AGES = ("12-15", "16-18", "adults")
 GROUPS_ID_PATTERN = re.compile(r"^grp-(" + "|".join(GROUPS_MODE_ID_PART.values()) + r")-(\d{4})$")
@@ -309,7 +309,7 @@ def check_groups_fields(question, label):
 
 
 def check_groups_text(question, label):
-    """Large Groups wording: child-safety words, and Move cards that give a choice."""
+    """Large Groups wording: child-safety words, and This or That cards that give a choice."""
     text = question.get("text")
     if not is_filled_string(text):
         return []
@@ -318,10 +318,10 @@ def check_groups_text(question, label):
     found = [word for word in GROUPS_BANNED_WORDS if re.search(r"\b" + re.escape(word) + r"\b", lowered)]
     if found:
         problems.append(f"{label}: Large Groups card uses {', '.join(found)} (child-safety list)")
-    # A Move card sends people to sides of the room, so it needs at least two
+    # A This or That card sends people to sides of the room, so it needs at least two
     # options joined by "or" ("Beach or mountains?", "Cats, dogs or fish?").
-    if question.get("mode") == "move" and not re.search(r"\w[^?]*\bor\b\s+\w", text):
-        problems.append(f"{label}: Move card needs two or more clear options joined by 'or'")
+    if question.get("mode") == "this_or_that" and not re.search(r"\w[^?]*\bor\b\s+\w", text):
+        problems.append(f"{label}: This or That card needs two or more clear options joined by 'or'")
     return problems
 
 
@@ -331,7 +331,7 @@ def check_question_id(question, label):
     if is_groups_card(question):
         match = GROUPS_ID_PATTERN.match(str(question.get("id", "")))
         if not match:
-            return [f"{label}: Large Groups id must look like grp-pair-0001 (pop, pair, 124, mix or move)"]
+            return [f"{label}: Large Groups id must look like grp-pair-0001 (pop, pair, speed or this)"]
         if GROUPS_MODE_ID_PART.get(question.get("mode")) != match.group(1):
             return [f"{label}: id part '{match.group(1)}' doesn't match mode '{question.get('mode')}'"]
         return []

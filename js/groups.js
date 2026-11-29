@@ -225,7 +225,7 @@ function modeInputs() {
   return [...formElement.querySelectorAll('input[name="mode"]')];
 }
 
-// Move and Mix & Mingle need people in one room, so they can't run online.
+// Speed Sharing and This or That need people in one room, so they can't run online.
 function isModeAvailable(mode, online) {
   return !online || settings.modes[mode].online !== null;
 }

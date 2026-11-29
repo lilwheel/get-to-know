@@ -71,49 +71,14 @@
     "source_id": "kagan-structures"
   },
   {
-    "id": "grp-124-0001",
-    "section": "groups",
-    "category": "Ideas",
-    "adult": false,
-    "type": "question",
-    "party": false,
-    "nostalgic": false,
-    "mode": "one_two_four",
-    "ages": [
-      "12-15",
-      "16-18",
-      "adults"
-    ],
-    "text": "What would make this room a better place to learn or work together?",
-    "framework": "Liberating Structures",
-    "source_id": "ls-1-2-4-all"
-  },
-  {
-    "id": "grp-124-0002",
-    "section": "groups",
-    "category": "Ideas",
-    "adult": false,
-    "type": "question",
-    "party": false,
-    "nostalgic": false,
-    "mode": "one_two_four",
-    "ages": [
-      "16-18",
-      "adults"
-    ],
-    "text": "What's one rule every good team should agree on?",
-    "framework": "Liberating Structures",
-    "source_id": "ls-1-2-4-all"
-  },
-  {
-    "id": "grp-mix-0001",
+    "id": "grp-speed-0001",
     "section": "groups",
     "category": "Finding things in common",
     "adult": false,
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "mode": "mix_mingle",
+    "mode": "speed_sharing",
     "ages": [
       "12-15",
       "16-18",
@@ -124,14 +89,14 @@
     "source_id": "ls-impromptu-networking"
   },
   {
-    "id": "grp-mix-0002",
+    "id": "grp-speed-0002",
     "section": "groups",
     "category": "Finding things in common",
     "adult": false,
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "mode": "mix_mingle",
+    "mode": "speed_sharing",
     "ages": [
       "12-15",
       "16-18"
@@ -141,14 +106,14 @@
     "source_id": "large-group-ucsd"
   },
   {
-    "id": "grp-move-0001",
+    "id": "grp-this-0001",
     "section": "groups",
     "category": "This or that",
     "adult": false,
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "mode": "move",
+    "mode": "this_or_that",
     "ages": [
       "12-15",
       "16-18",
@@ -159,14 +124,14 @@
     "source_id": "large-group-rise"
   },
   {
-    "id": "grp-move-0002",
+    "id": "grp-this-0002",
     "section": "groups",
     "category": "This or that",
     "adult": false,
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "mode": "move",
+    "mode": "this_or_that",
     "ages": [
       "12-15",
       "16-18",

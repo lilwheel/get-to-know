@@ -135,3 +135,12 @@ I'd keep the plan's order. Each step is testable on its own, and P7-2 and P7-3 a
 **Validator.** Groups rules as planned, plus a child-safety word list. A rejection test with 11 test cards caught every broken one: 18+, party and nostalgic set to true, a Move card without options, a banned word ("crush"), a level, a bad age, an id that didn't match its mode, and a dare type. The near-duplicate check also caught a test card too close to an Icebreaker card, which keeps the Groups bank its own.
 
 **Shuffler.** Cards without a level share one pool per kind (`groups-all-general`). Other sections are unchanged.
+
+## Mode change (owner, 2026-11-29, after P7-2)
+
+- **1-2-4-All removed.** It's an idea-building structure (8–12 minutes), closer to the problem-solving prompts this phase leaves out than to a warm-up. Every remaining mode takes 1–6 minutes.
+- **Mix & Mingle is now "Speed Sharing"** (`speed_sharing`, ids `grp-speed-`).
+- **Move is now "This or That"** (`this_or_that`, ids `grp-this-`). "The Boat is Sinking" was considered and turned down: it's a known game with different rules (form groups of a called number).
+- **Four modes, still 300 cards:** about 75 per mode, with each age band at least 30 per mode.
+- The Liberating Structures 1-2-4-All source stays in `sources.json`. Liberating Structures' Impromptu Networking still backs Speed Sharing.
+- Sample cards: 8 (2 per mode).
