@@ -389,7 +389,8 @@
     ],
     "sections": [
       "icebreaker",
-      "friends"
+      "friends",
+      "groups"
     ],
     "adult_only": false
   },
@@ -740,7 +741,8 @@
     ],
     "sections": [
       "icebreaker",
-      "friends"
+      "friends",
+      "groups"
     ],
     "adult_only": false
   },
@@ -1073,6 +1075,70 @@
     ],
     "sections": [
       "friends"
+    ],
+    "adult_only": false
+  },
+  {
+    "id": "rowe-wait-time",
+    "text": "When teachers waited three to five seconds for answers instead of about one, pupils gave longer answers and more joined in unasked.",
+    "citation": "Rowe, 1972",
+    "title": "Wait-Time and Rewards as Instructional Variables: Their Influence on Language, Logic, and Fate Control",
+    "url": "https://eric.ed.gov/?id=ED061103",
+    "evidence": "When these two \"wait times\" are extended to three to five seconds, a number of changes occur in student variables. There are increases in the length of the response, the number of unsolicited appropriate responses",
+    "themes": [
+      "classroom",
+      "thinking-time"
+    ],
+    "sections": [
+      "groups"
+    ],
+    "adult_only": false
+  },
+  {
+    "id": "active-learning",
+    "text": "Across 225 studies of university science courses, students in lecture-only classes were 1.5 times more likely to fail than those in active-learning classes.",
+    "citation": "Freeman et al., 2014",
+    "title": "Active learning increases student performance in science, engineering, and mathematics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24821756/",
+    "evidence": "students in classes with traditional lecturing were 1.5 times more likely to fail than were students in classes with active learning.",
+    "themes": [
+      "classroom",
+      "active-learning"
+    ],
+    "sections": [
+      "groups"
+    ],
+    "adult_only": false
+  },
+  {
+    "id": "peer-discussion",
+    "text": "After talking a question over with neighbours, students understood it better, even when no one in the group knew the answer at first.",
+    "citation": "Smith et al., 2009",
+    "title": "Why peer discussion improves student performance on in-class concept questions",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19119232/",
+    "evidence": "Our results indicate that peer discussion enhances understanding, even when none of the students in a discussion group originally knows the correct answer.",
+    "themes": [
+      "classroom",
+      "discussion"
+    ],
+    "sections": [
+      "groups"
+    ],
+    "adult_only": false
+  },
+  {
+    "id": "classroom-activity",
+    "text": "In primary school studies, lessons with physical activity helped children stay on task in class.",
+    "citation": "Watson et al., 2017",
+    "title": "Effect of classroom-based physical activity interventions on academic and physical activity outcomes: a systematic review and meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28841890/",
+    "evidence": "classroom-based physical activity had a positive effect on improving on-task and reducing off-task classroom behaviour",
+    "themes": [
+      "classroom",
+      "movement"
+    ],
+    "sections": [
+      "groups"
     ],
     "adult_only": false
   }

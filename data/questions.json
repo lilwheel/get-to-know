@@ -46196,5 +46196,5300 @@
     "text": "What's the most meaningful thing intimacy has taught you about love?",
     "framework": "Gottman: Intimacy",
     "source_id": "gottman-intimacy-expressing-desires"
+  },
+  {
+    "id": "grp-pop-0003",
+    "section": "groups",
+    "category": "Food and favourites",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a food everyone should try at least once?",
+    "fact_id": "rowe-wait-time",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0004",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best thing to do on a rainy afternoon?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0005",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Which animal would make the funniest teacher or boss?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0006",
+    "section": "groups",
+    "category": "Skills",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a skill that looks easy but definitely isn't?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0007",
+    "section": "groups",
+    "category": "Skills",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the most useful thing you can learn in five minutes?",
+    "fact_id": "rowe-wait-time",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0008",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What would be the best superpower for a really busy week?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0009",
+    "section": "groups",
+    "category": "Music",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a song that always gets people singing along?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0010",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a sound that instantly makes you happy?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0011",
+    "section": "groups",
+    "category": "Inventions",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What invention from the last 20 years would you never give up?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0012",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a great name for a pet goldfish?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0013",
+    "section": "groups",
+    "category": "This room",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "If this room had a theme song, what would it be?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0014",
+    "section": "groups",
+    "category": "Food and favourites",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best topping to put on toast?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0015",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something that's better when it's shared?",
+    "fact_id": "rowe-wait-time",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0016",
+    "section": "groups",
+    "category": "Films and books",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a film almost everyone in this room has probably seen?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0017",
+    "section": "groups",
+    "category": "Food and favourites",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the most underrated vegetable?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0018",
+    "section": "groups",
+    "category": "Words",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a word you just love saying?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0019",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What would you call a brand-new bank holiday, and what would everyone do?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0020",
+    "section": "groups",
+    "category": "Jobs",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a job you'd like to try for just one day?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0021",
+    "section": "groups",
+    "category": "Kindness",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best way to cheer someone up?",
+    "fact_id": "rowe-wait-time",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0022",
+    "section": "groups",
+    "category": "Kindness",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a small kindness that makes a big difference?",
+    "fact_id": "rowe-wait-time",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0023",
+    "section": "groups",
+    "category": "Games",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a game you could play for hours?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0024",
+    "section": "groups",
+    "category": "Food and favourites",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What would be the perfect lunch for a picnic?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0025",
+    "section": "groups",
+    "category": "Seasons",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Which season has the best food, and why?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0026",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a smell that reminds you of summer?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0027",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something useful you've learned from a video online?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0028",
+    "section": "groups",
+    "category": "This room",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What should every classroom or office have?",
+    "fact_id": "active-learning",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0029",
+    "section": "groups",
+    "category": "Animals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the most impressive thing an animal can do?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0030",
+    "section": "groups",
+    "category": "Recommendations",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a book, show or game you'd recommend to everyone here?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0031",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a city or country you'd love to visit?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0032",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "If you could have any view from your window, what would it be?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0033",
+    "section": "groups",
+    "category": "Hobbies",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a hobby that more people should try?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0034",
+    "section": "groups",
+    "category": "Fun facts",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a fun fact you know that surprises people?",
+    "fact_id": "rowe-wait-time",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0035",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best thing about weekends?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0036",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "If you could add one rule to the world, what would it be?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0037",
+    "section": "groups",
+    "category": "Seasons",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best way to spend the first warm day of the year?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0038",
+    "section": "groups",
+    "category": "Seasons",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best thing about this time of year?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0039",
+    "section": "groups",
+    "category": "Sport",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a sport you'd love to see in the next Olympics?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0040",
+    "section": "groups",
+    "category": "Inventions",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the first job you'd give a robot helper?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0041",
+    "section": "groups",
+    "category": "Food and favourites",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What food smells even better than it tastes?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0042",
+    "section": "groups",
+    "category": "Inventions",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's an everyday object you'd redesign?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0043",
+    "section": "groups",
+    "category": "Food and favourites",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best ice cream flavour of all time?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0044",
+    "section": "groups",
+    "category": "This group",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something this group would be great at together?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0045",
+    "section": "groups",
+    "category": "Local",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a place nearby you'd recommend to a visitor?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0046",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a brilliant name for a band?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0047",
+    "section": "groups",
+    "category": "Curiosity",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a question you'd ask a famous scientist?",
+    "fact_id": "rowe-wait-time",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0048",
+    "section": "groups",
+    "category": "Animals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the funniest animal you can think of?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0049",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "If you could instantly speak any language, which would you choose?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0050",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best thing to bring on a school or work trip?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0051",
+    "section": "groups",
+    "category": "Food and favourites",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a fruit that deserves more love?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0052",
+    "section": "groups",
+    "category": "Skills",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a talent you'd love to have overnight?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0053",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What would you put in a time capsule for people in 100 years?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0054",
+    "section": "groups",
+    "category": "Teamwork",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What makes a really good teammate?",
+    "fact_id": "rowe-wait-time",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0055",
+    "section": "groups",
+    "category": "Food and favourites",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best part of a good breakfast?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0056",
+    "section": "groups",
+    "category": "Inventions",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What gadget would you invent to make mornings easier?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0057",
+    "section": "groups",
+    "category": "Films and books",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Which film or book character would you like as a friend?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0058",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's one thing that always makes you laugh?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0059",
+    "section": "groups",
+    "category": "Games",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best board or card game?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0060",
+    "section": "groups",
+    "category": "Music",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What sound would you put on a calm playlist?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0061",
+    "section": "groups",
+    "category": "Outdoors",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's an outdoor activity everyone should try once?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0062",
+    "section": "groups",
+    "category": "Food and favourites",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a dessert you could eat every single day?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0063",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the most fun way to get from A to B?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0064",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a habit that makes a day go better?",
+    "fact_id": "rowe-wait-time",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0065",
+    "section": "groups",
+    "category": "This group",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a goal that would be fun to share with this group?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0066",
+    "section": "groups",
+    "category": "Animals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "If you could swap places with an animal for a day, which would you pick?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0067",
+    "section": "groups",
+    "category": "Teamwork",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best compliment someone could give a team?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0068",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a famous landmark you'd love to see in person?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0069",
+    "section": "groups",
+    "category": "Food and favourites",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a weird food combination that actually works?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0070",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best thing about learning something new?",
+    "fact_id": "rowe-wait-time",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0071",
+    "section": "groups",
+    "category": "Inventions",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's an app or website you'd love someone to invent?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0072",
+    "section": "groups",
+    "category": "This group",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What should we name this group?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pop-0073",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a fun way to start a Monday?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-pop-0074",
+    "section": "groups",
+    "category": "This room",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What would make a school or work day 10% better?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pop-0075",
+    "section": "groups",
+    "category": "Curiosity",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "think_pop",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a question you'd love to be asked today?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-unc"
+  },
+  {
+    "id": "grp-pair-0003",
+    "section": "groups",
+    "category": "This week",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something you're looking forward to this week?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0004",
+    "section": "groups",
+    "category": "Small wins",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a small win you've had recently?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0005",
+    "section": "groups",
+    "category": "Advice",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best advice anyone has ever given you?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0006",
+    "section": "groups",
+    "category": "Places",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Where's a place you feel really relaxed?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0007",
+    "section": "groups",
+    "category": "Skills",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something you can explain better than most people?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0008",
+    "section": "groups",
+    "category": "Hobbies",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a hobby you got into recently?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0009",
+    "section": "groups",
+    "category": "Films and books",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a book, film or show that changed how you think about something?",
+    "fact_id": "peer-discussion",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0010",
+    "section": "groups",
+    "category": "Days out",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best day out you've had this year?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0011",
+    "section": "groups",
+    "category": "Skills",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a skill you taught yourself?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0012",
+    "section": "groups",
+    "category": "People",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Who's someone you admire, and why?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0013",
+    "section": "groups",
+    "category": "Goals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a goal you're working towards right now?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0014",
+    "section": "groups",
+    "category": "This week",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something that made you smile this week?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0015",
+    "section": "groups",
+    "category": "Free time",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What would your perfect Saturday look like?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0016",
+    "section": "groups",
+    "category": "Skills",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a talent you have that people might not guess?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0017",
+    "section": "groups",
+    "category": "Challenges",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a challenge you enjoyed taking on?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0018",
+    "section": "groups",
+    "category": "Free time",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite way to unwind after a busy day?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0019",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a food you didn't like when you were younger but enjoy now?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0020",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a trip you'd love to take one day?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0021",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something you're proud of learning?",
+    "fact_id": "active-learning",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0022",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a mistake that turned out to be useful?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0023",
+    "section": "groups",
+    "category": "Friendship",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What makes a good friend, in your view?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0024",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the most interesting thing you've learned this month?",
+    "fact_id": "peer-discussion",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0025",
+    "section": "groups",
+    "category": "Music",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "If you could master any instrument, which would it be, and why?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0026",
+    "section": "groups",
+    "category": "Jobs",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a job you thought you'd do when you were younger?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0027",
+    "section": "groups",
+    "category": "Music",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a song that puts you in a good mood?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0028",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something you'd like to learn more about?",
+    "fact_id": "peer-discussion",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0029",
+    "section": "groups",
+    "category": "Mornings",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a small thing that makes your mornings better?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0030",
+    "section": "groups",
+    "category": "Places",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Where would you take a friend visiting your town for the first time?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0031",
+    "section": "groups",
+    "category": "Sport",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a sport or activity you enjoy watching or playing?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0032",
+    "section": "groups",
+    "category": "Recommendations",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a hidden gem of a film or book you'd recommend?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0033",
+    "section": "groups",
+    "category": "Kindness",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best present you've ever given someone?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0034",
+    "section": "groups",
+    "category": "Changing your mind",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something you've changed your mind about?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0035",
+    "section": "groups",
+    "category": "Friendship",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a tradition you'd love to start with friends?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0036",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the most useful thing you own?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0037",
+    "section": "groups",
+    "category": "Teamwork",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "When did you feel really part of a team?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0038",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What would you do with an extra hour every day?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0039",
+    "section": "groups",
+    "category": "Skills",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a skill you'd love to swap with your partner right now?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0040",
+    "section": "groups",
+    "category": "Curiosity",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something that always makes you curious?",
+    "fact_id": "peer-discussion",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0041",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite thing to cook or make?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0042",
+    "section": "groups",
+    "category": "Curiosity",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a question you'd love to ask an expert?",
+    "fact_id": "peer-discussion",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0043",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best part of your usual week?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0044",
+    "section": "groups",
+    "category": "Goals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something new you'd like to try this year?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0045",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a piece of technology you couldn't do without?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0046",
+    "section": "groups",
+    "category": "Games",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a game you loved playing when you were younger?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0047",
+    "section": "groups",
+    "category": "Kindness",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the kindest thing a stranger has done for you?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0048",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your idea of a perfect holiday?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0049",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What helps you concentrate when you need to focus?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0050",
+    "section": "groups",
+    "category": "Curiosity",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a topic you could talk about for ages?",
+    "fact_id": "peer-discussion",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0051",
+    "section": "groups",
+    "category": "Advice",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What tip would you give someone starting at this school or job?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0052",
+    "section": "groups",
+    "category": "Hobbies",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a hobby you'd love to try if you had the time?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0053",
+    "section": "groups",
+    "category": "Words",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a quote or saying you like?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0054",
+    "section": "groups",
+    "category": "Places",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a place you've been that surprised you?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0055",
+    "section": "groups",
+    "category": "Kindness",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something you're good at that helps other people?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0056",
+    "section": "groups",
+    "category": "Small wins",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something you've practised that's got easier over time?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0057",
+    "section": "groups",
+    "category": "Memories",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a smell or sound that brings back a happy memory?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0058",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best class, course or training you've ever done?",
+    "fact_id": "active-learning",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0059",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What would you invent to help your community?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0060",
+    "section": "groups",
+    "category": "Goals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a habit you'd like to build?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0061",
+    "section": "groups",
+    "category": "Outdoors",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite way to spend time outdoors?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0062",
+    "section": "groups",
+    "category": "Recommendations",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a TV series you'd recommend, and why?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0063",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something you look forward to every year?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0064",
+    "section": "groups",
+    "category": "People",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Which famous person would you like to have lunch with, and what would you ask?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0065",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18"
+    ],
+    "text": "What's a skill you think everyone should learn at school?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0066",
+    "section": "groups",
+    "category": "Places",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best thing about this town or city?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0067",
+    "section": "groups",
+    "category": "Kindness",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a job you'd happily do to help a friend?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0068",
+    "section": "groups",
+    "category": "Challenges",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a challenge you'd like to try with a friend?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0069",
+    "section": "groups",
+    "category": "Fun facts",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a fun fact about you that most people here don't know?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0070",
+    "section": "groups",
+    "category": "Jobs",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a job you think would be really fun?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0071",
+    "section": "groups",
+    "category": "Small wins",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something you've made that you're proud of?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-pair-0072",
+    "section": "groups",
+    "category": "Animals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's an animal you'd love to see in the wild?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-structures"
+  },
+  {
+    "id": "grp-pair-0073",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best thing you've learned from a teacher or coach?",
+    "fact_id": "active-learning",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-overview-emstudio"
+  },
+  {
+    "id": "grp-pair-0074",
+    "section": "groups",
+    "category": "This group",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's one thing that would make this group even better?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-history"
+  },
+  {
+    "id": "grp-pair-0075",
+    "section": "groups",
+    "category": "This session",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "pair_share",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What do you hope to get out of today's session?",
+    "framework": "Kagan: Structures",
+    "source_id": "kagan-timed-pair-share"
+  },
+  {
+    "id": "grp-speed-0003",
+    "section": "groups",
+    "category": "Finding things in common",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Find one food you and your partner both love. What is it?",
+    "fact_id": "liking-gap",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0004",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the last thing that made you laugh out loud?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0005",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your go-to snack?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0006",
+    "section": "groups",
+    "category": "Finding things in common",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Find something you've both never tried. What would you try first?",
+    "fact_id": "liking-gap",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0007",
+    "section": "groups",
+    "category": "Free time",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite way to spend a free afternoon?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0008",
+    "section": "groups",
+    "category": "Games",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Which app or game do you open most?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0009",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best thing you've eaten this week?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0010",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a place you'd both like to visit?",
+    "fact_id": "weak-ties-happiness",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0011",
+    "section": "groups",
+    "category": "Seasons",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite season, and what do you do in it?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0012",
+    "section": "groups",
+    "category": "Skills",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a skill you could teach your partner in one minute?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0013",
+    "section": "groups",
+    "category": "Films",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a film you could watch again and again?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0014",
+    "section": "groups",
+    "category": "Outdoors",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite way to spend a sunny day?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0015",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the most interesting place you've been this year?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0016",
+    "section": "groups",
+    "category": "Hobbies",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a hobby you'd recommend to your partner?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0017",
+    "section": "groups",
+    "category": "Music",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What song are you listening to most right now?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0018",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite breakfast?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0019",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What superpower would you pick, and what would you do first?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0020",
+    "section": "groups",
+    "category": "Films",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a cartoon or character you loved growing up?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0021",
+    "section": "groups",
+    "category": "Music",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best kind of music to work or study to?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0022",
+    "section": "groups",
+    "category": "Sport",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite sport to watch or play?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0023",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a meal you'd happily have every week?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0024",
+    "section": "groups",
+    "category": "This room",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Where's your favourite spot in this building?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0025",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "If you could explore any time in history for a day, when would it be?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0026",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite way to get around: walking, cycling, bus or something else?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0027",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best tip you've ever been given?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0028",
+    "section": "groups",
+    "category": "Animals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite animal, and why?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0029",
+    "section": "groups",
+    "category": "Games",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a game you're really good at?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0030",
+    "section": "groups",
+    "category": "This week",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's one thing on your to-do list this week that you're excited about?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0031",
+    "section": "groups",
+    "category": "Books",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a book or comic you'd recommend?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0032",
+    "section": "groups",
+    "category": "Friendship",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite thing to do with friends?",
+    "fact_id": "weak-ties-happiness",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0033",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the most fun you've had learning something?",
+    "fact_id": "peer-discussion",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0034",
+    "section": "groups",
+    "category": "Kindness",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best gift you could give someone that costs nothing?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0035",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite pizza topping?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0036",
+    "section": "groups",
+    "category": "Making things",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something you've made with your hands?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0037",
+    "section": "groups",
+    "category": "Finding things in common",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Find something you both like that nobody else here might. What is it?",
+    "fact_id": "weak-ties-happiness",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0038",
+    "section": "groups",
+    "category": "Recommendations",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a TV theme tune you could hum right now?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0039",
+    "section": "groups",
+    "category": "Weather",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite kind of weather, and why?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0040",
+    "section": "groups",
+    "category": "Jobs",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a job that looks fun from the outside?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0041",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the funniest thing that happened to you this month?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0042",
+    "section": "groups",
+    "category": "Hobbies",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's an activity that makes you lose track of time?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0043",
+    "section": "groups",
+    "category": "Skills",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a skill you're learning at the moment?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0044",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Where would you love to live for a year?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0045",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best thing about your favourite subject or topic?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0046",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a sound you love?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0047",
+    "section": "groups",
+    "category": "Free time",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite thing to do on a weekend morning?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0048",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a food from another country that you love?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0049",
+    "section": "groups",
+    "category": "Goals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a goal you've got for this month?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0050",
+    "section": "groups",
+    "category": "Mornings",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's one thing you'd change about your morning routine?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0051",
+    "section": "groups",
+    "category": "Fun facts",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the coolest fact you know about space or nature?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0052",
+    "section": "groups",
+    "category": "Music",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite kind of music to dance to?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0053",
+    "section": "groups",
+    "category": "Recommendations",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best thing you've watched recently?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0054",
+    "section": "groups",
+    "category": "Gratitude",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a small thing you're grateful for today?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0055",
+    "section": "groups",
+    "category": "Games",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a game you'd teach a new friend?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0056",
+    "section": "groups",
+    "category": "Skills",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a skill you think will matter in 20 years?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0057",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite thing about learning in a group?",
+    "fact_id": "peer-discussion",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0058",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a festival or event you'd love to go to?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0059",
+    "section": "groups",
+    "category": "Free time",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the best way to wake yourself up when you're sleepy?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0060",
+    "section": "groups",
+    "category": "Inventions",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's an invention you'd love to see in the future?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0061",
+    "section": "groups",
+    "category": "Music",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a song you know all the words to?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0062",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something new you tried recently?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0063",
+    "section": "groups",
+    "category": "This group",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite thing about this group so far?",
+    "fact_id": "weak-ties-happiness",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0064",
+    "section": "groups",
+    "category": "Sport",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a team you support or follow?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0065",
+    "section": "groups",
+    "category": "Places",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's the most beautiful place you've seen?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0066",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a food you've always wanted to try?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0067",
+    "section": "groups",
+    "category": "Making things",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite way to be creative?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0068",
+    "section": "groups",
+    "category": "Outdoors",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a fun thing you've done outdoors this year?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0069",
+    "section": "groups",
+    "category": "Recommendations",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a podcast, video or channel you'd recommend?",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0070",
+    "section": "groups",
+    "category": "Games",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite game to play with a group?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0071",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's something that always cheers you up?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0072",
+    "section": "groups",
+    "category": "This group",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a skill you'd like to learn from someone in this room?",
+    "fact_id": "weak-ties-happiness",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-speed-0073",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's your favourite snack for a film night?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-speed-0074",
+    "section": "groups",
+    "category": "Places",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's a place that makes you feel adventurous?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-speed-0075",
+    "section": "groups",
+    "category": "This group",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "speed_sharing",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "What's one thing you're looking forward to after today?",
+    "fact_id": "weak-ties-happiness",
+    "framework": "Liberating Structures",
+    "source_id": "ls-impromptu-networking"
+  },
+  {
+    "id": "grp-this-0003",
+    "section": "groups",
+    "category": "Animals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Cats or dogs?",
+    "fact_id": "classroom-activity",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0004",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Pizza or pasta?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0005",
+    "section": "groups",
+    "category": "Seasons",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Summer or winter?",
+    "fact_id": "classroom-activity",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0006",
+    "section": "groups",
+    "category": "Stories",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Books or films?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0007",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Sweet or savoury?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0008",
+    "section": "groups",
+    "category": "Places",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "City or countryside?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0009",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Sunrise or sunset?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0010",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Tea or hot chocolate?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0011",
+    "section": "groups",
+    "category": "Games",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Board games or video games?",
+    "fact_id": "classroom-activity",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0012",
+    "section": "groups",
+    "category": "Free time",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Reading or listening to music?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0013",
+    "section": "groups",
+    "category": "Free time",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Indoor or outdoor activities?",
+    "fact_id": "classroom-activity",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0014",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Send a message or make a call?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0015",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Superhero or wizard?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0016",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Fly or be invisible?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0017",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "A day trip to the past or to the future?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0018",
+    "section": "groups",
+    "category": "Weather",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Rain or snow?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0019",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Chocolate or crisps?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0020",
+    "section": "groups",
+    "category": "Sport",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Football or basketball?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0021",
+    "section": "groups",
+    "category": "Films",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Comedy or adventure films?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0022",
+    "section": "groups",
+    "category": "Habits",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Plan everything or go with the flow?",
+    "fact_id": "classroom-activity",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0023",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Breakfast or dinner: which is the best meal?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0024",
+    "section": "groups",
+    "category": "Making things",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Drawing or writing?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0025",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Train or plane?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0026",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Spicy or mild?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0027",
+    "section": "groups",
+    "category": "Curiosity",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Dinosaurs or space?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0028",
+    "section": "groups",
+    "category": "Teamwork",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Work alone or in a team?",
+    "fact_id": "classroom-activity",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0029",
+    "section": "groups",
+    "category": "Places",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Ocean or forest?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0030",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Ice cream or cake?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0031",
+    "section": "groups",
+    "category": "Music",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Singing or dancing?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0032",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Robots or aliens?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0033",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Window seat or aisle seat?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0034",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Camping or a hotel?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0035",
+    "section": "groups",
+    "category": "Days out",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Theme park or museum?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0036",
+    "section": "groups",
+    "category": "Everyday life",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Bike or scooter?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0037",
+    "section": "groups",
+    "category": "Stories",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Fiction or non-fiction?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0038",
+    "section": "groups",
+    "category": "Free time",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Breakfast in bed or picnic in the park?",
+    "fact_id": "classroom-activity",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0039",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Apples or bananas?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0040",
+    "section": "groups",
+    "category": "Teamwork",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Talk or listen?",
+    "fact_id": "classroom-activity",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0041",
+    "section": "groups",
+    "category": "Teamwork",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Big group or small group?",
+    "fact_id": "classroom-activity",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0042",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Numbers or words?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0043",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Art or science?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0044",
+    "section": "groups",
+    "category": "Habits",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Early start or late finish?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0045",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Pancakes or waffles?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0046",
+    "section": "groups",
+    "category": "Games",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Puzzle or quiz?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0047",
+    "section": "groups",
+    "category": "Days out",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Swimming pool or beach?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0048",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Be famous or be a genius?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0049",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Explore the deep sea or outer space?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0050",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Live in a treehouse or a houseboat?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0051",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Talk to animals or speak every language?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0052",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Breakfast for dinner or dinner for breakfast?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0053",
+    "section": "groups",
+    "category": "Weather",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Thunderstorm or rainbow?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0054",
+    "section": "groups",
+    "category": "Music",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Podcast or playlist?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0055",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Strawberries or blueberries?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0056",
+    "section": "groups",
+    "category": "Stories",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Paper book or e-reader?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0057",
+    "section": "groups",
+    "category": "Days out",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Fireworks or a light show?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0058",
+    "section": "groups",
+    "category": "Days out",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Zoo or aquarium?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0059",
+    "section": "groups",
+    "category": "Stories",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Comics or novels?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0060",
+    "section": "groups",
+    "category": "Weather",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Snow day or beach day?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0061",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Learn to code or learn to cook?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0062",
+    "section": "groups",
+    "category": "Free time",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Film night or games night?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0063",
+    "section": "groups",
+    "category": "Teamwork",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Lead the team or support the team?",
+    "fact_id": "classroom-activity",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0064",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Sandwich or wrap?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0065",
+    "section": "groups",
+    "category": "This room",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Window open or window closed?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0066",
+    "section": "groups",
+    "category": "Travel",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Car journey or train journey?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0067",
+    "section": "groups",
+    "category": "Learning",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Build it or design it?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0068",
+    "section": "groups",
+    "category": "Animals",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Big pets or small pets?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0069",
+    "section": "groups",
+    "category": "Sport",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Watch the match or play the match?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0070",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Try every flavour or stick to a favourite?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0071",
+    "section": "groups",
+    "category": "Food",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Save the best till last or eat it first?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0072",
+    "section": "groups",
+    "category": "Stories",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Mystery or fantasy?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
+  },
+  {
+    "id": "grp-this-0073",
+    "section": "groups",
+    "category": "Imagination",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Time traveller or space explorer?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-ucsd"
+  },
+  {
+    "id": "grp-this-0074",
+    "section": "groups",
+    "category": "Places",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Castle or lighthouse?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-groupdynamix"
+  },
+  {
+    "id": "grp-this-0075",
+    "section": "groups",
+    "category": "This room",
+    "adult": false,
+    "type": "question",
+    "party": false,
+    "nostalgic": false,
+    "mode": "this_or_that",
+    "ages": [
+      "12-15",
+      "16-18",
+      "adults"
+    ],
+    "text": "Quiet room or busy room?",
+    "framework": "Large-group facilitation",
+    "source_id": "large-group-rise"
   }
 ]
