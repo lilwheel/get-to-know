@@ -117,3 +117,5 @@ I'd keep the plan's order. Each step is testable on its own, and P7-2 and P7-3 a
 - At today's text size, "Large Groups" wraps to two lines, so the row is 194 px tall (218 px on phones) against 134 px for a full button.
 - The fix: a slightly smaller name size in the split row, so "Large Groups" stays on one line where it fits, and tighter title spacing on short screens. Today 1024 × 600 already overflows by 16 px; the goal is no scrolling there. Phones may scroll slightly, as they do now.
 - This replaces the 2 × 2 grid idea in section 6.
+
+**Split button follow-up (owner: halves must be evenly split).** Second mock-up with `grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)`: both halves are exactly the same size (164 × 177 px at 375 wide, 184 × 192 px at 1024 wide), with equal heights. "Large Groups" sits on two lines at any readable size in a half this narrow, balanced against Icebreaker's two-line description. The split row's name size is `clamp(1.15rem, 4.9vw, 1.45rem)`. At 1024 × 600 the screen is 44 px too tall, so P7-2 tightens the title and gaps on short screens to remove the scroll.
