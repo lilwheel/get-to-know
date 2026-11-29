@@ -151,3 +151,10 @@ Effort saved: one checkpoint sweep, and the bank is rewritten once. Nostalgic ca
 4. **Save image without a finding:** a small "Card idea: …" credit takes the narration box's place.
 
 Order: P6-1 and P6-2 merged as proposed, pending the owner's "continue".
+
+## Outcome (2026-11-29)
+
+- P6-1 + P6-2 (merged): `nostalgic` on every card; `fact_id` optional, max 15 cards per finding. Reviewers kept 731 best fits; 2,609 cards show only their Card idea link. Save image shows "Card idea: …" when there's no finding.
+- P6-3: 150 nostalgic cards (60 / 50 / 40; 128 questions, 22 dares). Sources added: two Conversation Cards decks and Beni Tanı (framework "Nostalgia"). Findings added: three from Wildschut et al. 2006 and 2010, checked against the PubMed abstracts. 28 nostalgic cards carry a finding.
+- P6-4: `wayBack` switch ("BFF" on phones). The shuffler's 18+ plan became a shared mixed-in plan (`MIX_KINDS`): 1 nostalgic card in every 2. `themeModifier: 'wayback'` gives three sepia themes. The toolbar stacks (`.is-stacked`) when three switches don't fit.
+- Totals now: 3,490 cards, 27 sources, 66 facts, 759 cards with a finding.

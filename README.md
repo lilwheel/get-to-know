@@ -5,7 +5,7 @@
 Swipeable question cards for getting to know each other. There are three sections, each with three levels:
 
 - **Icebreaker:** first dates and people who have just met.
-- **Friends & Teammates:** a group around a table. Questions plus dares (quick activities for the whole table), with a Pass button on every card, and an optional Party mode.
+- **Friends & Teammates:** a group around a table. Questions plus dares (quick activities for the whole table), with a Pass button on every card, an optional Party mode, and "We go way back" for old friends (half the cards become shared memories and catch-ups).
 - **Dating:** couples a few months in. Includes optional 18+ questions.
 
 The app is a static site: plain HTML, CSS and JavaScript. It has no backend, no build step, no accounts and no tracking.
