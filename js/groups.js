@@ -1,0 +1,219 @@
+// ==========================================================
+// Large Groups
+// The setup form shown when the section opens (and from the gear button):
+// group size, audience age, online session and the modes to deal. Also
+// says which cards fit a setup, and how long a mode takes. Every word and
+// number comes from CONFIG.groups.
+// ==========================================================
+
+import { CONFIG } from './config.js';
+import { debugLog } from './debug.js';
+import { askToConfirm } from './dialog.js';
+import { loadSaved, save } from './storage.js';
+
+const settings = CONFIG.groups;
+const dialogElement = document.getElementById('groups-setup');
+const formElement = document.getElementById('groups-setup-form');
+const onlineInput = document.getElementById('groups-online');
+const startButton = document.getElementById('groups-start');
+const noteElement = document.getElementById('groups-setup-note');
+const START_VALUE = 'start';
+let isFormBuilt = false;
+
+// ----------------------------------------------------------
+// Public
+// ----------------------------------------------------------
+
+// The setup saved in this tab, or the defaults. Anything that no longer
+// matches CONFIG (a renamed mode, say) falls back to its default.
+export function loadGroupsSetup() {
+  const saved = loadSaved(settings.storageKey, null, 'session');
+  const defaults = settings.defaultSetup;
+  if (saved === null || typeof saved !== 'object') {
+    return { ...defaults };
+  }
+  const setup = {
+    size: Object.hasOwn(settings.sizes, saved.size) ? saved.size : defaults.size,
+    age: Object.hasOwn(settings.ages, saved.age) ? saved.age : defaults.age,
+    online: saved.online === true,
+    modes: Array.isArray(saved.modes) ? saved.modes.filter((mode) => Object.hasOwn(settings.modes, mode)) : [],
+  };
+  setup.modes = setup.modes.filter((mode) => isModeAvailable(mode, setup.online));
+  return setup;
+}
+
+// Show the setup form filled in with `setup`. Resolves with the new setup
+// after Start (and saves it for this tab), or null if the form was closed
+// with Escape.
+export function openGroupsSetup(setup) {
+  buildFormOnce();
+  fillForm(setup);
+  dialogElement.returnValue = '';
+  dialogElement.showModal();
+  // Start on the chosen group size, the form's first question
+  formElement.querySelector('input[name="size"]:checked').focus();
+  return new Promise((resolve) => {
+    dialogElement.addEventListener('close', () => {
+      if (dialogElement.returnValue !== START_VALUE) {
+        resolve(null);
+        return;
+      }
+      const newSetup = readForm();
+      save(settings.storageKey, newSetup, 'session');
+      debugLog('Groups setup', newSetup);
+      resolve(newSetup);
+    }, { once: true });
+  });
+}
+
+// A test for the shuffler: true if a card fits the setup (a ticked mode,
+// tagged for the chosen age, and able to run online if the session is online).
+export function groupsCardMatcher(setup) {
+  return (question) => setup.modes.includes(question.mode)
+    && Array.isArray(question.ages) && question.ages.includes(setup.age)
+    && isModeAvailable(question.mode, setup.online);
+}
+
+// How many minutes a mode takes for a group size.
+export function minutesFor(mode, size) {
+  return settings.modes[mode].minutesBySize[size];
+}
+
+// ----------------------------------------------------------
+// Building the form (once, from CONFIG.groups)
+// ----------------------------------------------------------
+
+function buildFormOnce() {
+  if (isFormBuilt) {
+    return;
+  }
+  isFormBuilt = true;
+  const { labels } = settings;
+  document.getElementById('groups-setup-heading').textContent = labels.heading;
+  document.getElementById('groups-size-legend').textContent = labels.size;
+  document.getElementById('groups-age-legend').textContent = labels.age;
+  document.getElementById('groups-modes-legend').textContent = labels.modes;
+  document.getElementById('groups-online-label').textContent = labels.online;
+  startButton.textContent = labels.start;
+
+  document.getElementById('groups-size-choices').append(...Object.entries(settings.sizes)
+    .map(([value, size]) => createChip('radio', 'size', value, size.label, size.detail)));
+  document.getElementById('groups-age-choices').append(...Object.entries(settings.ages)
+    .map(([value, label]) => createChip('radio', 'age', value, label, '')));
+  document.getElementById('groups-mode-choices').append(...Object.keys(settings.modes).map(createModeOption));
+
+  formElement.addEventListener('change', updateFormState);
+}
+
+// One chip: a real radio or checkbox inside a label, with optional small text.
+function createChip(type, name, value, label, detail) {
+  const chip = document.createElement('label');
+  chip.className = 'choice-chip';
+  const input = document.createElement('input');
+  input.type = type;
+  input.name = name;
+  input.value = value;
+  chip.append(input);
+  if (type === 'checkbox') {
+    const box = document.createElement('span');
+    box.className = 'choice-chip__box';
+    box.setAttribute('aria-hidden', 'true');
+    chip.append(box);
+  }
+  const text = document.createElement('span');
+  text.className = 'choice-chip__text';
+  const labelElement = document.createElement('span');
+  labelElement.textContent = label;
+  const detailElement = document.createElement('span');
+  detailElement.className = 'choice-chip__detail';
+  detailElement.textContent = detail;
+  detailElement.hidden = detail === '';
+  text.append(labelElement, detailElement);
+  chip.append(text);
+  return chip;
+}
+
+// One mode row: its tick box chip and a "?" button that opens its help.
+function createModeOption(mode) {
+  const option = document.createElement('div');
+  option.className = 'mode-option';
+  const chip = createChip('checkbox', 'mode', mode, settings.modes[mode].name, '');
+  const helpButton = document.createElement('button');
+  helpButton.type = 'button';
+  helpButton.className = 'control-button help-button';
+  helpButton.textContent = '?';
+  helpButton.setAttribute('aria-label', `${settings.labels.helpButton} ${settings.modes[mode].name}`);
+  helpButton.addEventListener('click', () => showModeHelp(mode));
+  option.append(chip, helpButton);
+  return option;
+}
+
+// The "?" pop-up: what the mode is, how long it takes with the chosen group
+// size, and how to run it online when the session is online.
+function showModeHelp(mode) {
+  const { name, help, online } = settings.modes[mode];
+  const size = readForm().size;
+  const lines = [help, settings.labels.about(minutesFor(mode, size), settings.sizes[size].label)];
+  if (onlineInput.checked) {
+    lines.push(online === null ? settings.labels.notOnline : online);
+  }
+  askToConfirm({ heading: name, message: lines.join('\n'), confirmLabel: settings.labels.close, showCancel: false });
+}
+
+// ----------------------------------------------------------
+// Filling, reading and updating the form
+// ----------------------------------------------------------
+
+function fillForm(setup) {
+  setRadio('size', setup.size);
+  setRadio('age', setup.age);
+  onlineInput.checked = setup.online;
+  for (const input of modeInputs()) {
+    input.checked = setup.modes.includes(input.value);
+  }
+  updateFormState();
+}
+
+function setRadio(name, value) {
+  for (const input of formElement.querySelectorAll(`input[name="${name}"]`)) {
+    input.checked = input.value === value;
+  }
+}
+
+function readForm() {
+  const checkedValue = (name) => formElement.querySelector(`input[name="${name}"]:checked`)?.value;
+  return {
+    size: checkedValue('size') ?? settings.defaultSetup.size,
+    age: checkedValue('age') ?? settings.defaultSetup.age,
+    online: onlineInput.checked,
+    modes: modeInputs().filter((input) => input.checked).map((input) => input.value),
+  };
+}
+
+// Online greys out the modes that need a room (unticking them), and Start
+// only works with at least one mode ticked.
+function updateFormState() {
+  const online = onlineInput.checked;
+  for (const input of modeInputs()) {
+    const available = isModeAvailable(input.value, online);
+    input.disabled = !available;
+    if (!available) {
+      input.checked = false;
+    }
+    const detail = input.closest('.choice-chip').querySelector('.choice-chip__detail');
+    detail.textContent = available ? '' : settings.labels.notOnline;
+    detail.hidden = available;
+  }
+  const hasMode = modeInputs().some((input) => input.checked);
+  startButton.disabled = !hasMode;
+  noteElement.textContent = hasMode ? '' : settings.labels.pickMode;
+}
+
+function modeInputs() {
+  return [...formElement.querySelectorAll('input[name="mode"]')];
+}
+
+// Move and Mix & Mingle need people in one room, so they can't run online.
+function isModeAvailable(mode, online) {
+  return !online || settings.modes[mode].online !== null;
+}

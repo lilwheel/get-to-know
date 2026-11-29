@@ -13,7 +13,8 @@ Checks data/sources.json, data/facts.json and data/questions.json and prints:
     question, never 18+, party or nostalgic, Move cards offering two or more
     options, and the child-safety word list (ages 12 and up)
   - exact duplicates (after lowercasing and removing punctuation)
-  - near-duplicates (word-overlap similarity above 0.8)
+  - near-duplicates (word-overlap similarity above 0.8); Large Groups cards
+    are only compared with each other
   - questions that open like a yes/no question ("Do you...", "Have you...")
   - dares that end with a question mark (probably a question filed as a dare)
   - party cards outside Friends, and 18+ cards outside Dating levels 2 and 3
@@ -25,7 +26,9 @@ Checks data/sources.json, data/facts.json and data/questions.json and prints:
 Exits with status 1 if any problem is found, 0 otherwise.
 
 Run from anywhere:  python3 scripts/validate.py
-Check a different questions file:  python3 scripts/validate.py data/sample.json
+By default it checks every card file the app loads (data/questions.json and,
+while it exists, data/sample-groups.json) as one bank.
+Check other card files instead:  python3 scripts/validate.py data/a.json data/b.json
 """
 
 import json
@@ -41,6 +44,8 @@ from pathlib import Path
 # ----------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS_PATH = PROJECT_ROOT / "data" / "questions.json"
+# Large Groups sample cards, loaded by the app until the real bank replaces them.
+SAMPLE_GROUPS_PATH = PROJECT_ROOT / "data" / "sample-groups.json"
 SOURCES_PATH = PROJECT_ROOT / "data" / "sources.json"
 FACTS_PATH = PROJECT_ROOT / "data" / "facts.json"
 
@@ -475,24 +480,32 @@ def check_questions(questions, sources_by_id, facts_by_id):
 # ----------------------------------------------------------
 
 def check_duplicate_texts(questions):
-    """Flag exact duplicates and near-duplicates by question text."""
+    """Flag exact duplicates and near-duplicates by question text. Large Groups
+    is played in a different room with a different crowd, so a Groups card may
+    echo a card from another section; within Groups, duplicates still count."""
+    problems = []
+    for entries in (texts_of(questions, groups=False), texts_of(questions, groups=True)):
+        ids_by_text = defaultdict(list)
+        for question_id, text in entries:
+            ids_by_text[text].append(question_id)
+        for ids in ids_by_text.values():
+            if len(ids) > 1:
+                problems.append(f"Exact duplicate text: {', '.join(ids)}")
+        word_sets = [(question_id, text, set(text.split())) for question_id, text in entries]
+        for (id_a, text_a, words_a), (id_b, text_b, words_b) in combinations(word_sets, 2):
+            if text_a != text_b and word_overlap(words_a, words_b) > NEAR_DUPLICATE_THRESHOLD:
+                problems.append(f"Near-duplicate: {id_a} and {id_b}")
+    return problems
+
+
+def texts_of(questions, groups):
+    """(label, normalised text) for the Large Groups cards, or for all the others."""
     entries = []
     for index, question in enumerate(questions):
-        if isinstance(question, dict) and is_filled_string(question.get("text")):
-            label = question_label(question, index)
-            entries.append((label, normalise_text(question["text"])))
-    problems = []
-    ids_by_text = defaultdict(list)
-    for question_id, text in entries:
-        ids_by_text[text].append(question_id)
-    for ids in ids_by_text.values():
-        if len(ids) > 1:
-            problems.append(f"Exact duplicate text: {', '.join(ids)}")
-    word_sets = [(question_id, text, set(text.split())) for question_id, text in entries]
-    for (id_a, text_a, words_a), (id_b, text_b, words_b) in combinations(word_sets, 2):
-        if text_a != text_b and word_overlap(words_a, words_b) > NEAR_DUPLICATE_THRESHOLD:
-            problems.append(f"Near-duplicate: {id_a} and {id_b}")
-    return problems
+        if (isinstance(question, dict) and is_filled_string(question.get("text"))
+                and is_groups_card(question) == groups):
+            entries.append((question_label(question, index), normalise_text(question["text"])))
+    return entries
 
 
 # ----------------------------------------------------------
@@ -539,11 +552,14 @@ def print_groups_counts(questions):
 
 def main():
     """Load the three files, run every check, print a report and set the exit code."""
-    questions_path = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else QUESTIONS_PATH
+    if len(sys.argv) > 1:
+        questions_paths = [Path(arg).resolve() for arg in sys.argv[1:]]
+    else:
+        questions_paths = [QUESTIONS_PATH] + ([SAMPLE_GROUPS_PATH] if SAMPLE_GROUPS_PATH.exists() else [])
     sources = load_json_list(SOURCES_PATH)
     facts = load_json_list(FACTS_PATH)
-    questions = load_json_list(questions_path)
-    print(f"Checking {questions_path.name}")
+    questions = [question for path in questions_paths for question in load_json_list(path)]
+    print(f"Checking {', '.join(path.name for path in questions_paths)}")
     sources_by_id = {s["id"]: s for s in sources if isinstance(s, dict) and is_filled_string(s.get("id"))}
     facts_by_id = {f["id"]: f for f in facts if isinstance(f, dict) and is_filled_string(f.get("id"))}
 

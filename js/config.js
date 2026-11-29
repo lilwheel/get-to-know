@@ -15,7 +15,9 @@ export function sectionHasToggle(section, toggleName) {
 export const CONFIG = {
   // Data files, loaded once at startup. Every card file in the list is merged
   // into one bank, so cards could be split across files later if needed.
-  questionFileUrls: ['data/questions.json'],
+  // data/sample-groups.json holds 10 Large Groups sample cards until the real
+  // bank is written (Phase 7, Step P7-4); then it's deleted.
+  questionFileUrls: ['data/questions.json', 'data/sample-groups.json'],
   sourcesUrl: 'data/sources.json',
   // The research findings shown in each card's footnote ("Did you know?").
   factsUrl: 'data/facts.json',
@@ -28,8 +30,24 @@ export const CONFIG = {
   //   toggles:        the gated switches this section shows, left to right, from
   //                   `toggles` below (empty for none). A toggle only ever works in
   //                   its own section.
+  //   usesLevels:     (optional, default true) false = no levels and no Go Deeper or
+  //                   Go Shallower (Large Groups uses modes instead)
+  //   setupForm:      (optional) true = choosing the section opens its setup form
+  //                   first (Large Groups; see `groups` below and js/groups.js)
+  //   emptyText:      (optional) what the "no cards" card says in this section
   // To add a section: add it here, add its cards, and give it a theme in css/styles.css.
   sections: {
+    // Warm-ups for a whole room: classes, lectures, youth groups and training.
+    // Always clean (ages 12 and up): no switches of any kind.
+    groups: {
+      name: 'Large Groups',
+      hint: 'Warm-up Exercise for the Room',
+      hasPassButton: false,
+      toggles: [],
+      usesLevels: false,
+      setupForm: true,
+      emptyText: 'No cards for this setup yet. Try another age or more modes.',
+    },
     icebreaker: {
       name: 'Icebreaker',
       hint: 'New Connections and First Dates',
@@ -150,6 +168,84 @@ export const CONFIG = {
       // One nostalgic card in every 2 at each level, in a random spot per block
       // of 2. When a level's nostalgic cards run out, normal cards carry on.
       oneInEveryByLevel: { 1: 2, 2: 2, 3: 2 },
+    },
+  },
+
+  // The start screen's rows of section buttons, top to bottom. A row with two
+  // sections splits into two equal halves side by side.
+  startScreenRows: [['icebreaker', 'groups'], ['friends'], ['dating']],
+
+  // Large Groups: the setup form, the five modes and their timings.
+  groups: {
+    // Remembered for this tab only (sessionStorage), like the switches.
+    storageKey: 'getting-to-know.groups-setup',
+    // What the form starts with the first time. No mode is ticked by default.
+    defaultSetup: { size: 'medium', age: '12-15', online: false, modes: [] },
+    sizes: {
+      small: { label: 'Small', detail: 'under 15' },
+      medium: { label: 'Medium', detail: '15–30' },
+      large: { label: 'Large', detail: 'over 30' },
+    },
+    // The age bands cards are tagged with ("ages" in the data).
+    ages: {
+      '12-15': '12–15',
+      '16-18': '16–18',
+      adults: 'Adults',
+    },
+    // Each mode: its name, the one-line instruction on its cards, the help
+    // text behind its "?" button, an extra line for online sessions (or
+    // null when it can't run online), and its time in minutes per group
+    // size. Large adds a minute to Move and Mix & Mingle for walking about.
+    modes: {
+      think_pop: {
+        name: 'Think & Pop',
+        instruction: 'Think quietly for 10 seconds, then call out answers. Take 3 to 5.',
+        help: 'The card shows a question, then a 10-second "think first" countdown so everyone thinks quietly. Then anyone can call out an answer, popcorn style. Take 3 to 5 answers, not everyone.',
+        online: 'Online: people type answers in the chat, or unmute one at a time.',
+        minutesBySize: { small: 1, medium: 2, large: 2 },
+      },
+      pair_share: {
+        name: 'Pair Share',
+        instruction: 'Turn to a partner: 30 seconds each, then swap.',
+        help: 'Everyone turns to a partner. Each person gets the same time to talk (30 seconds each), so no one takes over.',
+        online: 'Online: use breakout rooms of two.',
+        minutesBySize: { small: 2, medium: 2, large: 2 },
+      },
+      one_two_four: {
+        name: '1-2-4-All',
+        instruction: 'Think alone, then share in pairs, then in fours. 2 or 3 groups share with the room.',
+        help: 'Think alone, share with a partner, then join another pair to make four. Finally, 2 or 3 groups share their best idea with the room.',
+        online: 'Online: use breakout rooms of two, then four.',
+        minutesBySize: { small: 8, medium: 10, large: 12 },
+      },
+      mix_mingle: {
+        name: 'Mix & Mingle',
+        instruction: 'Stand up and find a new partner to chat with. Swap partners twice more.',
+        help: 'Everyone stands and finds a new partner for a quick chat, then swaps partners for two more rounds.',
+        online: null,
+        minutesBySize: { small: 4, medium: 5, large: 6 },
+      },
+      move: {
+        name: 'Move',
+        instruction: 'Walk to the side of the room that matches your answer. 2 or 3 people say why.',
+        help: 'The card gives a choice (e.g. "Beach or mountains?") and people walk to the side of the room that matches. Then 2 or 3 people say why.',
+        online: null,
+        minutesBySize: { small: 2, medium: 2, large: 3 },
+      },
+    },
+    labels: {
+      heading: 'Set up Large Groups',
+      size: 'Group size',
+      age: 'Audience age',
+      online: 'Online session',
+      modes: 'Modes',
+      start: 'Start',
+      pickMode: 'Pick at least one mode',
+      notOnline: 'Not available online',
+      helpButton: 'About',
+      settings: 'Change setup',
+      about: (minutes, sizeLabel) => `About ${minutes} min with a ${sizeLabel.toLowerCase()} group.`,
+      close: 'Close',
     },
   },
 

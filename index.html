@@ -11,31 +11,32 @@
   <!-- Release version: the "?v=" tag on the stylesheet and every script.
        GitHub Pages lets browsers keep files for up to 10 minutes; a new tag
        makes them fetch fresh copies straight away. When you release changes,
-       replace every "v=2026-11-29.3" on this page with a new value (the date). -->
-  <link rel="stylesheet" href="css/styles.css?v=2026-11-29.3">
+       replace every "v=2026-11-29.6" on this page with a new value (the date). -->
+  <link rel="stylesheet" href="css/styles.css?v=2026-11-29.6">
   <!-- The import map gives each JavaScript module the same version tag, so the
        modules' own imports (e.g. "./config.js") also load fresh copies.
        Every file in js/ must be listed here. -->
   <script type="importmap">
     {
       "imports": {
-        "./js/app.js": "./js/app.js?v=2026-11-29.3",
-        "./js/card-image.js": "./js/card-image.js?v=2026-11-29.3",
-        "./js/cards.js": "./js/cards.js?v=2026-11-29.3",
-        "./js/config.js": "./js/config.js?v=2026-11-29.3",
-        "./js/debug.js": "./js/debug.js?v=2026-11-29.3",
-        "./js/dialog.js": "./js/dialog.js?v=2026-11-29.3",
-        "./js/feedback.js": "./js/feedback.js?v=2026-11-29.3",
-        "./js/save.js": "./js/save.js?v=2026-11-29.3",
-        "./js/shuffler.js": "./js/shuffler.js?v=2026-11-29.3",
-        "./js/storage.js": "./js/storage.js?v=2026-11-29.3",
-        "./js/swipe.js": "./js/swipe.js?v=2026-11-29.3",
-        "./js/theme.js": "./js/theme.js?v=2026-11-29.3",
-        "./js/timing.js": "./js/timing.js?v=2026-11-29.3"
+        "./js/app.js": "./js/app.js?v=2026-11-29.6",
+        "./js/card-image.js": "./js/card-image.js?v=2026-11-29.6",
+        "./js/cards.js": "./js/cards.js?v=2026-11-29.6",
+        "./js/config.js": "./js/config.js?v=2026-11-29.6",
+        "./js/debug.js": "./js/debug.js?v=2026-11-29.6",
+        "./js/dialog.js": "./js/dialog.js?v=2026-11-29.6",
+        "./js/feedback.js": "./js/feedback.js?v=2026-11-29.6",
+        "./js/groups.js": "./js/groups.js?v=2026-11-29.6",
+        "./js/save.js": "./js/save.js?v=2026-11-29.6",
+        "./js/shuffler.js": "./js/shuffler.js?v=2026-11-29.6",
+        "./js/storage.js": "./js/storage.js?v=2026-11-29.6",
+        "./js/swipe.js": "./js/swipe.js?v=2026-11-29.6",
+        "./js/theme.js": "./js/theme.js?v=2026-11-29.6",
+        "./js/timing.js": "./js/timing.js?v=2026-11-29.6"
       }
     }
   </script>
-  <script type="module" src="js/app.js?v=2026-11-29.3"></script>
+  <script type="module" src="js/app.js?v=2026-11-29.6"></script>
 </head>
 <body data-theme="neutral">
   <!-- One background layer per theme; css/styles.css fades between them -->
@@ -49,6 +50,7 @@
   <div class="theme-backdrop" data-theme="friends-wayback" aria-hidden="true"></div>
   <div class="theme-backdrop" data-theme="friends-party-wayback" aria-hidden="true"></div>
   <div class="theme-backdrop" data-theme="friends-party-adult-wayback" aria-hidden="true"></div>
+  <div class="theme-backdrop" data-theme="groups" aria-hidden="true"></div>
 
   <main id="app" class="app">
     <!-- Start screen: pick a section -->
@@ -83,6 +85,10 @@
                CONFIG toggles list, from the template below. Turning one on asks for
                Confirm first. -->
           <div id="toggle-setting" class="toggle-group" hidden></div>
+          <!-- Large Groups: reopens the setup form (js/groups.js) without losing your place -->
+          <button id="groups-settings-button" class="toggle-button icon-button" type="button" hidden>
+            <svg class="save-icon gear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gear"></use></svg>
+          </button>
           <template id="switch-template">
             <label class="switch">
               <input class="switch__input" type="checkbox" role="switch">
@@ -141,6 +147,35 @@
       </form>
     </dialog>
 
+    <!-- Large Groups setup form (js/groups.js): group size, audience age, online
+         session and the modes. js/groups.js builds the choices from CONFIG.groups. -->
+    <dialog id="groups-setup" class="confirm-dialog setup-dialog" aria-labelledby="groups-setup-heading">
+      <form id="groups-setup-form" method="dialog" class="setup-form">
+        <h2 id="groups-setup-heading" class="confirm-dialog__heading setup-form__heading"></h2>
+        <fieldset class="setup-field">
+          <legend id="groups-size-legend" class="setup-field__legend"></legend>
+          <div id="groups-size-choices" class="chip-row"></div>
+        </fieldset>
+        <fieldset class="setup-field">
+          <legend id="groups-age-legend" class="setup-field__legend"></legend>
+          <div id="groups-age-choices" class="chip-row"></div>
+        </fieldset>
+        <label class="switch setup-online">
+          <input id="groups-online" class="switch__input" type="checkbox" role="switch">
+          <span class="switch__track" aria-hidden="true"></span>
+          <span id="groups-online-label" class="switch__label"></span>
+        </label>
+        <fieldset class="setup-field">
+          <legend id="groups-modes-legend" class="setup-field__legend"></legend>
+          <div id="groups-mode-choices" class="mode-list"></div>
+        </fieldset>
+        <p id="groups-setup-note" class="setup-form__note" aria-live="polite"></p>
+        <div class="confirm-dialog__buttons">
+          <button id="groups-start" class="control-button control-button--primary" type="submit" value="start"></button>
+        </div>
+      </form>
+    </dialog>
+
     <!-- Saving fallback (js/save.js): the card picture full-screen, for
          browsers that can't save it directly -->
     <dialog id="save-preview" class="confirm-dialog save-preview" aria-labelledby="save-preview-message">
@@ -163,6 +198,11 @@
     <symbol id="flower" viewBox="0 0 24 24">
       <path d="M9.53 8.60A3.9 3.9 0 1 1 14.47 8.60A3.9 3.9 0 1 1 15.99 13.30A3.9 3.9 0 1 1 12.00 16.20A3.9 3.9 0 1 1 8.01 13.30A3.9 3.9 0 1 1 9.53 8.60Z"></path>
       <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"></circle>
+    </symbol>
+    <!-- The Large Groups settings gear, in the same ink style as the floppy disk -->
+    <symbol id="gear" viewBox="0 0 24 24">
+      <path class="save-icon__body" d="M19.50 9.85 L22.01 10.05 L22.01 13.95 L19.50 14.15 L18.82 15.78 L20.46 17.70 L17.70 20.46 L15.78 18.82 L14.15 19.50 L13.95 22.01 L10.05 22.01 L9.85 19.50 L8.22 18.82 L6.30 20.46 L3.54 17.70 L5.18 15.78 L4.50 14.15 L1.99 13.95 L1.99 10.05 L4.50 9.85 L5.18 8.22 L3.54 6.30 L6.30 3.54 L8.22 5.18 L9.85 4.50 L10.05 1.99 L13.95 1.99 L14.15 4.50 L15.78 5.18 L17.70 3.54 L20.46 6.30 L18.82 8.22Z"></path>
+      <circle class="save-icon__label" cx="12" cy="12" r="3.6"></circle>
     </symbol>
     <!-- The Save button's floppy disk, in the same ink style: an accent body
          with a cut corner, a metal shutter with its slot, and a paper label.

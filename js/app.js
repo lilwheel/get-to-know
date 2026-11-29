@@ -3,7 +3,8 @@
 // Loads the data once, then runs the two screens: the start screen
 // (pick a section) and the card screen (the stack, level controls,
 // Back/Next, and the section's gated switch: 18+ in Dating, Party mode
-// in Friends & Teammates). Remembers your place between visits.
+// in Friends & Teammates). Large Groups opens its setup form first
+// (js/groups.js) and has no levels. Remembers your place between visits.
 // ==========================================================
 
 import { canvasToPngBlob, cardImageFontsReady, drawCardImage, loadCardImageFonts } from './card-image.js';
@@ -12,6 +13,7 @@ import { createCardStack } from './cards.js';
 import { debugLog } from './debug.js';
 import { askToConfirm, isDialogOpen } from './dialog.js';
 import { playCardChangeFeedback } from './feedback.js';
+import { groupsCardMatcher, loadGroupsSetup, openGroupsSetup } from './groups.js';
 import { saveImage } from './save.js';
 import { createShuffler } from './shuffler.js';
 import { clearSaved, loadSaved, save } from './storage.js';
@@ -29,6 +31,8 @@ const elements = {
   sectionTitle: document.getElementById('section-title'),
   cardToolbar: document.querySelector('.card-toolbar'),
   toggleSetting: document.getElementById('toggle-setting'),
+  groupsSettingsButton: document.getElementById('groups-settings-button'),
+  levelControls: document.querySelector('.level-controls'),
   switchTemplate: document.getElementById('switch-template'),
   cardStack: document.getElementById('card-stack'),
   cardAnnouncer: document.getElementById('card-announcer'),
@@ -67,7 +71,9 @@ const session = {
   level: CONFIG.lowestLevel,
   // Gated switches confirmed in this tab, by name ('adult', 'party').
   // Each one only counts in its own section; see isToggleOnHere().
-  toggles: { adult: false, party: false, adultWording: false },
+  toggles: { adult: false, party: false, adultWording: false, wayBack: false },
+  // Large Groups: size, age, online and modes, from its setup form.
+  groupsSetup: null,
   history: [],          // every card dealt this visit, in order; null = no question
   currentPosition: 0,   // which entry of history is on top
   cardStack: null,
@@ -115,7 +121,8 @@ async function loadJsonFile(url) {
 // A missing fact or source just leaves that part of the footnote out.
 function buildCardContent(question) {
   if (question === null) {
-    return EMPTY_CARD;
+    const emptyText = session.section ? CONFIG.sections[session.section].emptyText : undefined;
+    return emptyText ? { ...EMPTY_CARD, text: emptyText } : EMPTY_CARD;
   }
   const fact = session.factsById.get(question.fact_id);
   const source = session.sourcesById.get(question.source_id);
@@ -176,13 +183,19 @@ function saveStartScreenVisit() {
   }
 }
 
-// Read the saved place, ignoring anything that doesn't make sense.
+// Read the saved place, ignoring anything that doesn't make sense. A section
+// without levels (Large Groups) saves its level as null.
 function loadPlace() {
   const place = loadSaved(CONFIG.storageKeys.place, null);
   const isValid = place !== null
     && Object.hasOwn(CONFIG.sections, place.section)
-    && Number.isInteger(place.level);
+    && (sectionUsesLevels(place.section) ? Number.isInteger(place.level) : place.level === null);
   return isValid ? place : null;
+}
+
+// False for sections with modes instead of levels (Large Groups).
+function sectionUsesLevels(section) {
+  return CONFIG.sections[section].usesLevels !== false;
 }
 
 // ----------------------------------------------------------
@@ -287,13 +300,18 @@ function isToggleOnHere(toggleName) {
   return session.toggles[toggleName] && sectionHasToggle(session.section, toggleName);
 }
 
-// What the shuffler needs to know about the switches when dealing.
+// What the shuffler needs to know when dealing: the switches, and in Large
+// Groups a test for the cards that fit the setup (modes, age, online).
 function dealOptions() {
-  return {
+  const options = {
     includeAdult: isToggleOnHere('adult'),
     partyMode: isToggleOnHere('party'),
     wayBack: isToggleOnHere('wayBack'),
   };
+  if (CONFIG.sections[session.section]?.setupForm) {
+    options.matches = groupsCardMatcher(session.groupsSetup);
+  }
+  return options;
 }
 
 // True if a switch can be changed right now. A switch that requires another
@@ -456,7 +474,8 @@ function showStartScreen() {
 function openSection(section, level, resumeCardId) {
   closeCardStack();
   session.section = section;
-  session.level = clampLevel(level);
+  const usesLevels = sectionUsesLevels(section);
+  session.level = usesLevels ? clampLevel(level) : null;
   const resumeQuestion = findResumableQuestion(resumeCardId);
   if (resumeQuestion) {
     // It may still be in its pool; take it out so it isn't dealt again this visit.
@@ -471,7 +490,13 @@ function openSection(section, level, resumeCardId) {
   elements.sectionTitle.textContent = CONFIG.sections[section].name;
   updateToggleDisplay();
   applyTheme(currentThemeName());
-  updateLevelDisplay();
+  // Large Groups: the gear reopens the setup form; no level controls
+  elements.groupsSettingsButton.hidden = !CONFIG.sections[section].setupForm;
+  elements.levelControls.hidden = !usesLevels;
+  if (usesLevels) {
+    updateLevelDisplay();
+  }
+  fitCardToolbar();
   session.cardStack = createCardStack({
     containerElement: elements.cardStack,
     getCardAt,
@@ -485,6 +510,10 @@ function openSection(section, level, resumeCardId) {
 function findResumableQuestion(cardId) {
   const question = cardId ? session.shuffler.findById(cardId) : null;
   if (question === null || question.section !== session.section) {
+    return null;
+  }
+  const { matches } = dealOptions();
+  if (matches && !matches(question)) {
     return null;
   }
   return isCardAllowedNow(question) ? question : null;
@@ -501,8 +530,18 @@ function closeCardStack() {
 }
 
 // A section button was pressed: resume that section if it's where you
-// were last, otherwise start it at level 1.
-function chooseSection(section) {
+// were last, otherwise start it at level 1. A section with a setup form
+// (Large Groups) shows the form first; closing it stays on the start screen.
+async function chooseSection(section) {
+  if (CONFIG.sections[section].setupForm) {
+    applyTheme(section);
+    const setup = await openGroupsSetup(session.groupsSetup);
+    if (setup === null) {
+      applyTheme('neutral');
+      return;
+    }
+    session.groupsSetup = setup;
+  }
   const place = loadPlace();
   if (place && place.section === section) {
     openSection(section, place.level, place.currentCardId);
@@ -533,27 +572,54 @@ async function resetProgress() {
 // Controls
 // ----------------------------------------------------------
 
-// Add one start-screen button per section in CONFIG.sections. Each button
-// wears its own section's theme, so it previews the colours inside.
+// Add the start-screen buttons, row by row from CONFIG.startScreenRows. A row
+// of two sections splits into two equal halves. Each button wears its own
+// section's theme, so it previews the colours inside.
 function renderSectionButtons() {
-  for (const [sectionId, section] of Object.entries(CONFIG.sections)) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'section-button';
-    button.dataset.theme = sectionId;
-
-    const nameElement = document.createElement('span');
-    nameElement.className = 'section-button__name';
-    nameElement.textContent = section.name;
-    const hintElement = document.createElement('span');
-    hintElement.className = 'section-button__hint';
-    hintElement.textContent = section.hint;
-    button.append(nameElement, hintElement);
-
-    const openThisSection = () => chooseSection(sectionId);
-    button.addEventListener('click', () => changeScreenWithFade(openThisSection));
-    elements.sectionChoices.append(button);
+  for (const row of CONFIG.startScreenRows) {
+    const buttons = row.map(createSectionButton);
+    if (buttons.length === 1) {
+      elements.sectionChoices.append(buttons[0]);
+    } else {
+      const rowElement = document.createElement('div');
+      rowElement.className = 'section-row--split';
+      rowElement.append(...buttons);
+      elements.sectionChoices.append(rowElement);
+    }
   }
+}
+
+// One start-screen button for a section.
+function createSectionButton(sectionId) {
+  const section = CONFIG.sections[sectionId];
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'section-button';
+  button.dataset.theme = sectionId;
+
+  const nameElement = document.createElement('span');
+  nameElement.className = 'section-button__name';
+  nameElement.textContent = section.name;
+  const hintElement = document.createElement('span');
+  hintElement.className = 'section-button__hint';
+  hintElement.textContent = section.hint;
+  button.append(nameElement, hintElement);
+
+  const openThisSection = () => chooseSection(sectionId);
+  button.addEventListener('click', () => changeScreenWithFade(openThisSection));
+  return button;
+}
+
+// The gear in Large Groups: change the setup without losing your place. The
+// card on top stays; the next cards follow the new setup.
+async function changeGroupsSetup() {
+  const setup = await openGroupsSetup(session.groupsSetup);
+  if (setup === null) {
+    return;
+  }
+  session.groupsSetup = setup;
+  savePlace('cards');
+  session.cardStack.refreshUpcoming();
 }
 
 // Connect every button and the arrow keys. Runs once at startup.
@@ -565,6 +631,9 @@ function connectControls() {
   elements.deeperButton.addEventListener('click', () => changeLevel(1));
   elements.nextButton.addEventListener('click', () => session.cardStack.showNext('left'));
   elements.saveButton.addEventListener('click', saveCurrentCard);
+  elements.groupsSettingsButton.addEventListener('click', changeGroupsSetup);
+  elements.groupsSettingsButton.setAttribute('aria-label', CONFIG.groups.labels.settings);
+  elements.groupsSettingsButton.title = CONFIG.groups.labels.settings;
   elements.backButton.addEventListener('click', () => session.cardStack.showPrevious());
   new ResizeObserver(fitCardToolbar).observe(elements.cardToolbar);
   document.addEventListener('keydown', handleArrowKeys);
@@ -677,6 +746,7 @@ async function startApp() {
   session.sourcesById = new Map(sources.map((source) => [source.id, source]));
   session.factsById = new Map(facts.map((fact) => [fact.id, fact]));
   loadToggles();
+  session.groupsSetup = loadGroupsSetup();
   session.shuffler = createShuffler(questions, loadSaved(CONFIG.storageKeys.seenIds, []));
   connectControls();
   restorePlace();
@@ -686,7 +756,9 @@ async function startApp() {
 function restorePlace() {
   const place = loadPlace();
   debugLog('Restoring place', place);
-  if (place && place.screen === 'cards') {
+  // Large Groups resumes only if this tab still has a setup with a mode ticked
+  const needsSetup = place && CONFIG.sections[place.section].setupForm && session.groupsSetup.modes.length === 0;
+  if (place && place.screen === 'cards' && !needsSetup) {
     openSection(place.section, place.level, place.currentCardId);
   } else {
     showStartScreen();

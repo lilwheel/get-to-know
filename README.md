@@ -2,9 +2,10 @@
 
 **Ask each other anything. If it's awkward, blame the cards.**
 
-Swipeable question cards for getting to know each other. There are three sections, each with three levels:
+Swipeable question cards for getting to know each other. There are four sections:
 
 - **Icebreaker:** first dates and people who have just met.
+- **Large Groups:** warm-ups for a whole room (classes, lectures, youth groups, training), ages 12 and up. A setup form picks the group size, audience age, online or in the room, and the modes (Think & Pop, Pair Share, 1-2-4-All, Mix & Mingle, Move). Always clean: no switches. In progress (Phase 7): 10 sample cards for now.
 - **Friends & Teammates:** a group around a table. Questions plus dares (quick activities for the whole table), with a Pass button on every card, an optional Party mode, and "We go way back" for old friends (half the cards become shared memories and catch-ups).
 - **Dating:** couples a few months in. Includes optional 18+ questions.
 
@@ -168,10 +169,12 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
 | `js/storage.js` | Safe read, write and clear for localStorage and sessionStorage. If storage is blocked, the app carries on without saving. | `loadSaved`, `save`, `clearSaved` |
 | `js/timing.js` | Reads animation durations from CSS variables and waits for them. | `readCssDurationMs`, `wait` |
 | `js/card-image.js` | Draws the card on top as a 1080 × 1350 picture with the Canvas API (no library): the theme's colours, the fonts, ink outline and hard shadow, stickers, the "Did you know?" fact with the study's name (no links), or "Card idea: …" when the card has no fact, the level flowers and the "Getting to Know" credit. The card text shrinks until it fits, so nothing is cut off. | `drawCardImage`, `canvasToPngBlob`, `cardImageFontsReady` |
+| `js/groups.js` | Large Groups: the setup form (group size, age, online, modes, the "?" help), which cards fit a setup, and how long a mode takes. Everything it shows comes from `CONFIG.groups`. | `loadGroupsSetup`, `openGroupsSetup`, `groupsCardMatcher`, `minutesFor` |
 | `js/save.js` | Saves the picture on the device, never uploading it: the share sheet on iPhone and iPad ("Save Image" puts it in Photos), a normal download everywhere else, and a full-screen "Press and hold the image to save it" fallback. | `saveImage` |
 | `js/debug.js` | `debugLog()`, the **only** place that writes to the console, and only with `?debug=1`. | `debugLog` |
 | `data/questions.json` | The 3,340 cards for all three sections. See [The question bank](#5-the-question-bank). | — |
 | `fonts/` | Self-hosted web fonts, Latin characters only: Zen Maru Gothic 500 and 700 (body and questions) and Mochiy Pop One (headings and labels), about 41 KB in all, with their licences (`OFL-*.txt`, SIL Open Font License). Nothing is loaded from Google, so no visitor data reaches a third party. | — |
+| `data/sample-groups.json` | 10 Large Groups sample cards (2 per mode) until the real bank is written in Phase 7; then deleted. | — |
 | `data/sources.json` | The 38 verified sources the cards were based on (the footnote's "Card idea" link). | — |
 | `data/facts.json` | The 66 checked research findings shown as "Did you know?" in card footnotes, each with its study link. See [Fact format](#fact-format-datafactsjson). | — |
 | `scripts/validate.py` | Offline checker for the three data files (cards, sources and facts). Run it after any data change. | — |
@@ -420,7 +423,7 @@ It prints a counts table (total, 18+, party, nostalgic and dares for each sectio
 - Classic wording (`text_classic`): on a card that isn't a Party card, missing from a Party card that needs it, the same as `text`, still saying sip, harmless or "or passes", or breaking the safety floor (chug, shot, "finish your drink", "shot after shot", "count your drinks", drive and similar)
 - duplicate ids or URLs
 - exact duplicate questions (ignoring case and punctuation)
-- near-duplicates (over 80% word overlap)
+- near-duplicates (over 80% word overlap). Large Groups cards are only compared with each other: a Groups card may echo an Icebreaker card if it suits the room.
 
 It exits with an error if anything is wrong, so you can use it before every commit. To check a draft file instead, pass its path: `python3 scripts/validate.py path/to/draft.json`.
 
@@ -463,6 +466,7 @@ Every colour, outline, shadow, radius and timing lives in one **Theme tokens** b
 | `--apricot` | #F2A262 | Friends accent (DARE sticker, switch); Party mode page |
 | `--pollen` | #E8AD29 | Reached level flowers; Party mode accent (stickers, switch) |
 | `--tangerine` | #E8963F | Party mode with 18+ wording: page |
+| `--lavender-light`, `--lavender`, `--lavender-shade`, `--mauve` | #E4D8F0, #C8B4E3, #BCA4DC, #CC9AC2 | Large Groups: page, buttons, pressed buttons, accent (ink text 8.0, 5.8, 5.0 and 4.7 to 1) |
 | `--sepia-butter`, `--sepia-apricot`, `--sepia-tangerine` | #E3C98C, #DBAA86, #DD9757 | We go way back: the "old photo" shade of each Friends page (ink text 6.8, 5.3 and 4.5 to 1) |
 | `--leaf-shade`, `--coral-shade`, `--butter-shade` | #95AF71, #ED8B82, #F3C12C | Pressed primary buttons (Party mode uses butter). Each is as dark as it can be while ink text still meets AA |
 
@@ -484,6 +488,7 @@ Every colour, outline, shadow, radius and timing lives in one **Theme tokens** b
 | Friends, We go way back | `--sepia-butter` | `--butter` | `--apricot` |
 | Friends, Party mode + We go way back | `--sepia-apricot` | `--butter` | `--pollen` |
 | Friends, Party mode + 18+ wording + We go way back | `--sepia-tangerine` | `--butter` | `--pollen` |
+| Large Groups | `--lavender-light` | `--lavender` | `--mauve` |
 
 Each switch has a theme of its own while it's on (`themeWhenOn` in `CONFIG.toggles`): `dating-adult` (rose), `friends-party` (apricot) and `friends-party-adult` (tangerine). Switching section fades the content out, swaps the theme while nothing is visible, then fades it back in, while the solid page colour cross-fades over 200 ms. Only opacity and transform ever animate.
 
@@ -511,6 +516,7 @@ Everything stays in the browser on the device. Nothing is sent anywhere.
 | `getting-to-know.party-mode` | sessionStorage | `true` if Party mode is on | Closing the tab |
 | `getting-to-know.adult-wording` | sessionStorage | `true` if 18+ wording is on (only while Party mode is on) | Closing the tab, or turning Party mode off |
 | `getting-to-know.way-back` | sessionStorage | `true` if We go way back is on | Closing the tab |
+| `getting-to-know.groups-setup` | sessionStorage | The Large Groups setup: `size`, `age`, `online` and the ticked `modes` | Closing the tab |
 
 The keys keep the original "getting-to-know" prefix. Renaming them would make returning visitors lose their place.
 
@@ -585,7 +591,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.3`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.6`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 

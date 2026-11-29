@@ -44,6 +44,13 @@
   --sepia-butter: #E3C98C;
   --sepia-apricot: #DBAA86;
   --sepia-tangerine: #DD9757;
+  /* Large Groups: soft lavender and mauve, kept clearly purple so they never
+     read as Icebreaker's blue periwinkle. Ink text on each meets AA
+     (8.0, 5.8, 5.0 and 4.7 to 1). */
+  --lavender-light: #E4D8F0;
+  --lavender: #C8B4E3;
+  --lavender-shade: #BCA4DC;
+  --mauve: #CC9AC2;
 
   /* Pressed shades: the same hue a little darker, for buttons being
      pushed. Each is as dark as it can be while ink text still meets AA. */
@@ -115,7 +122,10 @@
   --font-size-question-compact-long: 1rem;
   --font-size-footnote-compact: 0.75rem;
   --font-size-start-title: clamp(2.25rem, 9vw, 3.5rem);
+  --font-size-start-title-short: clamp(2rem, 7vw, 2.75rem);
   --font-size-section-name: 1.5rem;
+  /* Section names in the start screen's split row (half-width buttons) */
+  --font-size-section-name-split: clamp(1.15rem, 4.9vw, 1.45rem);
   --line-height-body: 1.5;
   --line-height-heading: 1.3;
   --line-height-start-title: 1.1;
@@ -140,6 +150,12 @@
   --switch-height: 28px;
   --switch-knob-gap: 3px;
   --dialog-width: min(calc(100vw - var(--space-large)), 24rem);
+  /* The Large Groups setup form: wider, with the modes in two columns when
+     there's room for them */
+  --setup-dialog-width: min(calc(100vw - var(--space-medium) * 2), 36rem);
+  --mode-list-columns: 1fr;
+  --tick-box-size: 22px;
+  --radius-small: 6px;
   --error-max-width: 32rem;
   --start-intro-max-width: 34rem;
   --level-indicator-min-width: 5rem;
@@ -178,6 +194,13 @@
   --easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 /* THEME TOKENS: END ======================================== */
+
+/* Wide screens: the setup form's modes sit in two columns */
+@media (min-width: 640px) {
+  :root {
+    --mode-list-columns: 1fr 1fr;
+  }
+}
 
 /* Reduced motion: near-instant moves instead of flying and springing */
 @media (prefers-reduced-motion: reduce) {
@@ -286,6 +309,16 @@
   --color-accent: var(--pollen);
   --color-switch-on: var(--pollen);
   --color-dialog-backdrop: var(--tangerine);
+}
+
+/* Large Groups: a lavender page, lavender buttons and mauve accents */
+[data-theme="groups"] {
+  --color-page: var(--lavender-light);
+  --color-button-primary-background: var(--lavender);
+  --color-button-primary-pressed: var(--lavender-shade);
+  --color-accent: var(--mauve);
+  --color-switch-on: var(--mauve);
+  --color-dialog-backdrop: var(--lavender-light);
 }
 
 /* We go way back: each Friends page fades to its sepia "old photo" shade,
@@ -399,7 +432,8 @@ body[data-theme="dating-adult"] .theme-backdrop[data-theme="dating-adult"],
 body[data-theme="friends-party-adult"] .theme-backdrop[data-theme="friends-party-adult"],
 body[data-theme="friends-wayback"] .theme-backdrop[data-theme="friends-wayback"],
 body[data-theme="friends-party-wayback"] .theme-backdrop[data-theme="friends-party-wayback"],
-body[data-theme="friends-party-adult-wayback"] .theme-backdrop[data-theme="friends-party-adult-wayback"] {
+body[data-theme="friends-party-adult-wayback"] .theme-backdrop[data-theme="friends-party-adult-wayback"],
+body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
   opacity: 1;
 }
 
@@ -494,6 +528,22 @@ body[data-theme="friends-party-adult-wayback"] .theme-backdrop[data-theme="frien
   width: var(--section-button-width);
 }
 
+/* Two sections side by side (Icebreaker and Large Groups): two exactly equal
+   halves, whatever their text, and the same height as each other */
+.section-row--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-medium);
+}
+
+.section-row--split .section-button {
+  padding-inline: var(--space-small);
+}
+
+.section-row--split .section-button__name {
+  font-size: var(--font-size-section-name-split);
+}
+
 /* Each section button wears its own theme (data-theme, set by js/app.js) */
 .section-button {
   display: flex;
@@ -516,6 +566,22 @@ body[data-theme="friends-party-adult-wayback"] .theme-backdrop[data-theme="frien
 
 .section-button__hint {
   color: var(--color-text-muted);
+}
+
+/* Short screens (a 1024 × 600 projector, small phones): tighter spacing, so
+   the title and all the section buttons fit without scrolling */
+@media (max-height: 700px) {
+  .start-screen {
+    gap: var(--space-medium);
+  }
+
+  .section-button {
+    padding-block: var(--space-medium);
+  }
+
+  .start-screen__title {
+    font-size: var(--font-size-start-title-short);
+  }
 }
 
 .text-button {
@@ -1232,6 +1298,185 @@ body[data-theme="friends-party-adult-wayback"] .theme-backdrop[data-theme="frien
   display: flex;
   justify-content: center;
   gap: var(--space-medium);
+}
+
+/* ==========================================================
+   Large Groups setup form (js/groups.js): a wider dialog that always fits
+   on screen without scrolling; the modes sit in two columns when there's room
+   ========================================================== */
+.setup-dialog {
+  width: var(--setup-dialog-width);
+  max-height: calc(100dvh - var(--space-medium) * 2);
+  padding: var(--space-medium);
+  overflow: auto;
+  text-align: left;
+}
+
+.setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+}
+
+.setup-form__heading {
+  margin: 0;
+  text-align: center;
+}
+
+.setup-field {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.setup-field__legend {
+  padding: 0;
+  margin-bottom: var(--space-xsmall);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Group size and age: a row of radio chips, each an equal share of the row */
+.chip-row {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-small);
+}
+
+.choice-chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-small);
+  padding: var(--space-xsmall);
+  border: var(--outline-width-thin) solid var(--color-outline);
+  border-radius: var(--radius-medium);
+  background: var(--color-button-background);
+  text-align: center;
+  line-height: var(--line-height-heading);
+  cursor: pointer;
+}
+
+/* The real radio or checkbox stays in the page for keyboards and screen
+   readers, but is drawn by the chip around it */
+.choice-chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice-chip:has(input:checked) {
+  background: var(--color-accent);
+  box-shadow: var(--shadow-hard-small) var(--color-shadow);
+}
+
+.choice-chip:has(input:focus-visible) {
+  outline: var(--outline-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.choice-chip__detail {
+  font-size: var(--font-size-footnote);
+}
+
+.setup-online {
+  align-self: flex-start;
+}
+
+/* Modes: a tick box, the name and its "?" help button on each row */
+.mode-list {
+  display: grid;
+  grid-template-columns: var(--mode-list-columns);
+  gap: var(--space-small);
+}
+
+.mode-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xsmall);
+}
+
+.mode-option .choice-chip {
+  flex: 1;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: var(--space-small);
+  padding-inline: var(--space-small);
+  text-align: left;
+}
+
+/* The drawn tick box inside a mode chip */
+.choice-chip__box {
+  flex: none;
+  width: var(--tick-box-size);
+  height: var(--tick-box-size);
+  border: var(--outline-width-thin) solid var(--color-outline);
+  border-radius: var(--radius-small);
+  background: var(--color-card-background);
+  display: grid;
+  place-items: center;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.choice-chip:has(input:checked) .choice-chip__box::after {
+  content: "✓";
+}
+
+.choice-chip__text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Move and Mix & Mingle in an online session: flat, dashed and not tickable */
+.choice-chip:has(input:disabled) {
+  border-style: dashed;
+  background: var(--color-card-background);
+  box-shadow: none;
+  cursor: default;
+}
+
+.choice-chip:has(input:disabled) input {
+  cursor: default;
+}
+
+.help-button {
+  flex: none;
+  min-width: var(--tap-target-small);
+  min-height: var(--tap-target-small);
+  padding: 0;
+  border-radius: 50%;
+  font-weight: var(--font-weight-bold);
+}
+
+.setup-form__note {
+  margin: 0;
+  min-height: 1.5em;
+  text-align: center;
+  font-weight: var(--font-weight-bold);
+}
+
+/* Short screens (small phones, a 1024 × 600 projector): tighter gaps so
+   the whole form still fits without scrolling */
+@media (max-height: 700px) {
+  .setup-form,
+  .mode-list,
+  .chip-row {
+    gap: var(--space-xsmall);
+  }
+
+  .setup-field__legend {
+    margin-bottom: 0;
+  }
+}
+
+.control-button:disabled {
+  cursor: default;
 }
 
 /* ==========================================================

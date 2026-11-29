@@ -29,7 +29,9 @@ import { debugLog } from './debug.js';
 // ----------------------------------------------------------
 
 // Build a shuffler over all questions. seenIds lists cards already shown.
-// Dealing takes `options`: { includeAdult, partyMode, wayBack }, each true or false.
+// Dealing takes `options`: { includeAdult, partyMode, wayBack }, each true or
+// false, and optionally `matches`, a test a card must pass to be dealt (Large
+// Groups uses it for the chosen modes, age and online setting).
 export function createShuffler(questions, seenIds = []) {
   const state = {
     questionsByPool: groupByPool(questions),
@@ -60,10 +62,11 @@ export function createShuffler(questions, seenIds = []) {
 // Building pools
 // ----------------------------------------------------------
 
-// The name of a pool, e.g. "dating-2-general", "dating-2-adult", "friends-1-party"
-// or "friends-1-nostalgic".
+// The name of a pool, e.g. "dating-2-general", "dating-2-adult", "friends-1-party",
+// "friends-1-nostalgic" or "groups-all-general". Sections without levels
+// (Large Groups) keep all their cards in one "all" pool per kind.
 function poolKey(section, level, kind) {
-  return `${section}-${level}-${kind}`;
+  return `${section}-${level ?? 'all'}-${kind}`;
 }
 
 // The kind of pool a question belongs to.
@@ -80,10 +83,9 @@ function kindOf(question) {
   return 'general';
 }
 
-// The name of the pool a question belongs to. Large Groups cards have no
-// level, so they all share one pool per kind ("groups-all-general").
+// The name of the pool a question belongs to.
 function poolKeyOf(question) {
-  return poolKey(question.section, question.level ?? 'all', kindOf(question));
+  return poolKey(question.section, question.level, kindOf(question));
 }
 
 // Index every question by its pool once, so dealing never scans the whole bank.
@@ -148,16 +150,41 @@ function dealNext(state, section, level, options) {
   return question;
 }
 
-// Deal one card from the main pool, reshuffling it first if it's empty.
+// Deal one card from the main pool: the next one that passes options.matches
+// (any card, if there's no test). If none is left, reshuffle first. Null if
+// no card in the pool passes at all (e.g. a Large Groups setup with no cards).
 function dealFromMainPool(state, section, level, options) {
   const key = mainPoolKey(state, section, level, options);
-  if (key === null) {
+  const matches = options.matches || (() => true);
+  if (key === null || !state.questionsByPool.get(key).some(matches)) {
     return null;
   }
-  if (state.pools.get(key).length === 0) {
+  let index = lastMatchingIndex(state.pools.get(key), matches);
+  if (index === -1) {
     reshufflePool(state, key);
+    index = lastMatchingIndex(state.pools.get(key), matches);
   }
-  return state.pools.get(key).pop();
+  if (index === -1) {
+    // Every matching card is already lined up in the stack (a tiny setup),
+    // so allow a repeat rather than dealing a card that doesn't match.
+    return pickRandom(state.questionsByPool.get(key).filter(matches));
+  }
+  return state.pools.get(key).splice(index, 1)[0];
+}
+
+function pickRandom(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+// The last card in a pool that passes the test (cards are dealt from the
+// end), or -1. Cards that don't pass stay where they are for later.
+function lastMatchingIndex(pool, matches) {
+  for (let index = pool.length - 1; index >= 0; index -= 1) {
+    if (matches(pool[index])) {
+      return index;
+    }
+  }
+  return -1;
 }
 
 // The cards of one kind left to deal at a section and level (empty if there are none).
@@ -186,7 +213,8 @@ function mainPoolKey(state, section, level, options) {
 // reshuffle (used in debug logs), counting mixed-in cards when they're on.
 function cardsLeft(state, section, level, options) {
   const mainKey = mainPoolKey(state, section, level, options);
-  let total = mainKey === null ? 0 : state.pools.get(mainKey).length;
+  const matches = options.matches || (() => true);
+  let total = mainKey === null ? 0 : state.pools.get(mainKey).filter(matches).length;
   const mixKind = activeMixKind(section, level, options);
   if (mixKind !== null) {
     total += poolOf(state, section, level, mixKind).length;

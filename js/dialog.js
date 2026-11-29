@@ -1,7 +1,8 @@
 // ==========================================================
 // Confirmation dialog
 // One reusable "are you sure?" dialog, built on the <dialog> element
-// in index.html. Used for the 18+ age check, the Party mode rules and Reset.
+// in index.html. Used for the 18+ age check, the Party mode rules, Reset,
+// and (with only one button) the Large Groups mode help.
 // ==========================================================
 
 const dialogElement = document.getElementById('confirm-dialog');
@@ -19,13 +20,16 @@ const CONFIRM_VALUE = 'confirm';
 //   shown as normal-size body text, one line per "\n" (used for rules).
 // - message: the question or the rules. Without a heading it is the title.
 // - confirmLabel: the Confirm button's text. Cancel always says "Cancel".
-export function askToConfirm({ heading = '', message, confirmLabel = 'Confirm' }) {
+// - showCancel (optional, default true): false shows only the one button,
+//   for pop-ups that just tell you something (Large Groups mode help).
+export function askToConfirm({ heading = '', message, confirmLabel = 'Confirm', showCancel = true }) {
   showText(heading, message);
   confirmButton.textContent = confirmLabel;
+  cancelButton.hidden = !showCancel;
   dialogElement.returnValue = '';
   dialogElement.showModal();
   // Start on Cancel, so pressing Enter straight away never confirms by accident.
-  cancelButton.focus();
+  (showCancel ? cancelButton : confirmButton).focus();
 
   return new Promise((resolve) => {
     dialogElement.addEventListener('close', () => {
