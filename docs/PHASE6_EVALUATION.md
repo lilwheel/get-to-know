@@ -142,3 +142,12 @@ Effort saved: one checkpoint sweep, and the bank is rewritten once. Nostalgic ca
 2. **Colour for We go way back.** (a) Its own colour (e.g. a soft lilac "old photo" tint) shown only when it's the only switch on, so Party and 18+ wording keep their colours. (b) Its own colour that wins over Party when on. (c) A darker or sepia shade of each current Friends colour, so all combinations stay distinct (three new themes).
 3. **Short label on phones.** The compact switch label would be "Way back". OK?
 4. **Save image without a fact:** show a small "Card idea: The 36 Questions" credit in the narration box's place (recommended), or nothing?
+
+## Decisions (owner, 2026-11-29)
+
+1. **Loose cap:** a finding may appear on up to **15 cards** (not 5). About 900 cards (27%) keep a finding; the validator flags any finding on more than 15 cards. Keep only where it fits that card; the rest show only the source.
+2. **Colour: option (c).** We go way back gets a darker or sepia shade of each Friends colour, so every combination stays distinct: three new themes (friends + way back, friends-party + way back, friends-party-adult + way back), all WCAG AA.
+3. **Short label: "BFF"** on narrow toolbars (the full label stays "We go way back"). Being short, it may also let all three switches fit on one row at 375 px, which P6-4 will measure before adding a second row.
+4. **Save image without a finding:** a small "Card idea: …" credit takes the narration box's place.
+
+Order: P6-1 and P6-2 merged as proposed, pending the owner's "continue".
