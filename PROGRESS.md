@@ -110,4 +110,4 @@ Plan: `Getting to Know — Phase 6 Build Plan` (owner's copy). Evaluation and wo
 - [x] P6-2 — Footnote cleanup (2026-11-29, commit cc28e58; 731 cards keep a finding, 2,609 show only the source)
 - [x] P6-3 — Nostalgic cards (2026-11-29, commit be5bebc; 60 / 50 / 40, 128 questions and 22 dares, 28 with a finding)
 - [x] P6-4 — The switch (2026-11-29, commit d3c8d47; 30 swipes: 15 nostalgic with Party mode off and on, at every level)
-- [x] P6-5 — Final check and deploy (2026-11-29, commit 0eee34b; live on GitHub Pages, release 2026-11-29.3; real-phone check by the owner pending)
+- [x] P6-5 — Final check and deploy (2026-11-29, commit 0eee34b; live on GitHub Pages, release 2026-11-29.3; confirmed by the owner on a phone)
