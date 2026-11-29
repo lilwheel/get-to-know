@@ -11,32 +11,33 @@
   <!-- Release version: the "?v=" tag on the stylesheet and every script.
        GitHub Pages lets browsers keep files for up to 10 minutes; a new tag
        makes them fetch fresh copies straight away. When you release changes,
-       replace every "v=2026-11-29.18" on this page with a new value (the date). -->
-  <link rel="stylesheet" href="css/styles.css?v=2026-11-29.18">
+       replace every "v=2026-11-29.21" on this page with a new value (the date). -->
+  <link rel="stylesheet" href="css/styles.css?v=2026-11-29.21">
   <!-- The import map gives each JavaScript module the same version tag, so the
        modules' own imports (e.g. "./config.js") also load fresh copies.
        Every file in js/ must be listed here. -->
   <script type="importmap">
     {
       "imports": {
-        "./js/app.js": "./js/app.js?v=2026-11-29.18",
-        "./js/card-image.js": "./js/card-image.js?v=2026-11-29.18",
-        "./js/cards.js": "./js/cards.js?v=2026-11-29.18",
-        "./js/config.js": "./js/config.js?v=2026-11-29.18",
-        "./js/debug.js": "./js/debug.js?v=2026-11-29.18",
-        "./js/dialog.js": "./js/dialog.js?v=2026-11-29.18",
-        "./js/feedback.js": "./js/feedback.js?v=2026-11-29.18",
-        "./js/groups.js": "./js/groups.js?v=2026-11-29.18",
-        "./js/save.js": "./js/save.js?v=2026-11-29.18",
-        "./js/shuffler.js": "./js/shuffler.js?v=2026-11-29.18",
-        "./js/storage.js": "./js/storage.js?v=2026-11-29.18",
-        "./js/swipe.js": "./js/swipe.js?v=2026-11-29.18",
-        "./js/theme.js": "./js/theme.js?v=2026-11-29.18",
-        "./js/timing.js": "./js/timing.js?v=2026-11-29.18"
+        "./js/big-view.js": "./js/big-view.js?v=2026-11-29.21",
+        "./js/app.js": "./js/app.js?v=2026-11-29.21",
+        "./js/card-image.js": "./js/card-image.js?v=2026-11-29.21",
+        "./js/cards.js": "./js/cards.js?v=2026-11-29.21",
+        "./js/config.js": "./js/config.js?v=2026-11-29.21",
+        "./js/debug.js": "./js/debug.js?v=2026-11-29.21",
+        "./js/dialog.js": "./js/dialog.js?v=2026-11-29.21",
+        "./js/feedback.js": "./js/feedback.js?v=2026-11-29.21",
+        "./js/groups.js": "./js/groups.js?v=2026-11-29.21",
+        "./js/save.js": "./js/save.js?v=2026-11-29.21",
+        "./js/shuffler.js": "./js/shuffler.js?v=2026-11-29.21",
+        "./js/storage.js": "./js/storage.js?v=2026-11-29.21",
+        "./js/swipe.js": "./js/swipe.js?v=2026-11-29.21",
+        "./js/theme.js": "./js/theme.js?v=2026-11-29.21",
+        "./js/timing.js": "./js/timing.js?v=2026-11-29.21"
       }
     }
   </script>
-  <script type="module" src="js/app.js?v=2026-11-29.18"></script>
+  <script type="module" src="js/app.js?v=2026-11-29.21"></script>
 </head>
 <body data-theme="neutral">
   <!-- One background layer per theme; css/styles.css fades between them -->
@@ -69,10 +70,16 @@
       <header class="app-header">
         <button id="home-button" class="toggle-button" type="button">&larr; Home</button>
         <h2 id="section-title" class="app-header__title"></h2>
-        <!-- Save makes a picture of the card on top (js/card-image.js, js/save.js) -->
-        <button id="save-button" class="toggle-button icon-button" type="button" aria-label="Save card" title="Save card">
-          <svg class="save-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#floppy"></use></svg>
-        </button>
+        <div class="app-header__actions">
+          <!-- Big view: the card on top full-screen, as large as it fits (js/big-view.js) -->
+          <button id="big-view-button" class="toggle-button icon-button" type="button" aria-label="Show bigger" title="Show bigger">
+            <svg class="save-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#magnifier"></use></svg>
+          </button>
+          <!-- Save makes a picture of the card on top (js/card-image.js, js/save.js) -->
+          <button id="save-button" class="toggle-button icon-button" type="button" aria-label="Save card" title="Save card">
+            <svg class="save-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#floppy"></use></svg>
+          </button>
+        </div>
       </header>
 
       <div class="card-area">
@@ -191,6 +198,20 @@
       </form>
     </dialog>
 
+    <!-- Big view (js/big-view.js): the card on top full-screen. A click
+         anywhere, Close or Escape closes it; arrow keys change the card. -->
+    <dialog id="big-view" class="big-view" aria-labelledby="big-view-question">
+      <form method="dialog" class="big-view__panel">
+        <p id="big-view-mode" class="big-view__mode" hidden></p>
+        <div id="big-view-text" class="big-view__text">
+          <p id="big-view-question" class="big-view__question"></p>
+        </div>
+        <p id="big-view-instruction" class="big-view__instruction" hidden></p>
+        <p id="big-view-timer" class="big-view__timer" role="timer" hidden></p>
+        <button class="control-button control-button--primary big-view__close" type="submit" value="close"></button>
+      </form>
+    </dialog>
+
     <!-- Saving fallback (js/save.js): the card picture full-screen, for
          browsers that can't save it directly -->
     <dialog id="save-preview" class="confirm-dialog save-preview" aria-labelledby="save-preview-message">
@@ -213,6 +234,11 @@
     <symbol id="flower" viewBox="0 0 24 24">
       <path d="M9.53 8.60A3.9 3.9 0 1 1 14.47 8.60A3.9 3.9 0 1 1 15.99 13.30A3.9 3.9 0 1 1 12.00 16.20A3.9 3.9 0 1 1 8.01 13.30A3.9 3.9 0 1 1 9.53 8.60Z"></path>
       <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"></circle>
+    </symbol>
+    <!-- The big-view magnifier: a paper lens in an ink ring, with an accent handle -->
+    <symbol id="magnifier" viewBox="0 0 24 24">
+      <path class="save-icon__body" d="M14.2 15.6 L16.1 13.7 L21.6 19.2 A1.35 1.35 0 0 1 19.7 21.1 Z"></path>
+      <circle class="save-icon__label" cx="9.5" cy="9.5" r="6.5"></circle>
     </symbol>
     <!-- The Large Groups settings gear, in the same ink style as the floppy disk -->
     <symbol id="gear" viewBox="0 0 24 24">

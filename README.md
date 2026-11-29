@@ -58,7 +58,7 @@ Nothing needs installing apart from Python 3, which is used only for the local s
 | Screen | What's on it |
 | --- | --- |
 | Start screen | Title, one button per section (built from `CONFIG.sections`), and "Reset seen cards". |
-| Card screen | A header with Home on the left, the section name in the middle and Save (the floppy disk) on the right; a toolbar just above the card with the section's gated switches on the left (18+ in Dating; Party mode, 18+ wording and We go way back in Friends & Teammates) and Go Shallower / three level flowers / Go Deeper on the right; the card stack; and Back / Next at the bottom. |
+| Card screen | A header with Home on the left, the section name in the middle, and the magnifier (big view) and Save (the floppy disk) on the right; a toolbar just above the card with the section's gated switches on the left (18+ in Dating; Party mode, 18+ wording and We go way back in Friends & Teammates) and Go Shallower / three level flowers / Go Deeper on the right; the card stack; and Back / Next at the bottom. |
 
 Only one screen shows at a time. A third element, the error message, replaces both if the data can't load.
 
@@ -170,6 +170,7 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
 | `js/timing.js` | Reads animation durations from CSS variables and waits for them. | `readCssDurationMs`, `wait` |
 | `js/card-image.js` | Draws the card on top as a 1080 × 1350 picture with the Canvas API (no library): the theme's colours, the fonts, ink outline and hard shadow, stickers, the "Did you know?" fact with the study's name (no links), or "Card idea: …" when the card has no fact, the level flowers (in Large Groups: the instruction under the question, and the mode and time in the flowers' place) and the "Getting to Know" credit. The card text shrinks until it fits, so nothing is cut off. | `drawCardImage`, `canvasToPngBlob`, `cardImageFontsReady` |
 | `js/groups.js` | Large Groups: the setup form (group size, age, online, modes, the "?" help), which cards fit a setup, what a card shows about its mode (name, time, instruction), and the Think & Pop and Pair Share timers. Everything it shows comes from `CONFIG.groups`. | `loadGroupsSetup`, `openGroupsSetup`, `groupsCardMatcher`, `minutesFor`, `describeMode`, `startCardTimer`, `stopCardTimer` |
+| `js/big-view.js` | The magnifier button's full-screen view of the card on top: the question as large as it fits (found by halving the font-size range), plus a Large Groups card's mode, instruction and a live copy of its timer. Arrow keys change the card behind it; a click, Close or Escape closes it. | `openBigView`, `updateBigView`, `isBigViewOpen` |
 | `js/save.js` | Saves the picture on the device, never uploading it: the share sheet on iPhone and iPad ("Save Image" puts it in Photos), a normal download everywhere else, and a full-screen "Press and hold the image to save it" fallback. | `saveImage` |
 | `js/debug.js` | `debugLog()`, the **only** place that writes to the console, and only with `?debug=1`. | `debugLog` |
 | `data/questions.json` | The 3,340 cards for all three sections. See [The question bank](#5-the-question-bank). | — |
@@ -590,7 +591,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.18`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.21`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 

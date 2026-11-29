@@ -294,6 +294,14 @@ export const CONFIG = {
     questionFontMinPx: 32,
     questionFontStepPx: 2,
   },
+  // Big view (js/big-view.js): the question starts as large as this share of
+  // the screen and shrinks until it fits; never smaller than minFontPx.
+  bigView: {
+    maxFontRatio: 0.12,
+    minFontPx: 24,
+    open: 'Show bigger',
+    close: 'Close',
+  },
   saveLabels: {
     saved: 'Card saved',
     pressAndHold: 'Press and hold the image to save it',

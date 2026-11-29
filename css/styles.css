@@ -113,6 +113,7 @@
   --space-large: 32px;
 
   --font-size-app-title: 1.125rem;
+  --font-size-app-title-phone: 1rem;
   --font-size-body: 1rem;
   --font-size-question: clamp(1.375rem, 5.5vw, 2rem);
   --font-size-footnote: 0.8125rem;
@@ -161,6 +162,8 @@
   --instruction-max-width: 26rem;
   --font-size-mode-chip: 0.9375rem;
   --font-size-timer: 1.5rem;
+  /* Big view: the mode, instruction and timer lines around the question */
+  --font-size-big-view-small: clamp(1rem, 2.6vh, 1.75rem);
   /* Large Groups on projectors: sized by screen height (40 px question at
      720 px tall, 33 px at 600 px) */
   --projector-card-width: 60rem;
@@ -661,8 +664,32 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
   white-space: nowrap;
 }
 
-.app-header .icon-button {
+/* Big view and Save, side by side on the right */
+.app-header__actions {
   justify-self: end;
+  display: flex;
+  gap: var(--space-small);
+}
+
+/* Phones: Home and the two buttons keep their size and the section name
+   takes the space between them (wrapping if it must), instead of the
+   matching side columns that keep it centred on wider screens */
+@media (max-width: 479px) {
+  .app-header {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+  }
+
+  .app-header__actions {
+    gap: var(--space-xsmall);
+  }
+
+  #home-button {
+    padding-inline: var(--space-small);
+  }
+
+  .app-header__title {
+    font-size: var(--font-size-app-title-phone);
+  }
 }
 
 .app-header__title {
@@ -1636,6 +1663,87 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
 
 .control-button:disabled {
   cursor: default;
+}
+
+/* ==========================================================
+   Big view (js/big-view.js): the card on top as a full-screen inked panel.
+   js/big-view.js sets the question's size so it fills the space and fits.
+   ========================================================== */
+.big-view {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: var(--space-medium);
+  border: none;
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+.big-view::backdrop {
+  background: var(--color-page);
+}
+
+.big-view__panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-medium);
+  padding: var(--space-large) var(--space-medium) var(--space-medium);
+  border: var(--outline-width) solid var(--color-outline);
+  border-radius: var(--radius-panel);
+  background: var(--color-card-background);
+  box-shadow: var(--shadow-hard) var(--color-shadow);
+  text-align: center;
+  cursor: pointer;
+}
+
+.big-view__mode,
+.big-view__timer {
+  margin: 0;
+  padding: var(--space-xsmall) var(--space-medium);
+  border: var(--outline-width-thin) solid var(--color-outline);
+  border-radius: var(--radius-large);
+  background: var(--color-accent);
+  font-size: var(--font-size-big-view-small);
+  font-weight: var(--font-weight-bold);
+}
+
+.big-view__timer {
+  background: var(--color-card-background);
+  font-variant-numeric: tabular-nums;
+}
+
+.big-view__timer.is-done {
+  background: var(--color-accent);
+}
+
+/* The question fills whatever height is left, centred */
+.big-view__text {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.big-view__question {
+  margin: 0;
+  max-width: 100%;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+  overflow-wrap: normal;
+}
+
+.big-view__instruction {
+  margin: 0;
+  max-width: 40em;
+  font-size: var(--font-size-big-view-small);
+  color: var(--color-text-muted);
 }
 
 /* ==========================================================

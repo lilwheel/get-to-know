@@ -7,6 +7,7 @@
 // (js/groups.js) and has no levels. Remembers your place between visits.
 // ==========================================================
 
+import { isBigViewOpen, openBigView, updateBigView } from './big-view.js';
 import { canvasToPngBlob, cardImageFontsReady, drawCardImage, loadCardImageFonts } from './card-image.js';
 import { CONFIG, sectionHasToggle } from './config.js';
 import { createCardStack } from './cards.js';
@@ -47,6 +48,7 @@ const elements = {
   backButton: document.getElementById('back-button'),
   nextButton: document.getElementById('next-button'),
   saveButton: document.getElementById('save-button'),
+  bigViewButton: document.getElementById('big-view-button'),
   toast: document.getElementById('toast'),
   errorMessage: document.getElementById('error-message'),
 };
@@ -242,14 +244,18 @@ function handleCardShown(position) {
   savePlace('cards');
   elements.cardAnnouncer.textContent = describeForScreenReader(buildCardContent(question));
   elements.backButton.disabled = position === 0;
-  // The "no questions here" card has nothing worth saving
+  // The "no questions here" card has nothing worth saving or enlarging
   elements.saveButton.disabled = question === null;
+  elements.bigViewButton.disabled = question === null;
   if (!session.isFirstCardOfVisit) {
     playCardChangeFeedback();
   }
   session.isFirstCardOfVisit = false;
   if (CONFIG.sections[session.section].setupForm) {
     showGroupsCard(question);
+  }
+  if (isBigViewOpen()) {
+    updateBigView(bigViewCard(question), topCardElement());
   }
   debugLog('Card shown', {
     section: session.section,
@@ -258,6 +264,31 @@ function handleCardShown(position) {
     party: question ? question.party === true : false,
     cardsLeftInPool: session.shuffler.cardsLeft(session.section, session.level, dealOptions()),
   });
+}
+
+// What the big view shows for a card: the words on screen (the wording a
+// card was dealt in), and in Large Groups its mode, time and instruction.
+function bigViewCard(question) {
+  const content = buildCardContent(question);
+  const shownText = topCardElement()?.querySelector('.card__question');
+  return {
+    text: shownText ? shownText.textContent : content.text,
+    modeLine: content.modeName ? `${content.modeName} · ${content.timeText}` : '',
+    instruction: content.instruction || '',
+  };
+}
+
+function topCardElement() {
+  return elements.cardStack.querySelector('.card[data-depth="0"]');
+}
+
+// The magnifier: show the card on top full-screen.
+function showBigView() {
+  const question = session.history[session.currentPosition];
+  if (question === null || question === undefined) {
+    return;
+  }
+  openBigView(bigViewCard(question), topCardElement());
 }
 
 // Large Groups: the mode chip above the card says the top card's mode and
@@ -663,6 +694,9 @@ function connectControls() {
   elements.deeperButton.addEventListener('click', () => changeLevel(1));
   elements.nextButton.addEventListener('click', () => session.cardStack.showNext('left'));
   elements.saveButton.addEventListener('click', saveCurrentCard);
+  elements.bigViewButton.addEventListener('click', showBigView);
+  // A click anywhere in the big view closes it (Close and Escape do too)
+  document.getElementById('big-view').addEventListener('click', (event) => event.currentTarget.close());
   elements.groupsSettingsButton.addEventListener('click', changeGroupsSetup);
   elements.groupsSettingsButton.setAttribute('aria-label', CONFIG.groups.labels.settings);
   elements.groupsSettingsButton.title = CONFIG.groups.labels.settings;
@@ -676,7 +710,8 @@ function connectControls() {
 // the browser's own Back).
 function handleArrowKeys(event) {
   const hasModifier = event.altKey || event.ctrlKey || event.metaKey;
-  if (session.cardStack === null || isDialogOpen() || hasModifier) {
+  // The big view is a dialog, but arrows still change the card behind it
+  if (session.cardStack === null || (isDialogOpen() && !isBigViewOpen()) || hasModifier) {
     return;
   }
   if (event.key === 'ArrowRight') {
