@@ -26,9 +26,9 @@ Checks data/sources.json, data/facts.json and data/questions.json and prints:
 Exits with status 1 if any problem is found, 0 otherwise.
 
 Run from anywhere:  python3 scripts/validate.py
-By default it checks every card file the app loads (data/questions.json and,
-while it exists, data/sample-groups.json) as one bank.
-Check other card files instead:  python3 scripts/validate.py data/a.json data/b.json
+By default it checks data/questions.json, the card file the app loads.
+Check other card files instead (checked together as one bank):
+  python3 scripts/validate.py data/a.json data/b.json
 """
 
 import json
@@ -44,8 +44,6 @@ from pathlib import Path
 # ----------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS_PATH = PROJECT_ROOT / "data" / "questions.json"
-# Large Groups sample cards, loaded by the app until the real bank replaces them.
-SAMPLE_GROUPS_PATH = PROJECT_ROOT / "data" / "sample-groups.json"
 SOURCES_PATH = PROJECT_ROOT / "data" / "sources.json"
 FACTS_PATH = PROJECT_ROOT / "data" / "facts.json"
 
@@ -555,7 +553,7 @@ def main():
     if len(sys.argv) > 1:
         questions_paths = [Path(arg).resolve() for arg in sys.argv[1:]]
     else:
-        questions_paths = [QUESTIONS_PATH] + ([SAMPLE_GROUPS_PATH] if SAMPLE_GROUPS_PATH.exists() else [])
+        questions_paths = [QUESTIONS_PATH]
     sources = load_json_list(SOURCES_PATH)
     facts = load_json_list(FACTS_PATH)
     questions = [question for path in questions_paths for question in load_json_list(path)]
