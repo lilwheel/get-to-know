@@ -236,26 +236,6 @@
   }
 }
 
-/* Phones: Home takes only its own width and the heading uses the rest of the
-   row (no matching space on the right), so the heading stays on one line */
-@media (max-width: 479px) {
-  :root {
-    --setup-home-width: auto;
-  }
-
-  .setup-form__header {
-    grid-template-columns: max-content minmax(0, 1fr);
-  }
-
-  .setup-form__header::after {
-    display: none;
-  }
-
-  .setup-form__header .toggle-button {
-    padding-inline: var(--space-small);
-  }
-}
-
 /* Reduced motion: near-instant moves instead of flying and springing */
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -671,6 +651,15 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
   gap: var(--space-small);
 }
 
+.app-header__title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: normal;
+  font-size: var(--font-size-app-title);
+  line-height: var(--line-height-heading);
+  text-align: center;
+}
+
 /* Phones: Home and the two buttons keep their size and the section name
    takes the space between them (wrapping if it must), instead of the
    matching side columns that keep it centred on wider screens */
@@ -690,15 +679,6 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
   .app-header__title {
     font-size: var(--font-size-app-title-phone);
   }
-}
-
-.app-header__title {
-  margin: 0;
-  font-family: var(--font-family-display);
-  font-weight: normal;
-  font-size: var(--font-size-app-title);
-  line-height: var(--line-height-heading);
-  text-align: center;
 }
 
 .level-controls {
@@ -1448,6 +1428,26 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
 .setup-form__header .toggle-button {
   width: var(--setup-home-width);
   white-space: nowrap;
+}
+
+/* Phones: Home takes only its own width and the heading uses the rest of the
+   row (no matching space on the right), so the heading stays on one line */
+@media (max-width: 479px) {
+  :root {
+    --setup-home-width: auto;
+  }
+
+  .setup-form__header {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .setup-form__header::after {
+    display: none;
+  }
+
+  .setup-form__header .toggle-button {
+    padding-inline: var(--space-small);
+  }
 }
 
 .setup-form__heading {

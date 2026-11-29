@@ -11,33 +11,33 @@
   <!-- Release version: the "?v=" tag on the stylesheet and every script.
        GitHub Pages lets browsers keep files for up to 10 minutes; a new tag
        makes them fetch fresh copies straight away. When you release changes,
-       replace every "v=2026-11-29.21" on this page with a new value (the date). -->
-  <link rel="stylesheet" href="css/styles.css?v=2026-11-29.21">
+       replace every "v=2026-11-30.1" on this page with a new value (the date). -->
+  <link rel="stylesheet" href="css/styles.css?v=2026-11-30.1">
   <!-- The import map gives each JavaScript module the same version tag, so the
        modules' own imports (e.g. "./config.js") also load fresh copies.
        Every file in js/ must be listed here. -->
   <script type="importmap">
     {
       "imports": {
-        "./js/big-view.js": "./js/big-view.js?v=2026-11-29.21",
-        "./js/app.js": "./js/app.js?v=2026-11-29.21",
-        "./js/card-image.js": "./js/card-image.js?v=2026-11-29.21",
-        "./js/cards.js": "./js/cards.js?v=2026-11-29.21",
-        "./js/config.js": "./js/config.js?v=2026-11-29.21",
-        "./js/debug.js": "./js/debug.js?v=2026-11-29.21",
-        "./js/dialog.js": "./js/dialog.js?v=2026-11-29.21",
-        "./js/feedback.js": "./js/feedback.js?v=2026-11-29.21",
-        "./js/groups.js": "./js/groups.js?v=2026-11-29.21",
-        "./js/save.js": "./js/save.js?v=2026-11-29.21",
-        "./js/shuffler.js": "./js/shuffler.js?v=2026-11-29.21",
-        "./js/storage.js": "./js/storage.js?v=2026-11-29.21",
-        "./js/swipe.js": "./js/swipe.js?v=2026-11-29.21",
-        "./js/theme.js": "./js/theme.js?v=2026-11-29.21",
-        "./js/timing.js": "./js/timing.js?v=2026-11-29.21"
+        "./js/big-view.js": "./js/big-view.js?v=2026-11-30.1",
+        "./js/app.js": "./js/app.js?v=2026-11-30.1",
+        "./js/card-image.js": "./js/card-image.js?v=2026-11-30.1",
+        "./js/cards.js": "./js/cards.js?v=2026-11-30.1",
+        "./js/config.js": "./js/config.js?v=2026-11-30.1",
+        "./js/debug.js": "./js/debug.js?v=2026-11-30.1",
+        "./js/dialog.js": "./js/dialog.js?v=2026-11-30.1",
+        "./js/feedback.js": "./js/feedback.js?v=2026-11-30.1",
+        "./js/groups.js": "./js/groups.js?v=2026-11-30.1",
+        "./js/save.js": "./js/save.js?v=2026-11-30.1",
+        "./js/shuffler.js": "./js/shuffler.js?v=2026-11-30.1",
+        "./js/storage.js": "./js/storage.js?v=2026-11-30.1",
+        "./js/swipe.js": "./js/swipe.js?v=2026-11-30.1",
+        "./js/theme.js": "./js/theme.js?v=2026-11-30.1",
+        "./js/timing.js": "./js/timing.js?v=2026-11-30.1"
       }
     }
   </script>
-  <script type="module" src="js/app.js?v=2026-11-29.21"></script>
+  <script type="module" src="js/app.js?v=2026-11-30.1"></script>
 </head>
 <body data-theme="neutral">
   <!-- One background layer per theme; css/styles.css fades between them -->
@@ -87,10 +87,10 @@
              the level on the right. On narrow cards both shrink to chips
              (css/styles.css "Card toolbar"). -->
         <div class="card-toolbar">
-          <!-- The section's gated switches (18+ in Dating; Party mode and 18+ wording
-               in Friends & Teammates). js/app.js adds one per entry in the section's
-               CONFIG toggles list, from the template below. Turning one on asks for
-               Confirm first. -->
+          <!-- The section's gated switches (18+ in Dating; Party mode, 18+ wording
+               and We go way back in Friends & Teammates). js/app.js adds one per
+               entry in the section's CONFIG toggles list, from the template below.
+               Turning one on asks for Confirm first. -->
           <div id="toggle-setting" class="toggle-group" hidden></div>
           <!-- Large Groups: reopens the setup form (js/groups.js) without losing your place -->
           <button id="groups-settings-button" class="toggle-button icon-button" type="button" hidden>

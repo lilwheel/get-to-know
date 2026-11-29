@@ -16,6 +16,7 @@ const timerElement = document.getElementById('big-view-timer');
 const textArea = document.getElementById('big-view-text');
 
 let timerObserver = null;
+dialogElement.querySelector('.big-view__close').textContent = CONFIG.bigView.close;
 
 // ----------------------------------------------------------
 // Public
@@ -24,7 +25,6 @@ let timerObserver = null;
 // Open the big view for a card: { text, modeLine, instruction } plus the card
 // element on screen (to copy its timer, if it has one).
 export function openBigView(card, cardElement) {
-  dialogElement.querySelector('.big-view__close').textContent = CONFIG.bigView.close;
   showCard(card, cardElement);
   if (!dialogElement.open) {
     dialogElement.showModal();

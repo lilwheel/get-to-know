@@ -142,10 +142,20 @@ export function stopCardTimer() {
   runningTimer = null;
 }
 
+// Write the timer's words only when they change (it's checked four times a
+// second, and the big view copies every change).
 function renderTimer(timerElement, label, time, isDone) {
-  timerElement.querySelector('.card__timer-label').textContent = label;
-  timerElement.querySelector('.card__timer-time').textContent = time;
-  timerElement.classList.toggle('is-done', isDone);
+  setTextIfChanged(timerElement.querySelector('.card__timer-label'), label);
+  setTextIfChanged(timerElement.querySelector('.card__timer-time'), time);
+  if (timerElement.classList.contains('is-done') !== isDone) {
+    timerElement.classList.toggle('is-done', isDone);
+  }
+}
+
+function setTextIfChanged(element, text) {
+  if (element.textContent !== text) {
+    element.textContent = text;
+  }
 }
 
 // A short count shows plain seconds ("7"); a half-minute one shows the

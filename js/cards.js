@@ -21,7 +21,8 @@ const HIDDEN_DEPTH = CONFIG.maxCardsInPage;
 
 // Build a card stack inside containerElement.
 // getCardAt(position) returns what that card shows: {id, type, text, factText,
-// factCitation, factUrl, sourceName, sourceUrl, canPass, isParty, isAdult}.
+// factCitation, factUrl, sourceName, sourceUrl, canPass, isParty, isAdult},
+// plus on Large Groups cards {modeName, timeText, instruction, timerStart}.
 // onCardShown(position) runs whenever a new card settles on top.
 // forgetCardsAfter(position) runs just before the upcoming cards are rebuilt,
 // so the app can drop the cards it had lined up after that position.

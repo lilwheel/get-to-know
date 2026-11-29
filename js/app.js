@@ -2,9 +2,10 @@
 // App entry point
 // Loads the data once, then runs the two screens: the start screen
 // (pick a section) and the card screen (the stack, level controls,
-// Back/Next, and the section's gated switch: 18+ in Dating, Party mode
-// in Friends & Teammates). Large Groups opens its setup form first
-// (js/groups.js) and has no levels. Remembers your place between visits.
+// Back/Next, Save, the big view, and the section's gated switches: 18+ in
+// Dating; Party mode, 18+ wording and We go way back in Friends &
+// Teammates). Large Groups opens its setup form first (js/groups.js) and
+// has no levels. Remembers your place between visits.
 // ==========================================================
 
 import { isBigViewOpen, openBigView, updateBigView } from './big-view.js';
@@ -270,16 +271,28 @@ function handleCardShown(position) {
 // card was dealt in), and in Large Groups its mode, time and instruction.
 function bigViewCard(question) {
   const content = buildCardContent(question);
-  const shownText = topCardElement()?.querySelector('.card__question');
   return {
-    text: shownText ? shownText.textContent : content.text,
-    modeLine: content.modeName ? `${content.modeName} · ${content.timeText}` : '',
+    text: shownText(content),
+    modeLine: modeLabel(content),
     instruction: content.instruction || '',
   };
 }
 
+// The card element on top of the stack.
 function topCardElement() {
   return elements.cardStack.querySelector('.card[data-depth="0"]');
+}
+
+// The words on the top card. A wording change (18+ wording) only applies
+// from the next card, so the card on top may still show the other wording.
+function shownText(content) {
+  const questionElement = topCardElement()?.querySelector('.card__question');
+  return questionElement ? questionElement.textContent : content.text;
+}
+
+// Large Groups: "Pair Share · about 2 min" (empty for other sections).
+function modeLabel(content) {
+  return content.modeName ? `${content.modeName} · ${content.timeText}` : '';
 }
 
 // The magnifier: show the card on top full-screen.
@@ -294,11 +307,15 @@ function showBigView() {
 // Large Groups: the mode chip above the card says the top card's mode and
 // time, and its timer (if it has one) starts from the beginning.
 function showGroupsCard(question) {
-  const card = buildCardContent(question);
-  elements.modeChip.textContent = card.modeName ? `${card.modeName} · ${card.timeText}` : '';
-  elements.modeChip.hidden = !card.modeName;
-  const timerElement = elements.cardStack.querySelector('.card[data-depth="0"] .card__timer');
+  updateModeChip(question);
+  const timerElement = topCardElement()?.querySelector('.card__timer');
   startCardTimer(timerElement, question ? question.mode : null);
+}
+
+function updateModeChip(question) {
+  const label = modeLabel(buildCardContent(question));
+  elements.modeChip.textContent = label;
+  elements.modeChip.hidden = label === '';
 }
 
 // ----------------------------------------------------------
@@ -338,7 +355,8 @@ function updateLevelDisplay() {
 }
 
 // ----------------------------------------------------------
-// Gated switches (18+ in Dating; Party mode and 18+ wording in Friends & Teammates)
+// Gated switches (18+ in Dating; Party mode, 18+ wording and We go way back
+// in Friends & Teammates)
 // ----------------------------------------------------------
 
 // The open section's gated switches, left to right (empty if it has none).
@@ -461,7 +479,6 @@ function updateToggleDisplay() {
   elements.toggleSetting.hidden = toggleNames.length === 0;
   elements.toggleSetting.replaceChildren(...toggleNames.map(createSwitch));
   updateToggleStates();
-  fitCardToolbar();
 }
 
 // Build one switch from the template in index.html.
@@ -549,6 +566,7 @@ function openSection(section, level, resumeCardId) {
   if (usesLevels) {
     updateLevelDisplay();
   }
+  // Now the switches, gear and level controls are in place, fit them
   fitCardToolbar();
   session.cardStack = createCardStack({
     containerElement: elements.cardStack,
@@ -680,9 +698,7 @@ async function changeGroupsSetup() {
   savePlace('cards');
   session.cardStack.refreshUpcoming();
   // A new group size changes the time on the chip
-  const question = session.history[session.currentPosition];
-  const card = buildCardContent(question);
-  elements.modeChip.textContent = card.modeName ? `${card.modeName} · ${card.timeText}` : '';
+  updateModeChip(session.history[session.currentPosition]);
 }
 
 // Connect every button and the arrow keys. Runs once at startup.
@@ -695,6 +711,8 @@ function connectControls() {
   elements.nextButton.addEventListener('click', () => session.cardStack.showNext('left'));
   elements.saveButton.addEventListener('click', saveCurrentCard);
   elements.bigViewButton.addEventListener('click', showBigView);
+  elements.bigViewButton.setAttribute('aria-label', CONFIG.bigView.open);
+  elements.bigViewButton.title = CONFIG.bigView.open;
   // A click anywhere in the big view closes it (Close and Escape do too)
   document.getElementById('big-view').addEventListener('click', (event) => event.currentTarget.close());
   elements.groupsSettingsButton.addEventListener('click', changeGroupsSetup);
@@ -742,17 +760,15 @@ async function saveCurrentCard() {
     if (!cardImageFontsReady()) {
       await loadCardImageFonts();
     }
-    // Use the words on screen: a wording change only applies from the next
-    // card, so the card on top may still show the other wording.
-    const shownText = elements.cardStack.querySelector('.card[data-depth="0"] .card__question');
+    // Use the words on screen (see shownText)
     const content = buildCardContent(question);
     const card = {
       ...content,
-      ...(shownText ? { text: shownText.textContent } : {}),
+      text: shownText(content),
       level: question.level,
       levelName: CONFIG.levelNames[question.level],
       // Large Groups: the mode and time go under the card instead of the level
-      modeLabel: content.modeName ? `${content.modeName} · ${content.timeText}` : '',
+      modeLabel: modeLabel(content),
     };
     const blob = canvasToPngBlob(drawCardImage(card));
     const fileEnd = question.mode ? question.mode.replaceAll('_', '-') : `L${question.level}`;
