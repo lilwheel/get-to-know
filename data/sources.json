@@ -187,5 +187,82 @@
     "title": "Questions to Ask Your Friends: 60 That Get Past the Surface",
     "url": "https://benitaniapp.com/en/blog/questions-to-ask-your-friends",
     "framework": "Nostalgia"
+  },
+  {
+    "id": "kagan-structures",
+    "name": "Kagan Publishing",
+    "title": "Cooperative Learning Structures",
+    "url": "https://www.kaganonline.com/free_articles/dr_spencer_kagan/426/Cooperative-Learning-Structures",
+    "framework": "Kagan: Structures"
+  },
+  {
+    "id": "kagan-history",
+    "name": "Kagan Publishing",
+    "title": "A Brief History of Kagan Structures",
+    "url": "https://www.kaganonline.com/free_articles/dr_spencer_kagan/256/A-Brief-History-of-Kagan-Structures",
+    "framework": "Kagan: Structures"
+  },
+  {
+    "id": "kagan-timed-pair-share",
+    "name": "PanSIG",
+    "title": "Spencer Kagan's Cooperative Learning Structures (Jane Joritz-Nakagawa)",
+    "url": "https://pansig.org/publications/pansig/PGL2/HTML/Nakagawa.htm",
+    "framework": "Kagan: Structures"
+  },
+  {
+    "id": "kagan-overview-emstudio",
+    "name": "EM Studio",
+    "title": "Kagan Cooperative Learning: A Complete Guide to Structures",
+    "url": "https://emstudio.pro/blog/lesson-planning/kagan-cooperative-learning-strategies",
+    "framework": "Kagan: Structures"
+  },
+  {
+    "id": "ls-impromptu-networking",
+    "name": "Liberating Structures",
+    "title": "Impromptu Networking",
+    "url": "https://www.liberatingstructures.com/impromptu-networking",
+    "framework": "Liberating Structures"
+  },
+  {
+    "id": "ls-1-2-4-all",
+    "name": "The Liberators",
+    "title": "Engage Everyone Simultaneously in Generating Questions, Ideas, and Suggestions with 1-2-4-ALL",
+    "url": "https://medium.com/the-liberators/use-1-2-4-all-to-tap-into-the-collective-brainpower-of-a-group-of-any-size-6cf60ac7a818",
+    "framework": "Liberating Structures"
+  },
+  {
+    "id": "ls-engagement-study",
+    "name": "Mahoney et al., 2016",
+    "title": "Using Liberating Structures to Increase Engagement in Identifying Priorities for the APNA Research Council",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27519614/",
+    "framework": "Liberating Structures"
+  },
+  {
+    "id": "large-group-rise",
+    "name": "Rise",
+    "title": "157+ Icebreakers for Large Groups: How to Get Everyone Talking",
+    "url": "https://risewedding.com/icebreakers-for-large-groups/",
+    "framework": "Large-group facilitation"
+  },
+  {
+    "id": "large-group-unc",
+    "name": "UNC Center for Faculty Excellence",
+    "title": "10 Strategies for Active-Learning Small Groups in the Classroom",
+    "url": "https://cfe.unc.edu/wp-content/uploads/sites/1381/2024/06/Active-Learning-Workshop-Handout-final.pdf",
+    "framework": "Large-group facilitation"
+  },
+  {
+    "id": "large-group-groupdynamix",
+    "name": "Group Dynamix",
+    "title": "30 Best Large Group Icebreakers - Fun & Engaging Ideas",
+    "url": "https://groupdynamix.com/large-group-icebreakers-and-ideas/",
+    "framework": "Large-group facilitation"
+  },
+  {
+    "id": "large-group-ucsd",
+    "name": "UC San Diego Sixth College",
+    "title": "Activities for Facilitating Introductions",
+    "url": "https://sixth.ucsd.edu/_files/_home/student-life/icebreakers-teambuilding-activities-energizers.pdf",
+    "framework": "Large-group facilitation"
   }
 ]

@@ -80,9 +80,10 @@ function kindOf(question) {
   return 'general';
 }
 
-// The name of the pool a question belongs to.
+// The name of the pool a question belongs to. Large Groups cards have no
+// level, so they all share one pool per kind ("groups-all-general").
 function poolKeyOf(question) {
-  return poolKey(question.section, question.level, kindOf(question));
+  return poolKey(question.section, question.level ?? 'all', kindOf(question));
 }
 
 // Index every question by its pool once, so dealing never scans the whole bank.

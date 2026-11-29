@@ -9,6 +9,9 @@ Checks data/sources.json, data/facts.json and data/questions.json and prints:
     optional: a card shows one only where it says something about that card
   - facts repeated on more than MAX_CARDS_PER_FACT cards (listed by count)
   - nostalgic cards ("We go way back") outside Friends, or marked party or 18+
+  - Large Groups cards ("groups"): no level, a valid mode and ages, always a
+    question, never 18+, party or nostalgic, Move cards offering two or more
+    options, and the child-safety word list (ages 12 and up)
   - exact duplicates (after lowercasing and removing punctuation)
   - near-duplicates (word-overlap similarity above 0.8)
   - questions that open like a yes/no question ("Do you...", "Have you...")
@@ -41,9 +44,28 @@ QUESTIONS_PATH = PROJECT_ROOT / "data" / "questions.json"
 SOURCES_PATH = PROJECT_ROOT / "data" / "sources.json"
 FACTS_PATH = PROJECT_ROOT / "data" / "facts.json"
 
-# Sections and the id prefix each one uses ("ice-1-0001", "fri-2-0042").
-SECTION_ID_PREFIX = {"icebreaker": "ice", "dating": "date", "friends": "fri"}
+# Sections and the id prefix each one uses ("ice-1-0001", "fri-2-0042",
+# "grp-pair-0001").
+SECTION_ID_PREFIX = {"icebreaker": "ice", "dating": "date", "friends": "fri", "groups": "grp"}
 SECTIONS = tuple(SECTION_ID_PREFIX)
+LEVELLED_SECTIONS = ("icebreaker", "dating", "friends")
+
+# Large Groups: cards have a mode (and the id says which) and the age bands
+# they suit, instead of a level. Ages 12 and up, always clean.
+GROUPS_SECTION = "groups"
+GROUPS_MODE_ID_PART = {"think_pop": "pop", "pair_share": "pair", "one_two_four": "124",
+                       "mix_mingle": "mix", "move": "move"}
+GROUPS_MODES = tuple(GROUPS_MODE_ID_PART)
+GROUPS_AGES = ("12-15", "16-18", "adults")
+GROUPS_ID_PATTERN = re.compile(r"^grp-(" + "|".join(GROUPS_MODE_ID_PART.values()) + r")-(\d{4})$")
+# Child safety: words a classroom card for 12-year-olds should never contain
+# (romance, alcohol, private details, bodies, money and beliefs). Whole words.
+GROUPS_BANNED_WORDS = ("date", "dating", "crush", "kiss", "kissing", "boyfriend", "girlfriend",
+                       "romantic", "romance", "sexy", "drink", "drinks", "drunk", "alcohol", "beer",
+                       "wine", "party", "sip", "address", "phone number", "instagram", "snapchat",
+                       "tiktok", "social media", "weight", "diet", "body", "religion", "religious",
+                       "church", "god", "politics", "salary", "money", "rich", "poor", "divorce",
+                       "died", "death", "funeral", "ex")
 LEVELS = (1, 2, 3)
 CARD_TYPES = ("question", "dare")
 # Which sections may hold 18+ cards (and at which levels), and party cards.
@@ -54,8 +76,10 @@ NOSTALGIC_SECTIONS = ("friends",)
 
 # Every card has these. "fact_id" is optional (only where the finding says
 # something about that card) and "text_classic" only on some party cards.
+# Large Groups cards have "mode" and "ages" instead of "level".
 QUESTION_FIELDS = ("id", "section", "level", "category", "adult", "type", "party",
                    "nostalgic", "text", "framework", "source_id")
+GROUPS_QUESTION_FIELDS = tuple(f for f in QUESTION_FIELDS if f != "level") + ("mode", "ages")
 SOURCE_FIELDS = ("id", "name", "title", "url", "framework")
 # Every fact names its study (citation, title, url) and keeps the exact words
 # it was checked against (evidence), so anyone can re-check it.
@@ -221,10 +245,16 @@ def check_repeated_facts(questions):
 # Question field checks
 # ----------------------------------------------------------
 
+def is_groups_card(question):
+    """True for a Large Groups card (no level; a mode and ages instead)."""
+    return question.get("section") == GROUPS_SECTION
+
+
 def check_question_basics(question, label):
     """Check that every schema field is present and of the right type."""
     problems = []
-    for field in QUESTION_FIELDS:
+    required = GROUPS_QUESTION_FIELDS if is_groups_card(question) else QUESTION_FIELDS
+    for field in required:
         if field not in question:
             problems.append(f"{label}: missing '{field}'")
     for field in ("id", "category", "text", "fact_id", "framework", "source_id"):
@@ -232,8 +262,14 @@ def check_question_basics(question, label):
             problems.append(f"{label}: '{field}' must be non-empty text")
     if question.get("section") not in SECTIONS:
         problems.append(f"{label}: section must be one of {SECTIONS}")
-    if question.get("level") not in LEVELS or isinstance(question.get("level"), bool):
-        problems.append(f"{label}: level must be 1, 2 or 3")
+    if is_groups_card(question):
+        problems += check_groups_fields(question, label)
+    else:
+        if question.get("level") not in LEVELS or isinstance(question.get("level"), bool):
+            problems.append(f"{label}: level must be 1, 2 or 3")
+        for field in ("mode", "ages"):
+            if field in question:
+                problems.append(f"{label}: '{field}' is only for Large Groups cards")
     if not isinstance(question.get("adult"), bool):
         problems.append(f"{label}: adult must be true or false")
     if question.get("type") not in CARD_TYPES:
@@ -245,8 +281,55 @@ def check_question_basics(question, label):
     return problems
 
 
+def check_groups_fields(question, label):
+    """Large Groups: no level, a known mode, ages from the three bands, always a
+    question, and never 18+, party or nostalgic (whatever the other checks say)."""
+    problems = []
+    if "level" in question:
+        problems.append(f"{label}: Large Groups cards have no level")
+    if question.get("mode") not in GROUPS_MODES:
+        problems.append(f"{label}: mode must be one of {GROUPS_MODES}")
+    ages = question.get("ages")
+    if (not isinstance(ages, list) or not ages or len(set(ages)) != len(ages)
+            or any(age not in GROUPS_AGES for age in ages)):
+        problems.append(f"{label}: ages must be a non-empty list from {GROUPS_AGES}, without repeats")
+    if question.get("type") != "question":
+        problems.append(f"{label}: Large Groups cards are always type 'question'")
+    for flag in ("adult", "party", "nostalgic"):
+        if question.get(flag) is not False:
+            problems.append(f"{label}: Large Groups cards must have {flag} false")
+    if "text_classic" in question:
+        problems.append(f"{label}: Large Groups cards have no Classic wording")
+    return problems
+
+
+def check_groups_text(question, label):
+    """Large Groups wording: child-safety words, and Move cards that give a choice."""
+    text = question.get("text")
+    if not is_filled_string(text):
+        return []
+    lowered = text.lower()
+    problems = []
+    found = [word for word in GROUPS_BANNED_WORDS if re.search(r"\b" + re.escape(word) + r"\b", lowered)]
+    if found:
+        problems.append(f"{label}: Large Groups card uses {', '.join(found)} (child-safety list)")
+    # A Move card sends people to sides of the room, so it needs at least two
+    # options joined by "or" ("Beach or mountains?", "Cats, dogs or fish?").
+    if question.get("mode") == "move" and not re.search(r"\w[^?]*\bor\b\s+\w", text):
+        problems.append(f"{label}: Move card needs two or more clear options joined by 'or'")
+    return problems
+
+
 def check_question_id(question, label):
-    """Check the id looks like 'ice-1-0001' and agrees with section and level."""
+    """Check the id looks like 'ice-1-0001' and agrees with section and level
+    (or, for Large Groups, 'grp-pair-0001' and agrees with the mode)."""
+    if is_groups_card(question):
+        match = GROUPS_ID_PATTERN.match(str(question.get("id", "")))
+        if not match:
+            return [f"{label}: Large Groups id must look like grp-pair-0001 (pop, pair, 124, mix or move)"]
+        if GROUPS_MODE_ID_PART.get(question.get("mode")) != match.group(1):
+            return [f"{label}: id part '{match.group(1)}' doesn't match mode '{question.get('mode')}'"]
+        return []
     match = QUESTION_ID_PATTERN.match(str(question.get("id", "")))
     if not match:
         return [f"{label}: id must look like ice-1-0001, date-2-0042 or fri-3-0007"]
@@ -290,6 +373,8 @@ def check_text_rules(question, label):
         problems.append(f"{label}: dare ends with '?'; is it really a question?")
     if question.get("party") is True:
         problems += check_party_wording(text, label)
+    if is_groups_card(question):
+        problems += check_groups_text(question, label)
     return problems
 
 
@@ -427,16 +512,29 @@ def print_counts(questions):
             dares[key] += question.get("type") == "dare"
             nostalgic[key] += question.get("nostalgic") is True
     print("Card counts (total / 18+ / party / nostalgic / dares):")
-    for section in SECTIONS:
+    for section in LEVELLED_SECTIONS:
         cells = [f"L{level}: {totals[(section, level)]:>4} / {adult[(section, level)]:>3} / "
                  f"{party[(section, level)]:>3} / {nostalgic[(section, level)]:>3} / "
                  f"{dares[(section, level)]:>3}" for level in LEVELS]
         print(f"  {section:<11} " + "   ".join(cells))
+    print_groups_counts(questions)
     print(f"  Total: {len(questions)}")
     classic_count = sum(1 for question in questions if isinstance(question, dict) and "text_classic" in question)
     print(f"  Party cards with Classic wording: {classic_count}")
     fact_count = sum(1 for question in questions if isinstance(question, dict) and question.get("fact_id"))
     print(f"  Cards with a research fact: {fact_count} (the rest show only their source)")
+
+
+def print_groups_counts(questions):
+    """Print Large Groups cards per mode, and how many suit each age band."""
+    groups = [q for q in questions if isinstance(q, dict) and is_groups_card(q)]
+    if not groups:
+        print("  groups      (no cards yet)")
+        return
+    for mode in GROUPS_MODES:
+        in_mode = [q for q in groups if q.get("mode") == mode]
+        ages = "   ".join(f"{age}: {sum(age in (q.get('ages') or []) for q in in_mode):>3}" for age in GROUPS_AGES)
+        print(f"  groups      {mode:<13} {len(in_mode):>4}   {ages}")
 
 
 def main():

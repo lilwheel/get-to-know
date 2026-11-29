@@ -119,3 +119,19 @@ I'd keep the plan's order. Each step is testable on its own, and P7-2 and P7-3 a
 - This replaces the 2 × 2 grid idea in section 6.
 
 **Split button follow-up (owner: halves must be evenly split).** Second mock-up with `grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)`: both halves are exactly the same size (164 × 177 px at 375 wide, 184 × 192 px at 1024 wide), with equal heights. "Large Groups" sits on two lines at any readable size in a half this narrow, balanced against Icebreaker's two-line description. The split row's name size is `clamp(1.15rem, 4.9vw, 1.45rem)`. At 1024 × 600 the screen is 44 px too tall, so P7-2 tightens the title and gaps on short screens to remove the scroll.
+
+## P7-1 notes (2026-11-29)
+
+**Sources (all 11 added, none dropped).** Each opened first. Nine load from a script. The Medium 1-2-4-All guide and GroupDynamix block scripts but load and match in a browser. The Kagan article link was switched to https (same page). The UC San Diego PDF's own title is "Activities for Facilitating Introductions". Frameworks: "Kagan: Structures" (4), "Liberating Structures" (3), "Large-group facilitation" (4).
+
+**Findings checked for P7-4** (added with the cards, so none sits unused; the validator flags unused facts):
+- **Freeman et al., 2014** (PNAS, PubMed 24821756): "Across 225 studies of university science courses, students in lecture-only classes were 1.5 times more likely to fail than those in active-learning classes." Evidence: "students in classes with traditional lecturing were 1.5 times more likely to fail than were students in classes with active learning."
+- **Smith et al., 2009** (Science, PubMed 19119232): "After talking a question over with neighbours, students understood it better, even when no one in the group knew the answer at first." Evidence: "peer discussion enhances understanding, even when none of the students in a discussion group originally knows the correct answer." Fits Pair Share and 1-2-4-All.
+- **Watson et al., 2017** (meta-analysis, PubMed 28841890): "In primary school studies, lessons with physical activity helped children stay on task in class." Evidence: "classroom-based physical activity had a positive effect on improving on-task and reducing off-task classroom behaviour". These were primary-age children, which the wording says. Fits Move and Mix & Mingle.
+- **Rowe, 1972** (ERIC ED061103): "When teachers waited three to five seconds for answers instead of about one, pupils gave longer answers and more joined in unasked." Evidence: "When these two 'wait times' are extended to three to five seconds … There are increases in the length of the response, the number of unsolicited appropriate responses". Fits Think & Pop's 10-second think time.
+- **Existing facts that suit Mix & Mingle:** `weak-ties-happiness` (students feel happier on days they talk with more classmates), `liking-gap` and `starting-is-the-hard-part`. P7-4 adds "groups" to their `sections` where cards use them.
+- **Not used as a finding:** Mahoney et al. 2016 (a descriptive report with no measured effect; it's a source only), and Woolley's collective-intelligence study (dropped in an earlier audit as disputed).
+
+**Validator.** Groups rules as planned, plus a child-safety word list. A rejection test with 11 test cards caught every broken one: 18+, party and nostalgic set to true, a Move card without options, a banned word ("crush"), a level, a bad age, an id that didn't match its mode, and a dare type. The near-duplicate check also caught a test card too close to an Icebreaker card, which keeps the Groups bank its own.
+
+**Shuffler.** Cards without a level share one pool per kind (`groups-all-general`). Other sections are unchanged.
