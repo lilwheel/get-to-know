@@ -101,3 +101,19 @@ I'd keep the plan's order. Each step is testable on its own, and P7-2 and P7-3 a
 5. **Reopening the section:** should the setup form open every time Big Groups is chosen, pre-filled with the last choices (so a new class can be set up quickly)? Or should it go straight back to the cards when there's a saved setup this session? I'd open the form pre-filled.
 6. **Footnotes:** most Groups cards would show only their "Card idea" source, because the existing findings are about pairs, couples and teams. I could check one or two classroom findings (for example think-pair-share or equal speaking time) to add where they fit, or leave Groups source-only. Which do you prefer?
 7. **Card ids:** `grp-pop-0001`, `grp-pair-0001`, `grp-124-0001`, `grp-mix-0001`, `grp-move-0001`. OK?
+
+## Decisions (owner, 2026-11-29)
+
+1. **Name: "Large Groups"**, start-screen line "Warm-up Exercise for the Room". Section id stays `groups`.
+2. **Timers never block and have no buttons.** Some facilitators read the cards while planning a class, not live. Think & Pop shows a 10-second "think first" countdown that starts by itself when the card appears, and the question is always visible. There's no Skip and no Start. Pair Share works the same way: a 30-second timer, a "Swap" moment, then 30 seconds more. The plan's Skip button and "optional to start" are replaced by this.
+3. **Layout as proposed:** the mode and time go top right, the instruction on the card under the question, the timer where Pass sits in Friends, and Save in the header.
+4. **Time table as proposed** (for now).
+5. **The setup form opens every time** Large Groups is chosen, pre-filled with this session's last choices.
+6. **Find more findings:** in P7-1, look for checked classroom findings (e.g. think-pair-share, equal speaking time, warm-ups), verified against abstracts like the existing ones. Add the ones that pass; Groups cards show one only where it fits (Phase 6 rule).
+7. **Card ids as proposed:** `grp-pop-`, `grp-pair-`, `grp-124-`, `grp-mix-`, `grp-move-` + 4 digits.
+
+**Start screen: keep the current layout, and split the Icebreaker button** into two halves side by side: Icebreaker on the left, Large Groups on the right. Friends & Teammates and Dating keep their full-width buttons below. Checked with a mock-up (no code changed):
+- Halves are 184 px wide on wide screens and 156–164 px on phones (with equal columns: `minmax(0, 1fr)`).
+- At today's text size, "Large Groups" wraps to two lines, so the row is 194 px tall (218 px on phones) against 134 px for a full button.
+- The fix: a slightly smaller name size in the split row, so "Large Groups" stays on one line where it fits, and tighter title spacing on short screens. Today 1024 × 600 already overflows by 16 px; the goal is no scrolling there. Phones may scroll slightly, as they do now.
+- This replaces the 2 × 2 grid idea in section 6.
