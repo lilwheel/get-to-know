@@ -157,8 +157,17 @@
   --setup-home-width: 6rem;
   /* Large Groups cards: the instruction under the question and the mode chip */
   --font-size-instruction: 1rem;
+  --font-size-instruction-compact: var(--font-size-footnote);
   --instruction-max-width: 26rem;
   --font-size-mode-chip: 0.9375rem;
+  --font-size-timer: 1.5rem;
+  /* Large Groups on projectors: sized by screen height (40 px question at
+     720 px tall, 33 px at 600 px) */
+  --projector-card-width: 60rem;
+  --font-size-projector-question: clamp(1.75rem, 5.5vh, 3rem);
+  --font-size-projector-instruction: clamp(1.125rem, 3vh, 1.625rem);
+  --font-size-projector-small: clamp(0.9375rem, 2.4vh, 1.25rem);
+  --font-size-projector-timer: clamp(1.5rem, 5vh, 2.5rem);
   --font-size-setup-heading: clamp(1.05rem, 4.6vw, 1.5rem);
   --tick-box-size: 22px;
   --radius-small: 6px;
@@ -205,6 +214,25 @@
 @media (min-width: 640px) {
   :root {
     --mode-list-columns: 1fr 1fr;
+  }
+}
+
+/* Large Groups on a projector or big screen (900 px and wider): a wider card
+   and text sized by the screen's height, so the back of the room can read
+   it. These replace the usual sizes, including the short-card ones. */
+@media (min-width: 900px) {
+  body[data-theme="groups"] {
+    --card-width: min(100%, var(--projector-card-width));
+    --font-size-question: var(--font-size-projector-question);
+    --font-size-question-long: var(--font-size-projector-question);
+    --font-size-question-compact: var(--font-size-projector-question);
+    --font-size-question-compact-long: var(--font-size-projector-question);
+    --font-size-instruction: var(--font-size-projector-instruction);
+    --font-size-instruction-compact: var(--font-size-projector-instruction);
+    --font-size-footnote: var(--font-size-projector-small);
+    --font-size-footnote-compact: var(--font-size-projector-small);
+    --font-size-mode-chip: var(--font-size-projector-small);
+    --font-size-timer: var(--font-size-projector-timer);
   }
 }
 
@@ -1015,6 +1043,7 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
    button's place; mauve once time is up */
 .card__timer {
   align-self: center;
+  font-size: var(--font-size-instruction);
   display: flex;
   align-items: baseline;
   gap: var(--space-small);
@@ -1033,7 +1062,7 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
 
 .card__timer-time {
   font-family: var(--font-family-display);
-  font-size: var(--font-size-section-name);
+  font-size: var(--font-size-timer);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -1128,7 +1157,7 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
   }
 
   .card__instruction {
-    font-size: var(--font-size-footnote);
+    font-size: var(--font-size-instruction-compact);
   }
 
   .card__footnote {

@@ -144,3 +144,10 @@ I'd keep the plan's order. Each step is testable on its own, and P7-2 and P7-3 a
 - **Four modes, still 300 cards:** about 75 per mode, with each age band at least 30 per mode.
 - The Liberating Structures 1-2-4-All source stays in `sources.json`. Liberating Structures' Impromptu Networking still backs Speed Sharing.
 - Sample cards: 8 (2 per mode).
+
+## P7-5 notes (2026-11-29)
+
+- **Projector text was too small.** At 1280 × 720 the card was capped at 480 px wide and fell into the short-card sizes: an 18 px question, 13 px instruction. Large Groups on screens 900 px and wider now gets a 960 px card and text sized by screen height. At 1280 × 720 that's a 40 px question, 22 px instruction and 36 px timer; at 1024 × 600, 33, 18 and 30. No overflow across 80 cards.
+- **Timer pre-fill.** A card sliding in showed an empty timer outline until it settled. Timers now start with their first words ("Think quietly… 10").
+- **Contrast checker bug.** `check_contrast.py` matched the new `body[data-theme="groups"]` projector rule instead of the theme block, so Large Groups was being checked with the start screen's colours. It now only matches a selector at the start of a line. The real lavender and mauve pass (lowest 4.69:1).
+- **Checks passed:** each mode alone; Online with all four (only Think & Pop and Pair Share are dealt); age filter (no card outside the chosen band); help text with Online; keyboard-only flow (home → form → modes dropdown → Start → arrow keys → gear → Escape); screen-reader announcement (mode, time, question, instruction).

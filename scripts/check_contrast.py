@@ -59,9 +59,11 @@ NEUTRAL_ONLY_PAIRS = [
 # ----------------------------------------------------------
 
 def read_variable_block(css_text, selector, required=True):
-    """Return {variable name: value} from the first rule with this exact selector.
+    """Return {variable name: value} from the first rule with this exact selector,
+    written at the start of a line (so "body[data-theme=...]" rules elsewhere,
+    like the Large Groups projector sizes, are never mistaken for the theme).
     A section theme that isn't written yet (required=False) counts as no overrides."""
-    match = re.search(re.escape(selector) + r"\s*\{(.*?)\}", css_text, re.DOTALL)
+    match = re.search(r"(?m)^" + re.escape(selector) + r"\s*\{(.*?)\}", css_text, re.DOTALL)
     if match is None and not required:
         return {}
     if match is None:

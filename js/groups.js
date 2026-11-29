@@ -87,14 +87,17 @@ export function minutesFor(mode, size) {
 }
 
 // What a card shows about its mode: the name, the time for the group size
-// ("about 2 min"), the one-line instruction, and whether it has a timer.
+// ("about 2 min"), the one-line instruction, and its timer's starting words
+// (null without a timer), so a card sliding in never shows an empty timer.
 export function describeMode(mode, size) {
   const { name, instruction } = settings.modes[mode];
+  const timer = settings.timers[mode];
+  const firstStep = timer ? timer.steps[0] : null;
   return {
     modeName: name,
     timeText: settings.labels.time(minutesFor(mode, size)),
     instruction,
-    hasTimer: Object.hasOwn(settings.timers, mode),
+    timerStart: firstStep ? { label: firstStep.label, time: formatSeconds(firstStep.seconds, firstStep.seconds) } : null,
   };
 }
 
