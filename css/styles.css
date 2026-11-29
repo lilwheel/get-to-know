@@ -181,9 +181,6 @@
   --focus-outline-offset: 3px;
   --duration-switch: 150ms;
   --duration-press: 80ms;
-  /* The next card's small "pop" as it reaches the top */
-  --duration-pop: 150ms;
-  --pop-start-scale: 0.96;
   /* Section change: content fades out, theme swaps, content fades in */
   --duration-theme-fade: 180ms;
   /* The solid page colour cross-fades to the next section's in this time */
@@ -900,26 +897,6 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
 /* Used for one frame to place a card off-screen without animating it there */
 .card.card--no-transition {
   transition: none;
-}
-
-/* When the top card leaves, the next card gives one short "pop" */
-.card.card--pop {
-  animation: card-pop var(--duration-pop) ease-out;
-}
-
-@keyframes card-pop {
-  from {
-    transform: scale(var(--pop-start-scale));
-  }
-  to {
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card.card--pop {
-    animation: none;
-  }
 }
 
 /* The middle of the card: fills the space above the footnote and centres its text */

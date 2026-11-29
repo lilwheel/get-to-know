@@ -437,7 +437,7 @@ A pastel flower field drawn in a comics/manga style (Phase 3; the plan, `PHASE3_
 - **Solid colours only:** no gradients, blurs, glows, filters or see-through colours.
 - **Ink outlines:** cards, buttons, the switch and the dialog have a 3 px outline in `--ink` (a dark leaf green, used instead of black).
 - **Hard shadows:** a 4 px offset shadow with no blur, like a printed comic. A pressed button moves 2 px towards its shadow and turns its darker shade.
-- **Manga details:** cards are panels with 14 px corners, the footnote is a cream caption box, DARE and PARTY are starburst stickers, and the level indicator is three small flowers. The next card gives one short "pop" when the top card leaves (off for reduced motion).
+- **Manga details:** cards are panels with 14 px corners, the footnote is a cream caption box, DARE and PARTY are starburst stickers, and the level indicator is three small flowers. The next card springs up to the top with a slight overshoot as the top card leaves (no extra pop: an earlier separate pop animation fought the spring and made the card jump).
 - **Short cards:** each card is a CSS size container (`container: card / size`). When a card is under 480 px tall (small phones such as a 375 × 667 screen), the stickers, text, gaps and footnote tighten so nothing spills out. On Party questions the text starts below the PARTY sticker. Checked with the longest card and fact pairs at 375 × 667, 375 × 812 and 820 × 1180.
 - **Card toolbar:** the row above the card is exactly as wide as the card. If the switch and the level controls don't fit on one line with full words, `fitCardToolbar()` in `js/app.js` adds `.is-compact`: the switch shows its `shortLabel` ("18+", "Party", "BFF") and the level buttons show − and +, while screen readers still hear the full words. If even that doesn't fit (three switches on a phone), it also adds `.is-stacked`: the switches take their own row and the level sits below on the right. The card's height shrinks to the space left (`flex: 0 1 var(--card-max-height)`), so projector-like screens (1280 × 720, 1024 × 600) keep the whole card and its controls on screen. Every button is at least 44 px tall.
 - **Fonts:** Zen Maru Gothic (500 and 700) for questions and body text, Mochiy Pop One for headings, section buttons and stickers. Both are self-hosted in `fonts/`.
@@ -471,7 +471,7 @@ Every colour, outline, shadow, radius and timing lives in one **Theme tokens** b
 
 **Roles** (`--color-*`) say what each colour is for: `page`, `text`, `card-background`, `outline`, `shadow`, `button-background` / `-pressed`, `button-primary-background` / `-pressed`, `accent`, `level-dot-filled`, `switch-off` / `-on` / `-knob`, `focus-ring`, `dialog-backdrop`, `caption-background`, `error-background` / `-text`.
 
-**Ink style tokens:** `--outline-width` (3px), `--outline-width-thin` (2px), `--shadow-hard` (4px 4px 0), `--shadow-hard-pressed` (2px 2px 0), `--press-distance` (2px), `--radius-panel` (14px), `--starburst-shape`, `--flower-size`, `--duration-pop` (150ms).
+**Ink style tokens:** `--outline-width` (3px), `--outline-width-thin` (2px), `--shadow-hard` (4px 4px 0), `--shadow-hard-pressed` (2px 2px 0), `--press-distance` (2px), `--radius-panel` (14px), `--starburst-shape`, `--flower-size`.
 
 ### Section themes
 
@@ -590,7 +590,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.17`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-11-29.18`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 
