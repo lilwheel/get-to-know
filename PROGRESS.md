@@ -136,7 +136,7 @@ Plan: `PHASE8_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE
 
 - [x] P8-0 — Evaluation (2026-12-15, no code changes)
 - [x] P8-1 — Beta area (2026-12-15, commit f18ddcd)
-- [ ] P8-2 — Barkada Nights section, schema and validator
+- [x] P8-2 — Barkada Nights section, schema and validator (2026-12-15, commit 37fb8d7; 10 sample cards)
 - [ ] P8-3a — Card bank: Level 1 (Kulitan)
 - [ ] P8-3b — Card bank: Level 2 (Chismis)
 - [ ] P8-3c — Card bank: Level 3 (Kanal)
