@@ -129,3 +129,7 @@ That's the plan's order. Two small suggestions:
 7. **Validator review flags are warnings:** printed under "Review", and validation still passes.
 
 Order: as proposed (the plan's order), pending the owner's "continue".
+
+## Tone decision (owner, 2026-12-15, after P8-3a)
+
+"More spicy, offensive, but punching up. This is the point." Barkada Nights is spicier: mura is fine, and so are roasts of politicians (unnamed), traffic and the MRT, bosses, landlords, flexing or guilt-tripping relatives, fake news, and friends' habits (late, kuripot, "Libre ko!" then gone). Still never: gender, sexuality, bodies, skin, region, ethnicity, religion, disability, being poor, real names, or explicit content. Each level gets an independent review for punching down before its checkpoint. Level 1 was rewritten this way. The review caught 4 borderline cards (MRT riders as the joke, an airhead beauty-queen stereotype, a loan card that could mock needing money, a swardspeak impression risk), and all four were fixed.
