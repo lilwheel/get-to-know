@@ -117,3 +117,15 @@ That's the plan's order. Two small suggestions:
 5. **Level names on screen:** Kulitan / Chismis / Kanal in the level indicator (instead of Light / Personal / Deep)?
 6. **Kanal boundaries:** are classic Pinoy double meanings fine at Level 3? For example talong / hotdog / "pang-matagalan" style innuendo, "ano'ng type mo" and "body count?"-adjacent jokes that never ask for real numbers. And should Level 3 dares stay to performances such as a seductive voice-over of a grocery list, or a dramatic telenovela confession?
 7. **Validator review flags:** should they show as warnings (validation still passes), or should they fail until each is checked and allow-listed?
+
+## Decisions (owner, 2026-12-15)
+
+1. **Theme A, "Sari-sari",** in the spirit of sari-sari store sachets, chip bags and cola. The teal page and buttons echo sachet strips, and the hot pink accent echoes candy and chip packs. Tokens as in section 4: `#BFE6DE` / `#86CFC1` / `#76C6B6` / `#EE93C4`. Cola red is too dark to carry ink text at AA (about 3 : 1), so it isn't a text colour. If it's wanted at all, it can only be a small detail with no text on it, and P8-2 shows the theme for review first.
+2. **Beta button on the "Reset seen cards" row.** The closed homepage keeps its current height.
+3. **Rate this in the toolbar's left side** ("Rate this ☆", then "Rated ✓").
+4. **Original cards have no footnote** at all, on screen or in the Save image.
+5. **Level names: Kanal / Kanalers / Kanalest** for Levels 1, 2 and 3. They're shown in the level indicator, its screen-reader label and the Save image. The level content stays as planned: L1 light teasing and Pinoy life (kulitan), L2 podcast-style chismis and "spill the tea", L3 cheeky and green.
+6. **Kanal boundaries OK:** classic double meanings (talong, hotdog, "pang-matagalan") and "body count"-style teasing that never asks for real numbers. Level 3 dares stay as performances the person controls (a seductive grocery-list voice-over, a telenovela confession).
+7. **Validator review flags are warnings:** printed under "Review", and validation still passes.
+
+Order: as proposed (the plan's order), pending the owner's "continue".
