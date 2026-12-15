@@ -135,7 +135,7 @@ Plan: `Getting to Know — Phase 7 Build Plan` (owner's copy). Evaluation and wo
 Plan: `PHASE8_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE8_EVALUATION.md`. One step at a time; wait for "continue" after each checkpoint.
 
 - [x] P8-0 — Evaluation (2026-12-15, no code changes)
-- [ ] P8-1 — Beta area
+- [x] P8-1 — Beta area (2026-12-15, commit f18ddcd)
 - [ ] P8-2 — Barkada Nights section, schema and validator
 - [ ] P8-3a — Card bank: Level 1 (Kulitan)
 - [ ] P8-3b — Card bank: Level 2 (Chismis)
