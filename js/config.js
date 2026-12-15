@@ -15,7 +15,9 @@ export function sectionHasToggle(section, toggleName) {
 export const CONFIG = {
   // Data files, loaded once at startup. Every card file in the list is merged
   // into one bank, so cards could be split across files later if needed.
-  questionFileUrls: ['data/questions.json'],
+  // data/sample-barkada.json holds 10 Barkada Nights sample cards until the
+  // real bank is written (Phase 8, P8-3); then it's deleted.
+  questionFileUrls: ['data/questions.json', 'data/sample-barkada.json'],
   sourcesUrl: 'data/sources.json',
   // The research findings shown in each card's footnote ("Did you know?").
   factsUrl: 'data/facts.json',
@@ -33,6 +35,11 @@ export const CONFIG = {
   //   setupForm:      (optional) true = choosing the section opens its setup form
   //                   first (Large Groups; see `groups` below and js/groups.js)
   //   emptyText:      (optional) what the "no cards" card says in this section
+  //   levelNames:     (optional) this section's own names for levels 1-3
+  //   gate:           (optional) a once-per-session "are you sure?" before the
+  //                   section opens: heading, message, confirm label, storage key
+  //   imageCredit:    (optional) the credit at the bottom of this section's Save
+  //                   pictures, instead of cardImage.credit
   // To add a section: add it here, add its cards, and give it a theme in css/styles.css.
   sections: {
     // Warm-ups for a whole room: classes, lectures, youth groups and training.
@@ -45,6 +52,22 @@ export const CONFIG = {
       usesLevels: false,
       setupForm: true,
       emptyText: 'No cards for this setup yet. Try another age or more modes.',
+    },
+    // Beta: Filipino barkada humour (Taglish, kanal jokes, swardspeak, Gen Z
+    // slang), adults only. Plays like Friends & Teammates, without switches.
+    barkada: {
+      name: 'Barkada Nights',
+      hint: 'Kanal humour for your barkada (18+)',
+      hasPassButton: true,
+      toggles: [],
+      levelNames: { 1: 'Kanal', 2: 'Kanalers', 3: 'Kanalest' },
+      gate: {
+        heading: 'Barkada Nights (Beta)',
+        message: 'Kanal humour, Taglish and green jokes for your barkada. Everyone here is 18+ and game? Skip anything, anytime.',
+        confirmLabel: 'Confirm',
+        storageKey: 'getting-to-know.barkada-gate',
+      },
+      imageCredit: 'Getting to Know — Barkada Nights (Beta)',
     },
     icebreaker: {
       name: 'Icebreaker',
@@ -175,13 +198,8 @@ export const CONFIG = {
 
   // The Beta area under the homepage buttons: sections still being tested.
   // Each id is a section in `sections`; promoting one to the homepage means
-  // moving its id from here into startScreenRows. An id listed in
-  // betaPlaceholders instead shows as a "Coming soon" button (used only
-  // while a section is being built).
+  // moving its id from here into startScreenRows.
   betaSections: ['barkada'],
-  betaPlaceholders: {
-    barkada: { name: 'Barkada Nights', hint: 'Coming soon' },
-  },
   betaLabels: {
     button: 'Beta',
     intro: "Try new sections before they're finished. Tell us what you think.",

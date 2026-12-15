@@ -144,8 +144,10 @@ function buildCardContent(question) {
     factText: fact ? fact.text : '',
     factCitation: fact ? fact.citation : '',
     factUrl: fact ? fact.url : '',
-    sourceName: source ? source.name : '',
-    sourceUrl: source ? source.url : '',
+    // An original card (a source marked "original", with no page to link)
+    // gets no footnote at all
+    sourceName: source && !source.original ? source.name : '',
+    sourceUrl: source && !source.original ? source.url : '',
     canPass: CONFIG.sections[question.section].hasPassButton,
     isParty: question.party === true,
     isAdult: question.adult === true,
@@ -339,6 +341,13 @@ function changeLevel(step) {
   debugLog('Level changed', { section: session.section, level: newLevel });
 }
 
+// A level's name: the section's own (Barkada Nights: Kanal, Kanalers,
+// Kanalest) or the usual Light, Personal, Deep.
+function levelNameFor(section, level) {
+  const sectionNames = CONFIG.sections[section].levelNames;
+  return (sectionNames && sectionNames[level]) || CONFIG.levelNames[level];
+}
+
 // Keep a level between the lowest (1) and the deepest (3).
 function clampLevel(level) {
   return Math.min(CONFIG.deepestLevel, Math.max(CONFIG.lowestLevel, level));
@@ -346,7 +355,7 @@ function clampLevel(level) {
 
 // Fill in the level dots and name, and stop the buttons at levels 1 and 3.
 function updateLevelDisplay() {
-  const levelName = CONFIG.levelNames[session.level];
+  const levelName = levelNameFor(session.section, session.level);
   elements.levelDots.forEach((dot) => {
     dot.classList.toggle('is-filled', Number(dot.dataset.level) <= session.level);
   });
@@ -610,6 +619,15 @@ function closeCardStack() {
 // were last, otherwise start it at level 1. A section with a setup form
 // (Large Groups) shows the form first; closing it stays on the start screen.
 async function chooseSection(section) {
+  if (!isGateConfirmed(section)) {
+    applyTheme(section);
+    const confirmed = await askToConfirm(CONFIG.sections[section].gate);
+    if (!confirmed) {
+      applyTheme('neutral');
+      return;
+    }
+    save(CONFIG.sections[section].gate.storageKey, true, 'session');
+  }
   if (CONFIG.sections[section].setupForm) {
     applyTheme(section);
     const setup = await openGroupsSetup(session.groupsSetup);
@@ -626,6 +644,12 @@ async function chooseSection(section) {
   } else {
     openSection(section, CONFIG.lowestLevel, null);
   }
+}
+
+// True if a section has no gate, or its gate was confirmed in this tab.
+function isGateConfirmed(section) {
+  const { gate } = CONFIG.sections[section];
+  return !gate || loadSaved(gate.storageKey, false, 'session') === true;
 }
 
 // Clear seen cards and the saved place, after asking first.
@@ -668,13 +692,11 @@ function renderSectionButtons() {
 }
 
 // The Beta area's buttons: smaller section buttons with a "Beta" sticker.
-// A section still being built shows as a disabled "Coming soon" button.
 function renderBetaButtons() {
   document.getElementById('beta-button-label').textContent = CONFIG.betaLabels.button;
   document.getElementById('beta-intro').textContent = CONFIG.betaLabels.intro;
   for (const sectionId of CONFIG.betaSections) {
-    const placeholder = CONFIG.betaPlaceholders[sectionId];
-    const button = placeholder ? createPlaceholderButton(placeholder) : createSectionButton(sectionId);
+    const button = createSectionButton(sectionId);
     button.classList.add('section-button--beta');
     const sticker = document.createElement('span');
     sticker.className = 'beta-sticker';
@@ -682,23 +704,6 @@ function renderBetaButtons() {
     button.prepend(sticker);
     elements.betaChoices.append(button);
   }
-}
-
-// A not-yet-built beta section: looks like its button, but can't be opened.
-function createPlaceholderButton({ name, hint }) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'section-button';
-  button.disabled = true;
-  button.dataset.theme = 'neutral';
-  const nameElement = document.createElement('span');
-  nameElement.className = 'section-button__name';
-  nameElement.textContent = name;
-  const hintElement = document.createElement('span');
-  hintElement.className = 'section-button__hint';
-  hintElement.textContent = hint;
-  button.append(nameElement, hintElement);
-  return button;
 }
 
 // Open or close the Beta area. Opening scrolls it into view (smoothly,
@@ -818,7 +823,8 @@ async function saveCurrentCard() {
       ...content,
       text: shownText(content),
       level: question.level,
-      levelName: CONFIG.levelNames[question.level],
+      levelName: levelNameFor(question.section, question.level),
+      credit: CONFIG.sections[question.section].imageCredit || CONFIG.cardImage.credit,
       // Large Groups: the mode and time go under the card instead of the level
       modeLabel: modeLabel(content),
     };
@@ -895,9 +901,12 @@ async function startApp() {
 function restorePlace() {
   const place = loadPlace();
   debugLog('Restoring place', place);
-  // Large Groups resumes only if this tab still has a setup with a mode ticked
+  // Large Groups resumes only if this tab still has a setup with a mode
+  // ticked, and a gated section (Barkada Nights) only if its gate was
+  // confirmed in this tab; otherwise the start screen shows
   const needsSetup = place && CONFIG.sections[place.section].setupForm && session.groupsSetup.modes.length === 0;
-  if (place && place.screen === 'cards' && !needsSetup) {
+  const needsGate = place && !isGateConfirmed(place.section);
+  if (place && place.screen === 'cards' && !needsSetup && !needsGate) {
     openSection(place.section, place.level, place.currentCardId);
   } else {
     showStartScreen();

@@ -98,7 +98,7 @@ export function drawCardImage(card) {
   } else {
     drawLevel(context, card, panel.y + panel.height + 70);
   }
-  drawCredit(context, height - 44);
+  drawCredit(context, card.credit || CONFIG.cardImage.credit, height - 44);
   return canvas;
 }
 
@@ -368,11 +368,11 @@ function drawModeLabel(context, label, centreY) {
 }
 
 // "Getting to Know", small and centred at the bottom, in ink.
-function drawCredit(context, baseline) {
+function drawCredit(context, credit, baseline) {
   context.font = fontString('display', 30);
   context.fillStyle = token('--color-text');
   context.textAlign = 'center';
-  context.fillText(CONFIG.cardImage.credit, CONFIG.cardImage.width / 2, baseline);
+  context.fillText(credit, CONFIG.cardImage.width / 2, baseline);
   context.textAlign = 'left';
 }
 

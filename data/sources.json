@@ -264,5 +264,12 @@
     "title": "Activities for Facilitating Introductions",
     "url": "https://sixth.ucsd.edu/_files/_home/student-life/icebreakers-teambuilding-activities-energizers.pdf",
     "framework": "Large-group facilitation"
+  },
+  {
+    "id": "original-barkada",
+    "name": "Original",
+    "title": "Original — Getting to Know Barkada Nights beta",
+    "framework": "Original",
+    "original": true
   }
 ]

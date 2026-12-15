@@ -51,6 +51,13 @@
   --lavender: #C8B4E3;
   --lavender-shade: #BCA4DC;
   --mauve: #CC9AC2;
+  /* Barkada Nights (beta): sari-sari store colours. Teal like sachet strips,
+     hot pink like chip and candy packs. Ink text meets AA on each (8.2, 6.1,
+     5.5 and 5.0 to 1). */
+  --teal-light: #BFE6DE;
+  --teal: #86CFC1;
+  --teal-shade: #76C6B6;
+  --hot-pink: #EE93C4;
 
   /* Pressed shades: the same hue a little darker, for buttons being
      pushed. Each is as dark as it can be while ink text still meets AA. */
@@ -355,6 +362,16 @@
   --color-dialog-backdrop: var(--lavender-light);
 }
 
+/* Barkada Nights (beta): a teal page, teal buttons and hot pink accents */
+[data-theme="barkada"] {
+  --color-page: var(--teal-light);
+  --color-button-primary-background: var(--teal);
+  --color-button-primary-pressed: var(--teal-shade);
+  --color-accent: var(--hot-pink);
+  --color-switch-on: var(--hot-pink);
+  --color-dialog-backdrop: var(--teal-light);
+}
+
 /* We go way back: each Friends page fades to its sepia "old photo" shade,
    so every mix of switches still looks different. Set by js/app.js while
    it's on (with Party mode and 18+ wording, or on its own). */
@@ -467,7 +484,8 @@ body[data-theme="friends-party-adult"] .theme-backdrop[data-theme="friends-party
 body[data-theme="friends-wayback"] .theme-backdrop[data-theme="friends-wayback"],
 body[data-theme="friends-party-wayback"] .theme-backdrop[data-theme="friends-party-wayback"],
 body[data-theme="friends-party-adult-wayback"] .theme-backdrop[data-theme="friends-party-adult-wayback"],
-body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
+body[data-theme="groups"] .theme-backdrop[data-theme="groups"],
+body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   opacity: 1;
 }
 
@@ -698,12 +716,6 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
 
 .section-button--beta .section-button__name {
   font-size: var(--font-size-section-name-split);
-}
-
-.section-button:disabled {
-  border-style: dashed;
-  box-shadow: none;
-  cursor: default;
 }
 
 .beta-sticker {

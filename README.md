@@ -2,11 +2,12 @@
 
 **Ask each other anything. If it's awkward, blame the cards.**
 
-Swipeable question cards for getting to know each other. There are four sections:
+Swipeable question cards for getting to know each other. There are four sections, plus beta sections in the homepage's Beta area:
 
 - **Icebreaker:** first dates and people who have just met.
 - **Large Groups:** warm-ups for a whole room (classes, lectures, youth groups, training), ages 12 and up. A setup form (with a Home button) picks the group size, audience age, online or in the room, and the modes (Think & Pop, Pair Share, Speed Sharing, This or That) from a dropdown that lists what is ticked and opens by itself when nothing is. Each card shows its mode and time above it (e.g. "Think & Pop · about 2 min", by group size), a one-line instruction under the question, and on Think & Pop and Pair Share a timer that starts by itself and never blocks anything (10 seconds of thinking time; 30 seconds each with a "Swap!"). On a projector or big screen (900 px and wider) the card widens and the text grows with the screen's height so the back of the room can read it (a 40 px question at 1280 × 720). Always clean: no switches. 300 cards, 75 per mode.
 - **Friends & Teammates:** a group around a table. Questions plus dares (quick activities for the whole table), with a Pass button on every card, an optional Party mode, and "We go way back" for old friends (half the cards become shared memories and catch-ups).
+- **Barkada Nights (Beta):** Filipino barkada humour in Taglish (kanal jokes, swardspeak, Gen Z slang, podcast formats like Hot seat and Spill the tea), adults only behind a once-per-session gate. Plays like Friends & Teammates without switches; levels are Kanal, Kanalers and Kanalest. Original cards, so no footnote. In progress (Phase 8): 10 sample cards in `data/sample-barkada.json`.
 - **Dating:** couples a few months in. Includes optional 18+ questions.
 
 The app is a static site: plain HTML, CSS and JavaScript. It has no backend, no build step, no accounts and no tracking.
@@ -336,7 +337,8 @@ The dare example shows the Friends & Teammates format, and a card without a rese
 | Field | Rule |
 | --- | --- |
 | `id` | `ice-<level>-<4 digits>` for Icebreaker, `date-<level>-<4 digits>` for Dating, `fri-<level>-<4 digits>` for Friends & Teammates, and `grp-<mode>-<4 digits>` for Large Groups (`pop`, `pair`, `speed` or `this`). Must agree with `section` and `level` (or `mode`), and be unique. |
-| `section` | `"icebreaker"`, `"dating"`, `"friends"` or `"groups"` (Large Groups). |
+| `section` | `"icebreaker"`, `"dating"`, `"friends"`, `"groups"` (Large Groups) or `"barkada"` (Barkada Nights, ids `bkd-<level>-<4 digits>`). |
+| `trend_year` | Barkada Nights only, optional: the year of a trend a card leans on (e.g. `2026`), so stale cards can be found later. |
 | `level` | `1`, `2` or `3`, as a number, not a string. Large Groups cards have no level. |
 | `mode` | Large Groups only: `"think_pop"`, `"pair_share"`, `"speed_sharing"` or `"this_or_that"`. |
 | `ages` | Large Groups only: the age bands the card suits, a list of any of `"12-15"`, `"16-18"` and `"adults"`. |
@@ -414,6 +416,7 @@ python3 scripts/validate.py
 It prints a counts table (total, 18+, party, nostalgic and dares for each section and level) and how many cards have a fact, then flags:
 - missing or wrong-type fields, and badly formed ids
 - 18+ cards outside Dating levels 2 and 3, party cards outside Friends, and nostalgic cards outside Friends or marked party or 18+
+- Barkada Nights cards: a source other than `original-barkada`, or `adult`, `party` or `nostalgic` set to true (the section's gate covers 18+), or a `trend_year` that isn't a year. A **Review** list (warnings only, validation still passes) shows Barkada cards using a slur, punch-down or explicit word, for a human to check.
 - Large Groups cards: a level, a missing or unknown `mode` or `ages`, an id that doesn't match the mode, anything but a question, `adult`, `party` or `nostalgic` set to true, a This or That card without two or more options joined by "or", and the child-safety word list (romance, alcohol, private details, bodies, money, beliefs and loss). `mode` and `ages` on any other card are flagged too.
 - Party mode safety: party cards that mention drinking other than "take a sip" (drink, chug, shot, "finish your" and similar)
 - questions that open like a yes/no question, and dares that end with "?"
@@ -591,7 +594,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-12-15.4`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-12-15.5`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 

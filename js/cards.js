@@ -85,7 +85,10 @@ function createCardElement(stack, card) {
   if (card.timerStart) {
     cardElement.append(createTimerElement(card.timerStart));
   }
-  cardElement.append(createFootnoteElement(card));
+  // No finding and no source link (original cards): no footnote at all
+  if (card.factText || card.sourceUrl) {
+    cardElement.append(createFootnoteElement(card));
+  }
   attachSwipe(cardElement, {
     canSwipe: () => cardElement.dataset.depth === '0' && !stack.isAnimating,
     onSwipe: (direction) => showNext(stack, direction),

@@ -9,6 +9,9 @@ Checks data/sources.json, data/facts.json and data/questions.json and prints:
     optional: a card shows one only where it says something about that card
   - facts repeated on more than MAX_CARDS_PER_FACT cards (listed by count)
   - nostalgic cards ("We go way back") outside Friends, or marked party or 18+
+  - Barkada Nights cards ("barkada"): source "original-barkada", never 18+,
+    party or nostalgic, trend_year a year when present; plus "Review"
+    warnings (not failures) for slurs, punch-down and explicit words
   - Large Groups cards ("groups"): no level, a valid mode and ages, always a
     question, never 18+, party or nostalgic, This or That cards offering two or more
     options, and the child-safety word list (ages 12 and up)
@@ -44,14 +47,32 @@ from pathlib import Path
 # ----------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS_PATH = PROJECT_ROOT / "data" / "questions.json"
+# Barkada Nights sample cards, loaded by the app until the real bank replaces them.
+SAMPLE_BARKADA_PATH = PROJECT_ROOT / "data" / "sample-barkada.json"
 SOURCES_PATH = PROJECT_ROOT / "data" / "sources.json"
 FACTS_PATH = PROJECT_ROOT / "data" / "facts.json"
 
 # Sections and the id prefix each one uses ("ice-1-0001", "fri-2-0042",
 # "grp-pair-0001").
-SECTION_ID_PREFIX = {"icebreaker": "ice", "dating": "date", "friends": "fri", "groups": "grp"}
+SECTION_ID_PREFIX = {"icebreaker": "ice", "dating": "date", "friends": "fri", "groups": "grp",
+                     "barkada": "bkd"}
 SECTIONS = tuple(SECTION_ID_PREFIX)
-LEVELLED_SECTIONS = ("icebreaker", "dating", "friends")
+LEVELLED_SECTIONS = ("icebreaker", "dating", "friends", "barkada")
+
+# Barkada Nights (beta): original cards, behind the section's own 18+ gate.
+BARKADA_SECTION = "barkada"
+BARKADA_SOURCE = "original-barkada"
+# Words to look at again before a Barkada card ships: slurs and punch-down
+# words (gender and sexuality, bodies, skin colour, regions and ethnic
+# groups, religion, disability, being poor) and explicit terms. Kanal is
+# fine; cruel or explicit isn't. A hit is a "Review" warning, not a failure:
+# some uses are fine (e.g. swardspeak used to celebrate).
+BARKADA_REVIEW_WORDS = ("bakla", "bading", "baklita", "tomboy", "tibo", "salot", "fag", "faggot", "tranny",
+                        "mataba", "taba", "baboy", "chubby", "payat", "pangit", "negra", "negro", "nognog",
+                        "maitim", "bisaya", "bisdak", "ilocano", "ilokano", "probinsyano", "intsik", "tsekwa",
+                        "bumbay", "muslim", "kristiyano", "abnoy", "abnormal", "retard", "mongoloid", "bulag",
+                        "pilay", "bingi", "pipi", "squatter", "mahirap", "dukha", "jologs", "titi", "puke",
+                        "kantot", "jakol", "chupa", "suso", "hubad", "nude", "porn")
 
 # Large Groups: cards have a mode (and the id says which) and the age bands
 # they suit, instead of a level. Ages 12 and up, always clean.
@@ -190,14 +211,16 @@ def check_sources(sources):
         if not isinstance(source, dict):
             problems.append(f"{label}: must be an object")
             continue
-        for field in SOURCE_FIELDS:
+        # An original source (cards written for this app) has no page to link
+        required = [f for f in SOURCE_FIELDS if not (f == "url" and source.get("original") is True)]
+        for field in required:
             if not is_filled_string(source.get(field)):
                 problems.append(f"{label}: missing or empty '{field}'")
         if is_filled_string(source.get("url")) and not source["url"].startswith("https://"):
             problems.append(f"{label}: url should start with https://")
     for duplicate_id in find_duplicate_values(s.get("id") for s in sources if isinstance(s, dict)):
         problems.append(f"Duplicate source id: {duplicate_id}")
-    for duplicate_url in find_duplicate_values(s.get("url") for s in sources if isinstance(s, dict)):
+    for duplicate_url in find_duplicate_values(s.get("url") for s in sources if isinstance(s, dict) and s.get("url")):
         problems.append(f"Duplicate source url: {duplicate_url}")
     return problems
 
@@ -378,7 +401,39 @@ def check_text_rules(question, label):
         problems += check_party_wording(text, label)
     if is_groups_card(question):
         problems += check_groups_text(question, label)
+    if question.get("section") == BARKADA_SECTION:
+        problems += check_barkada_fields(question, label)
     return problems
+
+
+def check_barkada_fields(question, label):
+    """Barkada Nights: its own source, never 18+, party or nostalgic (the
+    section's gate covers 18+), and an optional trend_year for cards that lean
+    on a current trend, so stale ones can be found later."""
+    problems = []
+    if question.get("source_id") != BARKADA_SOURCE:
+        problems.append(f"{label}: Barkada Nights cards use source '{BARKADA_SOURCE}'")
+    for flag in ("adult", "party", "nostalgic"):
+        if question.get(flag) is not False:
+            problems.append(f"{label}: Barkada Nights cards must have {flag} false (the section's gate covers 18+)")
+    trend_year = question.get("trend_year")
+    if "trend_year" in question and (not isinstance(trend_year, int) or isinstance(trend_year, bool)
+                                     or not 2000 <= trend_year <= 2100):
+        problems.append(f"{label}: trend_year must be a year such as 2026")
+    return problems
+
+
+def barkada_review_warnings(questions):
+    """Barkada cards that use a word on the review list (warnings only)."""
+    warnings = []
+    for index, question in enumerate(questions):
+        if not isinstance(question, dict) or question.get("section") != BARKADA_SECTION:
+            continue
+        lowered = str(question.get("text", "")).lower()
+        found = [word for word in BARKADA_REVIEW_WORDS if re.search(r"\b" + re.escape(word) + r"\b", lowered)]
+        if found:
+            warnings.append(f"{question_label(question, index)}: check the use of {', '.join(found)}")
+    return warnings
 
 
 def check_party_wording(text, label):
@@ -553,7 +608,7 @@ def main():
     if len(sys.argv) > 1:
         questions_paths = [Path(arg).resolve() for arg in sys.argv[1:]]
     else:
-        questions_paths = [QUESTIONS_PATH]
+        questions_paths = [QUESTIONS_PATH] + ([SAMPLE_BARKADA_PATH] if SAMPLE_BARKADA_PATH.exists() else [])
     sources = load_json_list(SOURCES_PATH)
     facts = load_json_list(FACTS_PATH)
     questions = [question for path in questions_paths for question in load_json_list(path)]
@@ -570,6 +625,12 @@ def main():
     problems += check_unused_facts(facts_by_id, questions)
     problems += check_repeated_facts(questions)
     problems += check_duplicate_texts(questions)
+
+    review = barkada_review_warnings(questions)
+    if review:
+        print(f"\nReview ({len(review)}, warnings only; validation still passes):")
+        for warning in review:
+            print(f"  - {warning}")
 
     if problems:
         print(f"\n{len(problems)} problem(s) found:")
