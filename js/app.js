@@ -149,6 +149,8 @@ function buildCardContent(question) {
     sourceName: source && !source.original ? source.name : '',
     sourceUrl: source && !source.original ? source.url : '',
     canPass: CONFIG.sections[question.section].hasPassButton,
+    // The line under a dare ("Whole table"), or none in sections that set ''
+    dareWho: CONFIG.sections[question.section].dareWho ?? CONFIG.cardLabels.dareWho,
     isParty: question.party === true,
     isAdult: question.adult === true,
     // Large Groups: mode name, time for the group size, instruction, timer
@@ -159,7 +161,7 @@ function buildCardContent(question) {
 // What screen readers hear for a card: Party, 18+ and dare cards say so,
 // and dares say who does them, so the difference isn't only visual.
 function describeForScreenReader(card) {
-  const { dare, dareWho, party, adult } = CONFIG.cardLabels;
+  const { dare, party, adult } = CONFIG.cardLabels;
   if (card.modeName) {
     return `${card.modeName}, ${card.timeText}. ${card.text} ${card.instruction}`;
   }
@@ -172,7 +174,7 @@ function describeForScreenReader(card) {
   if (card.type !== 'dare') {
     return `${prefix}${card.text}`;
   }
-  return `${prefix}${dare}: ${card.text} ${dareWho}.`;
+  return card.dareWho ? `${prefix}${dare}: ${card.text} ${card.dareWho}.` : `${prefix}${dare}: ${card.text}`;
 }
 
 // ----------------------------------------------------------

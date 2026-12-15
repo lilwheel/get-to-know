@@ -228,7 +228,8 @@ function drawBody(context, card, area) {
   const instructionLines = card.instruction ? balancedLines(context, card.instruction, area.width) : [];
   const instructionHeight = instructionLines.length > 0
     ? gap + instructionLines.length * instructionSize * lineHeightRatio : 0;
-  const extraHeight = (isDare ? stickerSize + gap + gap + whoSize * lineHeightRatio : 0) + instructionHeight;
+  const hasWho = isDare && Boolean(card.dareWho);
+  const extraHeight = (isDare ? stickerSize + gap : 0) + (hasWho ? gap + whoSize * lineHeightRatio : 0) + instructionHeight;
   const available = area.bottom - area.top;
 
   let fontSize = questionFontMaxPx;
@@ -266,10 +267,10 @@ function drawBody(context, card, area) {
       context.fillText(line, centreX, y + gap + instructionSize * lineHeightRatio * index + instructionSize * 0.95);
     });
   }
-  if (isDare) {
+  if (hasWho) {
     context.font = fontString('bold', whoSize);
     context.fillStyle = token('--color-text-muted');
-    context.fillText(CONFIG.cardLabels.dareWho, centreX, y + gap + whoSize);
+    context.fillText(card.dareWho, centreX, y + gap + whoSize);
   }
   context.textAlign = 'left';
 }

@@ -121,10 +121,13 @@ function createBodyElement(card) {
   const labelElement = document.createElement('p');
   labelElement.className = 'card__label';
   labelElement.textContent = CONFIG.cardLabels.dare;
-  const whoElement = document.createElement('p');
-  whoElement.className = 'card__who';
-  whoElement.textContent = CONFIG.cardLabels.dareWho;
-  bodyElement.append(labelElement, textElement, whoElement);
+  bodyElement.append(labelElement, textElement);
+  if (card.dareWho) {
+    const whoElement = document.createElement('p');
+    whoElement.className = 'card__who';
+    whoElement.textContent = card.dareWho;
+    bodyElement.append(whoElement);
+  }
   return bodyElement;
 }
 

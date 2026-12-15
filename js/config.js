@@ -40,6 +40,8 @@ export const CONFIG = {
   //                   section opens: heading, message, confirm label, storage key
   //   imageCredit:    (optional) the credit at the bottom of this section's Save
   //                   pictures, instead of cardImage.credit
+  //   dareWho:        (optional) the line under a dare instead of cardLabels.dareWho
+  //                   ("Whole table"); '' shows none (a dare may be for one person)
   // To add a section: add it here, add its cards, and give it a theme in css/styles.css.
   sections: {
     // Warm-ups for a whole room: classes, lectures, youth groups and training.
@@ -68,6 +70,7 @@ export const CONFIG = {
         storageKey: 'getting-to-know.barkada-gate',
       },
       imageCredit: 'Getting to Know — Barkada Nights (Beta)',
+      dareWho: '',
     },
     icebreaker: {
       name: 'Icebreaker',
