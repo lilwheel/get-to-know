@@ -173,6 +173,21 @@ export const CONFIG = {
   // sections splits into two equal halves side by side.
   startScreenRows: [['icebreaker', 'groups'], ['friends'], ['dating']],
 
+  // The Beta area under the homepage buttons: sections still being tested.
+  // Each id is a section in `sections`; promoting one to the homepage means
+  // moving its id from here into startScreenRows. An id listed in
+  // betaPlaceholders instead shows as a "Coming soon" button (used only
+  // while a section is being built).
+  betaSections: ['barkada'],
+  betaPlaceholders: {
+    barkada: { name: 'Barkada Nights', hint: 'Coming soon' },
+  },
+  betaLabels: {
+    button: 'Beta',
+    intro: "Try new sections before they're finished. Tell us what you think.",
+    sticker: 'Beta',
+  },
+
   // Large Groups: the setup form, the five modes and their timings.
   groups: {
     // Remembered for this tab only (sessionStorage), like the switches.

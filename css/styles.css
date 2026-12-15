@@ -532,6 +532,10 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
 .start-screen {
   align-items: center;
   justify-content: center;
+  /* "safe" keeps the top reachable when the Beta area makes it taller than
+     the window: it then starts at the top and the page scrolls (browsers
+     without "safe" keep the line above) */
+  justify-content: safe center;
   gap: var(--space-large);
   text-align: center;
 }
@@ -624,6 +628,96 @@ body[data-theme="groups"] .theme-backdrop[data-theme="groups"] {
   color: var(--color-link);
   text-decoration: underline;
   padding: var(--space-small);
+}
+
+/* Reset and Beta: one quiet row of text buttons under the section buttons.
+   Each is a full 44 px tap target; the row's small negative margins keep the
+   homepage exactly as tall as before, so it still fits without scrolling. */
+.start-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xsmall);
+  margin-block: calc(var(--space-xsmall) / -2);
+}
+
+.start-links .text-button {
+  min-height: var(--tap-target-small);
+}
+
+.start-links__dot {
+  color: var(--color-text-muted);
+}
+
+.beta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xsmall);
+  text-decoration: none;
+}
+
+/* Only the word is underlined, so the arrow can turn without a line */
+.beta-button__label {
+  text-decoration: underline;
+}
+
+.beta-button__arrow {
+  transition: transform var(--duration-switch) ease;
+}
+
+.beta-button[aria-expanded="true"] .beta-button__arrow {
+  transform: rotate(180deg);
+}
+
+/* The Beta area: an intro line and smaller section buttons, each with a
+   "Beta" sticker. It only appears when the Beta button opens it. */
+.beta-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-medium);
+  width: var(--section-button-width);
+}
+
+.beta-area__intro {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.beta-choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-medium);
+  width: 100%;
+}
+
+.section-button--beta {
+  position: relative;
+  padding: var(--space-medium);
+}
+
+.section-button--beta .section-button__name {
+  font-size: var(--font-size-section-name-split);
+}
+
+.section-button:disabled {
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+}
+
+.beta-sticker {
+  position: absolute;
+  top: calc(var(--space-small) * -1);
+  right: var(--space-medium);
+  padding: 0 var(--space-small);
+  border: var(--outline-width-thin) solid var(--color-outline);
+  border-radius: var(--radius-medium);
+  background: var(--color-accent);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-sticker);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
 }
 
 /* ==========================================================

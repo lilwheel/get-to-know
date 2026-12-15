@@ -31,6 +31,9 @@ const elements = {
   cardScreen: document.getElementById('card-screen'),
   sectionChoices: document.getElementById('section-choices'),
   resetButton: document.getElementById('reset-button'),
+  betaButton: document.getElementById('beta-button'),
+  betaArea: document.getElementById('beta-area'),
+  betaChoices: document.getElementById('beta-choices'),
   homeButton: document.getElementById('home-button'),
   sectionTitle: document.getElementById('section-title'),
   cardToolbar: document.querySelector('.card-toolbar'),
@@ -529,9 +532,11 @@ function restartVisitWithout(cardFlag) {
 // Screens
 // ----------------------------------------------------------
 
-// Show the start screen and close any open card stack.
+// Show the start screen and close any open card stack. The Beta area
+// starts closed on every visit.
 function showStartScreen() {
   closeCardStack();
+  setBetaAreaOpen(false);
   elements.cardScreen.hidden = true;
   elements.startScreen.hidden = false;
   applyTheme('neutral');
@@ -662,6 +667,51 @@ function renderSectionButtons() {
   }
 }
 
+// The Beta area's buttons: smaller section buttons with a "Beta" sticker.
+// A section still being built shows as a disabled "Coming soon" button.
+function renderBetaButtons() {
+  document.getElementById('beta-button-label').textContent = CONFIG.betaLabels.button;
+  document.getElementById('beta-intro').textContent = CONFIG.betaLabels.intro;
+  for (const sectionId of CONFIG.betaSections) {
+    const placeholder = CONFIG.betaPlaceholders[sectionId];
+    const button = placeholder ? createPlaceholderButton(placeholder) : createSectionButton(sectionId);
+    button.classList.add('section-button--beta');
+    const sticker = document.createElement('span');
+    sticker.className = 'beta-sticker';
+    sticker.textContent = CONFIG.betaLabels.sticker;
+    button.prepend(sticker);
+    elements.betaChoices.append(button);
+  }
+}
+
+// A not-yet-built beta section: looks like its button, but can't be opened.
+function createPlaceholderButton({ name, hint }) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'section-button';
+  button.disabled = true;
+  button.dataset.theme = 'neutral';
+  const nameElement = document.createElement('span');
+  nameElement.className = 'section-button__name';
+  nameElement.textContent = name;
+  const hintElement = document.createElement('span');
+  hintElement.className = 'section-button__hint';
+  hintElement.textContent = hint;
+  button.append(nameElement, hintElement);
+  return button;
+}
+
+// Open or close the Beta area. Opening scrolls it into view (smoothly,
+// unless the person prefers reduced motion).
+function setBetaAreaOpen(isOpen) {
+  elements.betaArea.hidden = !isOpen;
+  elements.betaButton.setAttribute('aria-expanded', String(isOpen));
+  if (isOpen) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    elements.betaArea.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+  }
+}
+
 // One start-screen button for a section.
 function createSectionButton(sectionId) {
   const section = CONFIG.sections[sectionId];
@@ -704,7 +754,9 @@ async function changeGroupsSetup() {
 // Connect every button and the arrow keys. Runs once at startup.
 function connectControls() {
   renderSectionButtons();
+  renderBetaButtons();
   elements.resetButton.addEventListener('click', resetProgress);
+  elements.betaButton.addEventListener('click', () => setBetaAreaOpen(elements.betaArea.hidden));
   elements.homeButton.addEventListener('click', () => changeScreenWithFade(showStartScreen));
   elements.shallowerButton.addEventListener('click', () => changeLevel(-1));
   elements.deeperButton.addEventListener('click', () => changeLevel(1));
