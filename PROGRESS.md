@@ -138,7 +138,7 @@ Plan: `PHASE8_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE
 - [x] P8-1 — Beta area (2026-12-15, commit f18ddcd)
 - [x] P8-2 — Barkada Nights section, schema and validator (2026-12-15, commit 37fb8d7; 10 sample cards)
 - [x] P8-3a — Card bank: Level 1 (Kanal) (2026-12-15, commit 407ef17; 50 cards, 30 questions and 20 dares)
-- [ ] P8-3b — Card bank: Level 2 (Kanalers)
+- [x] P8-3b — Card bank: Level 2 (Kanalers) (2026-12-15, commit 6773ee3; 50 cards, 30 questions and 20 dares)
 - [ ] P8-3c — Card bank: Level 3 (Kanalest)
 - [ ] P8-4 — Rate this button
 - [ ] P8-5 — Feedback script and prompt
