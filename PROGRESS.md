@@ -123,3 +123,24 @@ Plan: `Getting to Know — Phase 7 Build Plan` (owner's copy). Evaluation and wo
 - [x] P7-4 — Card bank (2026-11-29, commit 035f3ed; 300 cards, 75 per mode, every age band 74+ per mode)
 - [x] P7-5 — Online and accessibility check (2026-11-29, commit b3ef23d; projector text enlarged, contrast checker fixed)
 - [x] P7-6 — Final check and deploy (2026-11-29, commit c4f56a0; live on GitHub Pages, release 2026-11-29.17; real-phone check by the owner pending)
+
+## After Phase 7
+
+- [x] Swiping: removed a separate "pop" animation that fought the spring motion and made the next card dip and swell (2026-11-29, commit 239dd69).
+- [x] Big view: a magnifier button shows the card on top full-screen, as large as it fits, with Large Groups' mode, instruction and live timer; arrow keys still change cards (2026-11-29, commit 9174ff4).
+- [x] Code sweep: two CSS media rules that a later base rule overrode (phone title size, setup form header) moved after it; duplicated code tidied (2026-11-30, commit 9843a61).
+
+## Phase 8: Beta area, Barkada Nights and card feedback
+
+Plan: `PHASE8_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE8_EVALUATION.md`. One step at a time; wait for "continue" after each checkpoint.
+
+- [x] P8-0 — Evaluation (2026-12-15, no code changes)
+- [ ] P8-1 — Beta area
+- [ ] P8-2 — Barkada Nights section, schema and validator
+- [ ] P8-3a — Card bank: Level 1 (Kulitan)
+- [ ] P8-3b — Card bank: Level 2 (Chismis)
+- [ ] P8-3c — Card bank: Level 3 (Kanal)
+- [ ] P8-4 — Rate this button
+- [ ] P8-5 — Feedback script and prompt
+- [ ] P8-6 — Accessibility and layout check
+- [ ] P8-7 — Final check and deploy
