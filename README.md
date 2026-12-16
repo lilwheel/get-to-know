@@ -7,8 +7,8 @@ Swipeable question cards for getting to know each other. There are four sections
 - **Icebreaker:** first dates and people who have just met.
 - **Large Groups:** warm-ups for a whole room (classes, lectures, youth groups, training), ages 12 and up. A setup form (with a Home button) picks the group size, audience age, online or in the room, and the modes (Think & Pop, Pair Share, Speed Sharing, This or That) from a dropdown that lists what is ticked and opens by itself when nothing is. Each card shows its mode and time above it (e.g. "Think & Pop · about 2 min", by group size), a one-line instruction under the question, and on Think & Pop and Pair Share a timer that starts by itself and never blocks anything (10 seconds of thinking time; 30 seconds each with a "Swap!"). On a projector or big screen (900 px and wider) the card widens and the text grows with the screen's height so the back of the room can read it (a 40 px question at 1280 × 720). Always clean: no switches. 300 cards, 75 per mode.
 - **Friends & Teammates:** a group around a table. Questions plus dares (quick activities for the whole table), with a Pass button on every card, an optional Party mode, and "We go way back" for old friends (half the cards become shared memories and catch-ups).
-- **Barkada Nights (Beta):** Filipino barkada humour in Taglish (kanal jokes, swardspeak, Gen Z slang, podcast formats like Hot seat and Spill the tea), adults only behind a once-per-session gate. Plays like Friends & Teammates without switches; levels are Kanal, Kanalers and Kanalest. Original cards, so no footnote. 150 cards (50 per level, 30 questions and 20 dares each). A **Rate this** link on each card opens a Google Form with the card id filled in; see [Barkada Nights feedback](#barkada-nights-feedback).
 - **Dating:** couples a few months in. Includes optional 18+ questions.
+- **Barkada Nights (Beta):** Filipino barkada humour in Taglish (kanal jokes, swardspeak, Gen Z slang, podcast formats like Hot seat and Spill the tea), adults only behind a once-per-session gate. Plays like Friends & Teammates without switches; levels are Kanal, Kanalers and Kanalest. Original cards, so no footnote. 246 cards (82 per level, 49 questions and 33 dares each). A **Rate this** link on each card opens a Google Form with the card id filled in; see [Barkada Nights feedback](#barkada-nights-feedback).
 
 The app is a static site: plain HTML, CSS and JavaScript. It has no backend, no build step, no accounts and no tracking.
 
@@ -48,7 +48,7 @@ python3 -m http.server 8000
 - Add `?debug=1` to the address to see debug logs in the browser console, for example <http://localhost:8000/?debug=1>. See [Debugging guide](#4-debugging-guide).
 - Add `?save=preview` to try the Save fallback (the picture full-screen with "Press and hold the image to save it") on any device.
 
-Nothing needs installing apart from Python 3, which is used only for the local server and the three checking scripts.
+Nothing needs installing apart from Python 3, which is used only for the local server and the scripts in `scripts/` (three checkers and the feedback report).
 
 ---
 
@@ -59,18 +59,18 @@ Nothing needs installing apart from Python 3, which is used only for the local s
 | Screen | What's on it |
 | --- | --- |
 | Start screen | Title, the section buttons in rows from `CONFIG.startScreenRows` (Icebreaker and Large Groups share the top row), then one quiet row with "Reset seen cards · Beta ▾". Beta opens the Beta area below: a short intro and a smaller button with a "Beta" sticker for each section in `CONFIG.betaSections`. It's closed on every visit, so the closed homepage never scrolls; opening it scrolls it into view (instantly with reduced motion). The page itself is locked against scrolling (so it doesn't bounce while a card is dragged), so on the start screen the `.app` box is the scroller, letting short phones reach the open Beta area. |
-| Card screen | A header with Home on the left, the section name in the middle, and the magnifier (big view) and Save (the floppy disk) on the right; a toolbar just above the card with the section's gated switches on the left (18+ in Dating; Party mode, 18+ wording and We go way back in Friends & Teammates) and Go Shallower / three level flowers / Go Deeper on the right; the card stack; and Back / Next at the bottom. |
+| Card screen | A header with Home on the left, the section name in the middle, and the magnifier (big view) and Save (the floppy disk) on the right; a toolbar just above the card with the section's gated switches on the left (18+ in Dating; Party mode, 18+ wording and We go way back in Friends & Teammates; in Large Groups the gear that reopens the setup form, in Barkada Nights Rate this) and Go Shallower / three level flowers / Go Deeper on the right (in Large Groups the mode chip instead); the card stack; and Back / Next at the bottom. |
 
-Only one screen shows at a time. A third element, the error message, replaces both if the data can't load.
+Only one screen shows at a time. A third element, the error message, replaces both if the data can't load. The dialogs (confirmations and gates, the Large Groups setup form, the big view and the saving fallback) open on top of the card or start screen.
 
 ### What happens at startup (`js/app.js`, `startApp`)
 
 1. Apply the neutral theme (the start screen's colours).
 2. Fetch every card file in `CONFIG.questionFileUrls`, `data/sources.json` and `data/facts.json` together, and merge the card files into one bank. This happens once per visit.
-3. If either fails, show a plain error message and stop.
-4. Build the shuffler (`js/shuffler.js`). It sorts every question into a pool by section, level and kind (normal, 18+ or Party), leaving out cards you've already seen.
-5. Add the section buttons to the start screen, then connect every button and the arrow keys.
-6. Restore your place. If you were on the card screen last time, reopen the same section, level and card. Otherwise show the start screen.
+3. If any of them fails, show a plain error message and stop.
+4. Read this tab's switches and Large Groups setup from sessionStorage, then build the shuffler (`js/shuffler.js`). It sorts every question into a pool by section, level and kind (normal, 18+, Party or nostalgic), leaving out cards you've already seen.
+5. Add the section buttons and the Beta area's buttons to the start screen, then connect every button and the arrow keys.
+6. Restore your place. If you were on the card screen last time, reopen the same section, level and card (Large Groups only if this tab still has a setup with a mode ticked, Barkada Nights only if its gate was confirmed in this tab). Otherwise show the start screen.
 
 ### How a card gets on screen
 
@@ -88,7 +88,8 @@ app.js    getCardAt()     if that position hasn't been dealt yet, asks the shuff
         │
         ▼
 shuffler.js dealNext()    takes the next card from the pool for this section + level
-        │                 (plus the 18+ pool, but only in Dating with the switch on)
+        │                 (plus the 18+ pool, but only in Dating with the switch on,
+        │                 or the nostalgic pool in Friends with We go way back on)
         ▼
 cards.js  finishMove()    unlocks input and tells app.js which card is now on top
         │
@@ -103,8 +104,8 @@ app.js    handleCardShown()  marks it seen, saves progress, reads it to screen
 ### Questions, dares and Pass
 
 - A card's `type` is "question" or "dare".
-- A dare shows a small **DARE** tag above its text and **Whole table** under it, because every dare is done by the whole table. Screen readers hear "Dare: … Whole table."
-- Sections with `hasPassButton: true` in `CONFIG.sections` (only Friends & Teammates) show a **Pass** button on every card. Pass works exactly like Next, with no penalty; with `?debug=1` it logs `Card passed`.
+- A dare shows a small **DARE** tag above its text and **Whole table** under it, because every dare is done by the whole table. Screen readers hear "Dare: … Whole table." Barkada Nights sets `dareWho: ''` (a dare there may be for one person), so its dares show only the DARE tag.
+- Sections with `hasPassButton: true` in `CONFIG.sections` (Friends & Teammates and Barkada Nights) show a **Pass** button on every card. Pass works exactly like Next, with no penalty; with `?debug=1` it logs `Card passed`.
 - Pressing Pass, or the source link, never starts a drag (`swipe.js` ignores presses on links and buttons).
 
 ### Levels
@@ -112,6 +113,8 @@ app.js    handleCardShown()  marks it seen, saves progress, reads it to screen
 - Go Deeper and Go Shallower change `session.level`, between 1 and 3.
 - The card on screen stays. The two cards behind it are swapped for cards from the new level (`refreshUpcoming`), so the change applies from the next card.
 - If a card is mid-animation, the swap waits until the animation finishes.
+- Level names come from `CONFIG.levelNames` (Light, Personal, Deep), or from a section's own `levelNames` (Barkada Nights: Kanal, Kanalers, Kanalest).
+- Large Groups has no levels (`usesLevels: false`): the mode chip takes the level controls' place, and its cards are dealt by the setup's modes, age and online setting.
 
 ### Gated switches: 18+ (Dating), Party mode, 18+ wording and We go way back (Friends & Teammates)
 
@@ -135,7 +138,7 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
   - If a card is lined up but never shown (after a level change, say), it comes off the count, so the rate holds.
   - Turning it off reopens the section, so no 18+ card stays on screen, waits behind the top card, or can be reached with Back.
 - **We go way back** (`wayBack`, short label "BFF"), for groups who have known each other a long time:
-  - Nostalgic cards (`"nostalgic": true`, 150 of them: 60 / 50 / 40 across levels 1–3) are mixed in exactly like 18+ cards: 1 in every 2 cards at every level (`oneInEveryByLevel` in `CONFIG.toggles.wayBack`), in blocks of 2 with the nostalgic card in a random spot. The shuffler uses one shared "mixed-in" plan for both kinds (`MIX_KINDS` in `js/shuffler.js`).
+  - Nostalgic cards (`"nostalgic": true`, 162 of them: 64 / 54 / 44 across levels 1–3) are mixed in exactly like 18+ cards: 1 in every 2 cards at every level (`oneInEveryByLevel` in `CONFIG.toggles.wayBack`), in blocks of 2 with the nostalgic card in a random spot. The shuffler uses one shared "mixed-in" plan for both kinds (`MIX_KINDS` in `js/shuffler.js`).
   - The other half is whatever would normally be dealt: normal Friends cards, or Party cards (in the chosen wording) when Party mode is on. Nostalgic cards have one wording only.
   - Nostalgic cards never repeat. When a level's run out, that level carries on with normal cards until "Reset seen cards".
   - Turning it off doesn't reopen the section (`turnOffClearsVisit: false`): nostalgic cards are friendly cards, so new swipes simply stop including them.
@@ -148,7 +151,7 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
 
 - Each pool is shuffled once (Fisher–Yates) and dealt from the end, so no card repeats until its pool is used up.
 - When a normal or Party pool runs out, it is reshuffled. The card you just saw is put at the bottom, so it can't come straight back.
-- 18+ pools are the exception: they are never reshuffled, so 18+ cards don't repeat until Reset.
+- 18+ and nostalgic pools are the exception: they are never reshuffled, so those cards don't repeat until Reset.
 - Cards seen on earlier visits (saved in localStorage) start outside their pools.
 
 ---
@@ -157,15 +160,15 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
 
 | File | What it does | Main functions |
 | --- | --- | --- |
-| `index.html` | The single page: one background layer per theme (five), the start screen, the card screen, the confirm dialog, the screen-reader announcer and the error message. Loads `css/styles.css` and `js/app.js`, each with a release version tag, plus an import map that gives every script the same tag (see [Deploying](#10-deploying)). | — |
-| `css/styles.css` | All styling. It starts with design tokens (palette, colour roles, sizes, timings), then the section theme overrides (Icebreaker, Dating, Friends, Friends Party), then the components in page order. | — |
+| `index.html` | The single page: one background layer per theme (twelve), the start screen with its Beta area, the card screen, the dialogs (confirm, the Large Groups setup form, the big view and the saving fallback), the screen-reader announcer and the error message. Loads `css/styles.css` and `js/app.js`, each with a release version tag, plus an import map that gives every script the same tag (see [Deploying](#10-deploying)). | — |
+| `css/styles.css` | All styling. It starts with design tokens (palette, colour roles, sizes, timings), then the section theme overrides (Icebreaker, Dating, Friends, Friends Party, Dating 18+, Friends Party 18+, Large Groups, Barkada Nights and the three We go way back shades), then the components in page order. | — |
 | `js/config.js` | The one `CONFIG` object: every tunable number and name in the JavaScript. See [Settings](#8-settings-you-can-change). | — |
-| `js/app.js` | Entry point and coordinator. Loads data, switches screens, deals cards into the stack, handles levels, the gated switches (18+ and Party mode), Reset and keyboard, and saves your place. | `startApp`, `openSection`, `getCardAt`, `handleCardShown`, `changeLevel`, `handleToggleChange` |
+| `js/app.js` | Entry point and coordinator. Loads data, switches screens, deals cards into the stack, handles levels, the gated switches (18+, Party mode, 18+ wording and We go way back), the Beta area, the Barkada Nights gate, Rate this, the big view, Save, Reset and keyboard, and saves your place. | `startApp`, `chooseSection`, `openSection`, `getCardAt`, `handleCardShown`, `changeLevel`, `handleToggleChange` |
 | `js/cards.js` | The card stack on screen. Builds card elements, keeps at most 3 in the page, flies the top card off for Next, slides one back in for Back, and rebuilds the upcoming cards after a level change. | `createCardStack`, `showNext`, `showPrevious`, `refreshUpcoming` |
 | `js/swipe.js` | Dragging a card with touch or mouse (pointer events). Follows the pointer on each animation frame. On release it decides swipe or snap back: past 30% of the screen width, or a fast flick in the same direction. | `attachSwipe`, `getSwipeDirection` |
-| `js/shuffler.js` | The pools of questions and the dealing rules: no repeats, reshuffle when empty, 18+ only in Dating at a fixed rate, Party cards only in Friends, returning cards that were lined up but never shown. | `createShuffler`, `dealNext`, `putBack`, `markShown`, `takeOut` |
+| `js/shuffler.js` | The pools of questions and the dealing rules: no repeats, reshuffle when empty, 18+ only in Dating and nostalgic cards only in Friends, each mixed in at a fixed rate, Party cards only in Friends, an optional `matches` test (the Large Groups setup), returning cards that were lined up but never shown. | `createShuffler`, `dealNext`, `putBack`, `markShown`, `takeOut` |
 | `js/theme.js` | Sets `data-theme` on `<body>`, colours the phone's browser bar, and fades between screens. | `applyTheme`, `changeScreenWithFade` |
-| `js/dialog.js` | The reusable "are you sure?" dialog, used for the 18+ check, the Party mode rules and Reset. An optional heading turns the message into body text, one line per rule. | `askToConfirm`, `isDialogOpen` |
+| `js/dialog.js` | The reusable "are you sure?" dialog, used for the switches (the 18+ check and the Party mode, 18+ wording and We go way back screens), the Barkada Nights gate, Reset and, with one button, the Large Groups mode help. An optional heading turns the message into body text, one line per rule. | `askToConfirm`, `isDialogOpen` |
 | `js/feedback.js` | A short vibration (where supported) when the card changes. | `playCardChangeFeedback` |
 | `js/storage.js` | Safe read, write and clear for localStorage and sessionStorage. If storage is blocked, the app carries on without saving. | `loadSaved`, `save`, `clearSaved` |
 | `js/timing.js` | Reads animation durations from CSS variables and waits for them. | `readCssDurationMs`, `wait` |
@@ -174,16 +177,18 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
 | `js/big-view.js` | The magnifier button's full-screen view of the card on top: the question as large as it fits (found by halving the font-size range), plus a Large Groups card's mode, instruction and a live copy of its timer. Arrow keys change the card behind it; a click, Close or Escape closes it. | `openBigView`, `updateBigView`, `isBigViewOpen` |
 | `js/save.js` | Saves the picture on the device, never uploading it: the share sheet on iPhone and iPad ("Save Image" puts it in Photos), a normal download everywhere else, and a full-screen "Press and hold the image to save it" fallback. | `saveImage` |
 | `js/debug.js` | `debugLog()`, the **only** place that writes to the console, and only with `?debug=1`. | `debugLog` |
-| `data/questions.json` | The 3,340 cards for all three sections. See [The question bank](#5-the-question-bank). | — |
+| `data/questions.json` | Every section's cards, in one file (4,467 in all: 3,793 in Icebreaker, Dating and Friends & Teammates, 428 in Large Groups, 246 in Barkada Nights). See [The question bank](#5-the-question-bank). | — |
 | `fonts/` | Self-hosted web fonts, Latin characters only: Zen Maru Gothic 500 and 700 (body and questions) and Mochiy Pop One (headings and labels), about 41 KB in all, with their licences (`OFL-*.txt`, SIL Open Font License). Nothing is loaded from Google, so no visitor data reaches a third party. | — |
-| `data/sources.json` | The 38 verified sources the cards were based on (the footnote's "Card idea" link). | — |
+| `data/sources.json` | The 38 verified sources the cards were based on (the footnote's "Card idea" link), plus `original-barkada` for Barkada Nights' original cards (no link). | — |
 | `data/facts.json` | The 70 checked research findings shown as "Did you know?" in card footnotes, each with its study link. See [Fact format](#fact-format-datafactsjson). | — |
 | `scripts/validate.py` | Offline checker for the three data files (cards, sources and facts). Run it after any data change. | — |
 | `scripts/check_style.py` | Offline check of the look's rules: no gradients, blurs, CSS filters, blurred shadows or see-through colours, and no colour values outside the Theme tokens block in `css/styles.css`. Run it after any style change. | — |
-| `scripts/check_contrast.py` | Offline WCAG AA contrast check of every colour pair in all seven themes (neutral, Icebreaker, Dating, Dating 18+, Friends, Friends Party, Friends Party 18+), read from `css/styles.css`. Run it after any colour change. | — |
+| `scripts/check_contrast.py` | Offline WCAG AA contrast check of every colour pair in all twelve themes (neutral, Icebreaker, Dating, Dating 18+, Friends, Friends Party, Friends Party 18+, the three We go way back shades, Large Groups and Barkada Nights), read from `css/styles.css`. Run it after any colour change. | — |
+| `scripts/ingest_feedback.py` | Turns the Barkada Nights feedback export (a CSV in `feedback/`) into `feedback/REPORT.md`. See [Barkada Nights feedback](#barkada-nights-feedback). | — |
+| `docs/` | Each phase's evaluation and decisions (`PHASE5_EVALUATION.md` to `PHASE8_EVALUATION.md`), and `FEEDBACK_PROMPT.md`, the prompt for acting on Barkada Nights feedback. | — |
 | `PROGRESS.md` | Build history: each step of the build plan, its date and commit. | — |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. | — |
-| `.gitignore` | Keeps local-only files out of git: the private question review page (`REVIEW-PAGE.html`) and Python's `__pycache__`. | — |
+| `.gitignore` | Keeps local-only files out of git: the private question review page (`REVIEW-PAGE.html`), Python's `__pycache__`, the local voice guide (`docs/VOICE_GUIDE.md`) and the feedback exports and reports (`feedback/`). | — |
 
 ### Who uses whom
 
@@ -194,11 +199,13 @@ index.html ──loads──► app.js
                         ├── cards.js ──► swipe.js   (what's on screen, and dragging)
                         ├── theme.js ──► timing.js  (colours and the fade)
                         ├── dialog.js     (confirmations)
+                        ├── groups.js ──► dialog.js (Large Groups setup, modes and timers)
+                        ├── big-view.js   (the magnifier's full-screen card)
                         ├── feedback.js   (vibration)
                         ├── card-image.js (the picture for Save)
                         ├── save.js       (putting it on the device)
                         ├── storage.js    (saving)
-                        └── debug.js      (logging; used by every module)
+                        └── debug.js      (logging; used by every module that logs)
 ```
 
 `cards.js` never talks to the shuffler. It asks `app.js` for "the card at position N", and `app.js` decides what that is. This keeps "what to show" (`app.js` and `shuffler.js`) separate from "how to show it" (`cards.js` and `swipe.js`).
@@ -214,19 +221,20 @@ Add `?debug=1` to the address, open the browser's developer tools (F12, or Cmd+O
 | Log message | When | What the details mean |
 | --- | --- | --- |
 | `Restoring place` | Startup | The saved place: `screen`, `section`, `level`, `currentCardId`. `null` means nothing was saved. |
-| `Theme applied` | Every screen change, and whenever a switch changes | `theme`: `neutral`, `icebreaker`, `dating`, `dating-adult`, `friends`, `friends-party` or `friends-party-adult`, or a Friends theme ending in `-wayback`. |
+| `Theme applied` | Every screen change, and whenever a switch changes | `theme`: `neutral`, `icebreaker`, `dating`, `dating-adult`, `friends`, `friends-party`, `friends-party-adult`, a Friends theme ending in `-wayback`, `groups` or `barkada`. |
 | `Card shown` | Every time a card settles on top | `section`, `level`, `cardId`, `party` (true for a Party mode card), and `cardsLeftInPool`: cards left to deal at this level before a reshuffle. |
-| `Card passed` | Pass pressed (Friends & Teammates) | `cardId` of the card that was passed. |
+| `Card passed` | Pass pressed (Friends & Teammates, Barkada Nights) | `cardId` of the card that was passed. |
 | `Card saved` | Save pressed | `cardId`, `fileName` and `result`: `downloaded`, `shared`, `cancelled` (share sheet closed) or `preview` (the fallback). |
 | `Share sheet closed or refused` | iPhone/iPad share sheet didn't save | `error`: `AbortError` means it was closed; anything else shows the fallback. |
 | `Card stack moved` | After Next or Back finishes | `position` in this visit's history, and `cardsInPage`, which should never be more than 3. |
-| `Level changed` | Go Deeper / Go Shallower | The new `level`. |
+| `Level changed` | Go Deeper / Go Shallower | The `section` and the new `level`. |
+| `Groups setup` | Start pressed on the Large Groups setup form | The setup: `size`, `age`, `online` and `modes`. |
 | `Pool reshuffled` | A pool ran out | `pool` (for example `dating-2-general` or `dating-2-adult`) and how many `cards` it now holds. |
-| `Toggle changed` | A gated switch changed | `toggle` (`adult`, `party` or `adultWording`) and `on` (true or false). |
+| `Toggle changed` | A gated switch changed | `toggle` (`adult`, `party`, `adultWording` or `wayBack`) and `on` (true or false). |
 | `18+ rate` | Every card dealt in Dating levels 2–3 while 18+ is on | Running totals for that level: `adult` and `regular` cards dealt. They include the two cards waiting behind the top card, so they run two ahead of what you've seen. |
 | `Way back mix` | Every card dealt in Friends while We go way back is on | Running totals for that level: `nostalgic` and `normal` cards dealt (normal includes Party cards in Party mode). Like `18+ rate`, they run two ahead of what you've seen. |
 | `Progress reset` | After Reset is confirmed | — |
-| `Could not read / save / clear saved progress` | Storage is blocked or full | The storage `key`. The app keeps working, but won't remember your place. |
+| `Could not read / save / clear saved progress` | Storage is blocked or full | The storage `key` (`keys` when clearing). The app keeps working, but won't remember your place. |
 
 ### Inspect or clear saved data
 
@@ -241,7 +249,7 @@ In developer tools, go to **Application** (Chrome) or **Storage** (Firefox), the
 | "Couldn't read data/questions.json. Check that it is valid JSON." | A typo in the data file, such as a missing comma or quote | Run `python3 scripts/validate.py`. It names the line. |
 | "Couldn't read the questions. Check that each of these files is a list: …" | A data file is valid JSON but not a `[ … ]` list | Each file named must start with `[` and end with `]`. |
 | A blank page with no message | A JavaScript error stopped startup | Open the Console (no `?debug=1` needed for errors) and read the red error with its file and line. |
-| "No questions here yet. Try another level." on a card | That section and level has no questions | Run `validate.py` and check the counts table. |
+| "No questions here yet. Try another level." on a card (in Large Groups: "No cards for this setup yet…") | That section and level (or that Large Groups setup) has no questions | Run `validate.py` and check the counts table. In Large Groups, tick more modes or try another age. |
 | Old text or old behaviour after a change | The browser cached the old files | Hard refresh: Ctrl+Shift+R (Cmd+Shift+R on a Mac). GitHub Pages can take 1–2 minutes to update after a push. |
 | 18+ questions never appear | The switch is off, you're not in Dating, the level is 1, or that level's 18+ cards are used up | 18+ questions exist only in Dating levels 2 and 3. With `?debug=1`, watch the `18+ rate` log. If `adult` stops rising, the 18+ pool is empty; "Reset seen cards" refills it. |
 | The same card came back | Its pool ran out and was reshuffled | Look for `Pool reshuffled` in the log. That's expected after every card in that level has been seen. |
@@ -270,17 +278,22 @@ In developer tools, go to **Application** (Chrome) or **Storage** (Firefox), the
 
 | Section | Level 1 (Light) | Level 2 (Personal) | Level 3 (Deep) |
 | --- | --- | --- | --- |
-| Icebreaker | 350 | 300 | 300 |
-| Dating | 350 | 420 (120 are 18+) | 420 (120 are 18+) |
-| Friends & Teammates | 400 (200 Party) | 400 (200 Party) | 400 (200 Party) |
+| Icebreaker | 382 | 332 | 332 |
+| Dating | 382 | 455 (130 are 18+) | 455 (130 are 18+) |
+| Friends & Teammates | 495 (215 Party, 64 nostalgic) | 485 (215 Party, 54 nostalgic) | 475 (215 Party, 44 nostalgic) |
+| Barkada Nights (Kanal / Kanalers / Kanalest) | 82 | 82 | 82 |
 
-Barkada Nights (Beta) has 50 cards per level (Kanal, Kanalers, Kanalest), each 30 questions and 20 dares; Large Groups' counts are in `validate.py`'s output. That's 3,340 cards in the three original sections. Each Friends level has 120 questions and 80 dares in normal play and the same split in Party mode. Dating's 18+ questions are 40% of each level's 300 regular questions. With 18+ and Party mode off, every pool still has at least 200 cards.
+Large Groups has no levels: 107 cards in each of its four modes (428).
+
+That's 4,467 cards in total (3,793 in the three original sections). Each Barkada level has 49 questions and 33 dares. Each Friends level has 129 questions and 87 dares in normal play and 129 questions and 86 dares in Party mode, plus its nostalgic cards. Dating's 18+ questions are 40% of each level's 325 regular questions. With 18+ and Party mode off, every pool still has at least 200 cards. `python3 scripts/validate.py` prints the current counts.
 
 | Level | Icebreaker | Dating | Friends & Teammates | Party mode |
 | --- | --- | --- | --- | --- |
 | 1 | Quirky habits, would-you-rather, favourites with a twist, hypotheticals | Gottman Love Maps: daily life, current worries, dreams, people, backstory | Favourites, would-you-rather, two truths and a lie, quick group games | Silly and harmless: funny confessions, impressions, accents, tongue-twisters, kind "most likely to" votes |
 | 2 | Stories, passions, how you spend your time, small life lessons | Fondness and admiration, turning towards, gentle feedback, conflict and repair, stress; 18+ on desires, needs, boundaries and communication | Stories and personality, work and friendship styles, support; speed-friending dares | More candid: embarrassing-but-fun stories about yourself, harmless hot takes, friendly "never have I ever" |
 | 3 | Values, hopes, formative moments, still fine for an early date | Shared meaning, future plans, values; 18+ on long-term intimacy | Trust and appreciation, mistakes that taught something, specific compliments | Adventurous: group performances and challenges, bold but kind honest questions |
+
+Barkada Nights' levels: Kanal (light teasing and Pinoy life), Kanalers (podcast-style chismis and "spill the tea") and Kanalest (cheeky and green, with dares as performances the person controls). Large Groups has modes instead of levels.
 
 Party mode safety: whenever a card mentions drinking it says "take a sip" (never "drink"), a sip penalty is one sip at most, and any sip can be water or a soft drink. Pass is always allowed. There's no drinking amounts, touching, phones, posting about others, or anything risky, and the content stays teammate-safe and never sexual. `validate.py` flags drinking words other than "take a sip".
 
@@ -293,7 +306,7 @@ A list of card objects. There are two kinds of card, set by `type`:
 - **question:** everyone answers it, in turn.
 - **dare:** a quick table activity, done by the group or by one person for the group.
 
-Every field is required on every card.
+Every field in the examples is required on every card, except `fact_id`, which is optional. Large Groups cards have `mode` and `ages` instead of `level`; `text_classic` and `trend_year` appear only where the table below says.
 
 A question:
 
@@ -314,7 +327,7 @@ A question:
 }
 ```
 
-A dare (Friends & Teammates only):
+A dare (Friends & Teammates and Barkada Nights only):
 
 ```json
 {
@@ -336,19 +349,19 @@ The dare example shows the Friends & Teammates format, and a card without a rese
 
 | Field | Rule |
 | --- | --- |
-| `id` | `ice-<level>-<4 digits>` for Icebreaker, `date-<level>-<4 digits>` for Dating, `fri-<level>-<4 digits>` for Friends & Teammates, and `grp-<mode>-<4 digits>` for Large Groups (`pop`, `pair`, `speed` or `this`). Must agree with `section` and `level` (or `mode`), and be unique. |
-| `section` | `"icebreaker"`, `"dating"`, `"friends"`, `"groups"` (Large Groups) or `"barkada"` (Barkada Nights, ids `bkd-<level>-<4 digits>`). |
+| `id` | `ice-<level>-<4 digits>` for Icebreaker, `date-<level>-<4 digits>` for Dating, `fri-<level>-<4 digits>` for Friends & Teammates, `bkd-<level>-<4 digits>` for Barkada Nights, and `grp-<mode>-<4 digits>` for Large Groups (`pop`, `pair`, `speed` or `this`). Must agree with `section` and `level` (or `mode`), and be unique. |
+| `section` | `"icebreaker"`, `"dating"`, `"friends"`, `"groups"` (Large Groups) or `"barkada"` (Barkada Nights). |
 | `trend_year` | Barkada Nights only, optional: the year of a trend a card leans on (e.g. `2026`), so stale cards can be found later. |
 | `level` | `1`, `2` or `3`, as a number, not a string. Large Groups cards have no level. |
 | `mode` | Large Groups only: `"think_pop"`, `"pair_share"`, `"speed_sharing"` or `"this_or_that"`. |
 | `ages` | Large Groups only: the age bands the card suits, a list of any of `"12-15"`, `"16-18"` and `"adults"`. |
 | `category` | A short topic label, such as "Quirky habits". |
-| `adult` | `true` or `false`. `true` only in Dating levels 2 and 3; always `false` in Icebreaker and Friends. |
-| `type` | `"question"` or `"dare"`. Icebreaker and Dating hold only questions. |
+| `adult` | `true` or `false`. `true` only in Dating levels 2 and 3; always `false` in every other section (Barkada Nights' gate covers 18+ for the whole section). |
+| `type` | `"question"` or `"dare"`. Icebreaker, Dating and Large Groups hold only questions. |
 | `party` | `true` or `false`. `true` only in Friends, for Party mode cards. |
 | `nostalgic` | `true` or `false`. `true` only in Friends, for "We go way back" cards; a nostalgic card is never a Party or 18+ card. |
 | `text` | A question must be open-ended (not yes/no), and everyone answers it. A dare is an instruction and must not end with "?". |
-| `text_classic` | Party cards only, and only where the wording changes (69 cards). The Classic wording, shown in Party mode while "Include 18+ wording" is on: "drink"/"drinks" instead of "take a sip", without "harmless" and without the in-card "or passes" (the Pass button stays on every card). Every Party card whose `text` says sip, harmless or "or passes" must have one. Classic changes the wording, not the rules: no finishing or chugging drinks, no shots, no counting drinks, no driving. |
+| `text_classic` | Party cards only, and only where the wording changes (75 cards). The Classic wording, shown in Party mode while "Include 18+ wording" is on: "drink"/"drinks" instead of "take a sip", without "harmless" and without the in-card "or passes" (the Pass button stays on every card). Every Party card whose `text` says sip, harmless or "or passes" must have one. Classic changes the wording, not the rules: no finishing or chugging drinks, no shots, no counting drinks, no driving. |
 | `fact_id` | Optional. The research finding shown in the footnote, only where it says something about that card; leave it out otherwise. No fact may be on more than 15 cards. Must match an `id` in `data/facts.json` whose `sections` include this card's section. 18+ facts (`adult_only`) go only on 18+ cards. |
 | `framework` | Must equal the `framework` of the source it cites. |
 | `source_id` | Must match an `id` in `data/sources.json`. |
@@ -365,7 +378,7 @@ The dare example shows the Friends & Teammates format, and a card without a rese
 }
 ```
 
-`name` is the short credit shown on the card ("Card idea: The Gottman Institute"); `title` is the page's full title.
+`name` is the short credit shown on the card ("Card idea: The Gottman Institute"); `title` is the page's full title. A source with `"original": true` (only `original-barkada`, for Barkada Nights) needs no `url`, and its cards show no "Card idea" link (so, with no fact, no footnote at all).
 
 Only add a source after opening its URL and checking that it loads and matches its title. Never guess a URL.
 
@@ -413,22 +426,22 @@ A fact sits only on cards where it says something about that question, and on at
 python3 scripts/validate.py
 ```
 
-It prints a counts table (total, 18+, party, nostalgic and dares for each section and level) and how many cards have a fact, then flags:
+It prints a counts table (total, 18+, party, nostalgic and dares for each section and level, and Large Groups cards per mode and age band), how many Party cards have Classic wording and how many cards have a fact, then flags:
 - missing or wrong-type fields, and badly formed ids
 - 18+ cards outside Dating levels 2 and 3, party cards outside Friends, and nostalgic cards outside Friends or marked party or 18+
 - Barkada Nights cards: a source other than `original-barkada`, or `adult`, `party` or `nostalgic` set to true (the section's gate covers 18+), or a `trend_year` that isn't a year. A **Review** list (warnings only, validation still passes) shows Barkada cards using a slur, punch-down or explicit word, for a human to check.
 - Large Groups cards: a level, a missing or unknown `mode` or `ages`, an id that doesn't match the mode, anything but a question, `adult`, `party` or `nostalgic` set to true, a This or That card without two or more options joined by "or", and the child-safety word list (romance, alcohol, private details, bodies, money, beliefs and loss). `mode` and `ages` on any other card are flagged too.
 - Party mode safety: party cards that mention drinking other than "take a sip" (drink, chug, shot, "finish your" and similar)
 - questions that open like a yes/no question, and dares that end with "?"
-- unknown `source_id`s, and a `framework` that doesn't match its source
+- sources with missing fields or a non-https `url` (an `original` source needs none), unknown `source_id`s, and a `framework` that doesn't match its source
 - unknown `fact_id`s, facts used outside their `sections`, 18+ facts on cards that aren't 18+, facts with missing fields, texts over 160 characters or non-https links, facts no card uses, and facts on more than 15 cards (listed, most repeated first)
 - Party cards whose fact mentions drinking
 - Classic wording (`text_classic`): on a card that isn't a Party card, missing from a Party card that needs it, the same as `text`, still saying sip, harmless or "or passes", or breaking the safety floor (chug, shot, "finish your drink", "shot after shot", "count your drinks", drive and similar)
-- duplicate ids or URLs
+- duplicate ids (cards, sources or facts) or source URLs
 - exact duplicate questions (ignoring case and punctuation)
 - near-duplicates (over 80% word overlap). Large Groups cards are only compared with each other: a Groups card may echo an Icebreaker card if it suits the room.
 
-It exits with an error if anything is wrong, so you can use it before every commit. To check a draft file instead, pass its path: `python3 scripts/validate.py path/to/draft.json`.
+It exits with an error if anything is wrong, so you can use it before every commit. To check a draft file instead, pass its path: `python3 scripts/validate.py path/to/draft.json` (several paths are checked together as one bank).
 
 ---
 
@@ -470,6 +483,7 @@ Every colour, outline, shadow, radius and timing lives in one **Theme tokens** b
 | `--pollen` | #E8AD29 | Reached level flowers; Party mode accent (stickers, switch) |
 | `--tangerine` | #E8963F | Party mode with 18+ wording: page |
 | `--lavender-light`, `--lavender`, `--lavender-shade`, `--mauve` | #E4D8F0, #C8B4E3, #BCA4DC, #CC9AC2 | Large Groups: page, buttons, pressed buttons, accent (ink text 8.0, 5.8, 5.0 and 4.7 to 1) |
+| `--teal-light`, `--teal`, `--teal-shade`, `--hot-pink` | #BFE6DE, #86CFC1, #76C6B6, #EE93C4 | Barkada Nights ("Sari-sari"): page, buttons, pressed buttons, accent (ink text 8.2, 6.1, 5.5 and 5.0 to 1) |
 | `--sepia-butter`, `--sepia-apricot`, `--sepia-tangerine` | #E3C98C, #DBAA86, #DD9757 | We go way back: the "old photo" shade of each Friends page (ink text 6.8, 5.3 and 4.5 to 1) |
 | `--leaf-shade`, `--coral-shade`, `--butter-shade` | #95AF71, #ED8B82, #F3C12C | Pressed primary buttons (Party mode uses butter). Each is as dark as it can be while ink text still meets AA |
 
@@ -492,6 +506,7 @@ Every colour, outline, shadow, radius and timing lives in one **Theme tokens** b
 | Friends, Party mode + We go way back | `--sepia-apricot` | `--butter` | `--pollen` |
 | Friends, Party mode + 18+ wording + We go way back | `--sepia-tangerine` | `--butter` | `--pollen` |
 | Large Groups | `--lavender-light` | `--lavender` | `--mauve` |
+| Barkada Nights | `--teal-light` | `--teal` | `--hot-pink` |
 
 Each switch has a theme of its own while it's on (`themeWhenOn` in `CONFIG.toggles`): `dating-adult` (rose), `friends-party` (apricot) and `friends-party-adult` (tangerine). Switching section fades the content out, swaps the theme while nothing is visible, then fades it back in, while the solid page colour cross-fades over 200 ms. Only opacity and transform ever animate.
 
@@ -503,7 +518,7 @@ python3 scripts/check_contrast.py
 ```
 
 - `check_style.py` fails on any gradient, blur, filter, blurred shadow, see-through colour, or colour value outside the tokens block. It also checks the release version tags in `index.html` (see [Deploying](#10-deploying)).
-- `check_contrast.py` checks every text and control pair in all seven themes against WCAG AA: 4.5:1 for text, 3:1 for outlines, the switch knob and the focus ring.
+- `check_contrast.py` checks every text and control pair in all twelve themes against WCAG AA: 4.5:1 for text, 3:1 for outlines, the switch knob and the focus ring.
 
 ---
 
@@ -521,6 +536,7 @@ Everything stays in the browser on the device. The app sends nothing; Rate this 
 | `getting-to-know.way-back` | sessionStorage | `true` if We go way back is on | Closing the tab |
 | `getting-to-know.rated-ids` | localStorage | Barkada Nights card ids you've tapped Rate this on (for the ✓ Rated tick). The answers themselves go to Google Forms, not the app. | Clearing site data |
 | `getting-to-know.groups-setup` | sessionStorage | The Large Groups setup: `size`, `age`, `online` and the ticked `modes` | Closing the tab |
+| `getting-to-know.barkada-gate` | sessionStorage | `true` once the Barkada Nights 18+ gate is confirmed | Closing the tab |
 
 The keys keep the original "getting-to-know" prefix. Renaming them would make returning visitors lose their place.
 
@@ -534,17 +550,20 @@ If saved data is unreadable (edited by hand, or from an old version), `loadPlace
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `questionFileUrls`, `sourcesUrl` | `data/…json` | Where the data files are. Every card file in the list is merged into one bank. |
-| `sections` | Icebreaker, Dating, Friends & Teammates | One entry per section, in start-screen order: `name`, `hint` (the line under the name), `hasPassButton` and `toggles` (its switches, left to right). Adding a section starts here. |
+| `questionFileUrls`, `sourcesUrl`, `factsUrl` | `data/…json` | Where the data files are. Every card file in the list is merged into one bank. |
+| `sections` | Large Groups, Barkada Nights, Icebreaker, Friends & Teammates, Dating | One entry per section: `name`, `hint` (the line under the name), `hasPassButton` and `toggles` (its switches, left to right), plus optional `usesLevels`, `setupForm`, `emptyText`, `levelNames`, `gate` (a once-per-tab confirm before it opens), `imageCredit` and `dareWho`. Adding a section starts here. |
+| `startScreenRows` | `[['icebreaker', 'groups'], ['friends'], ['dating']]` | The homepage's rows of section buttons, top to bottom; a row of two splits into equal halves. |
+| `betaSections`, `betaLabels` | `['barkada']`; Beta, the intro line, Beta | The sections in the Beta area, and the Beta button's, intro's and sticker's words. Promoting a section means moving its id into `startScreenRows`. |
+| `groups` | see `js/config.js` | Large Groups: the setup form's defaults, sizes, age bands and labels, the four modes (name, instruction, help, online line, minutes per group size) and the Think & Pop and Pair Share timers. |
 | `feedback` | the form's prefill link, `['barkada']` | Rate this: `formUrl` (the Google Form prefill link, with `cardIdPlaceholder` where the card id goes; empty hides the button), the `sections` that show it, its labels and the localStorage key for the tick. |
 | `longCardTextCharacters` | 110 | Card text longer than this is set a little smaller (`.card__question--long`) so it fits with the footnote. |
-| `cardLabels` | Dare, Whole table, Pass, Party, 18+ | Words shown on cards. |
-| `levelNames` | Light, Personal, Deep | Level names shown under the dots. |
+| `cardLabels` | Dare, Whole table, Pass, Party, 18+, Did you know?, Study, Card idea | Words shown on cards and in their footnotes. |
+| `levelNames` | Light, Personal, Deep | Level names shown with the flowers, unless a section has its own `levelNames` (Barkada Nights). |
 | `lowestLevel`, `deepestLevel` | 1, 3 | Level limits. |
 | `toggles` | adult, party, adultWording, wayBack | The gated switches: label, short label for the compact toolbar (`shortLabel`), which card field they gate (`cardFlag`), sessionStorage key, the confirm dialog's heading, message and button, whether turning off reopens the section, `themeWhenOn` (the theme used while it's on) or `themeModifier` (We go way back's `wayback`), and, for 18+ wording, `requires: 'party'`. |
 | `toggles.wayBack.oneInEveryByLevel` | `{ 1: 2, 2: 2, 3: 2 }` | The nostalgic mix: 1 in every 2 cards at every level while We go way back is on. |
 | `toggles.adult.oneInEveryByLevel` | `{ 2: 5, 3: 3 }` | The fixed 18+ rate per level: 1 in every 5 cards at Level 2, 1 in every 3 at Level 3. Levels not listed get no 18+ cards. |
-| `storageKeys` | see [Saved data](#7-saved-data) | Names of the saved progress values (localStorage). |
+| `storageKeys` | see [Saved data](#7-saved-data) | Names of the saved progress values in localStorage (seen cards and your place). The other keys sit with what they store: each toggle, the section gate, `feedback` and `groups`. |
 | `maxCardsInPage` | 3 | Cards in the page at once. The CSS styles one `data-depth` per card, so change both together. |
 | `swipeDistanceRatio` | 0.3 | A drag past this share of the screen width counts as a swipe. |
 | `flickVelocityPxPerMs` | 0.5 | A release faster than this counts as a flick, even if it's short. |
@@ -552,7 +571,8 @@ If saved data is unreadable (edited by hand, or from an old version), `loadPlace
 | `dragRotationDegreesPerPixel` | 0.05 | How much a card tilts while dragged. |
 | `transitionSafetyMarginMs` | 50 | Extra wait in case the browser never reports an animation's end. |
 | `vibrationMs` | 12 | Length of the vibration. |
-| `cardImage` | 1080 × 1350, scale 2, credit "Getting to Know" | The Save picture: size, image pixels per CSS pixel (for outlines and stickers), the credit, the file name start (`getting-to-know-friends-L2.png`) and the card text's largest and smallest size. |
+| `cardImage` | 1080 × 1350, scale 2, credit "Getting to Know" | The Save picture: size, image pixels per CSS pixel (for outlines and stickers), the credit, the file name start (`getting-to-know-friends-L2.png`) and the card text's largest and smallest size and the step it shrinks by. |
+| `bigView` | 0.12, 24 px, "Show bigger", "Close" | The magnifier's full-screen view: the largest question size as a share of the screen, the smallest, and the button words. |
 | `saveLabels`, `toastMs` | "Card saved", "Press and hold the image to save it", 2000 | The words after saving and in the fallback, and how long "Card saved" shows. |
 
 **`css/styles.css`** (the top `:root` block) holds every colour, size and timing, including animation durations such as `--duration-fly` and `--duration-settle`. Durations live in CSS so the reduced-motion rule can shorten them all in one place, and `js/timing.js` reads them from there.
@@ -581,8 +601,8 @@ If saved data is unreadable (edited by hand, or from an old version), `loadPlace
 2. Run `python3 scripts/check_contrast.py`. Every line must say PASS.
 
 **Add a section**
-1. Add an entry to `CONFIG.sections` in `js/config.js`. Its key is the section id used in the data (for example `"family"`).
-2. Add the id and its id prefix to `SECTION_ID_PREFIX` in `scripts/validate.py`.
+1. Add an entry to `CONFIG.sections` in `js/config.js`. Its key is the section id used in the data (for example `"family"`). Then add the id to `CONFIG.startScreenRows` (or `CONFIG.betaSections`), or it gets no button.
+2. Add the id and its id prefix to `SECTION_ID_PREFIX` in `scripts/validate.py`, and to `LEVELLED_SECTIONS` if it has levels (so the counts table shows it).
 3. Give it a theme: a `[data-theme="family"]` block of colour roles in `css/styles.css`, a background layer `<div class="theme-backdrop" data-theme="family">` in `index.html`, and a matching line in the `body[data-theme=…] .theme-backdrop[…]` list in the CSS. Add `"family"` to `THEMES` in `scripts/check_contrast.py` and run it.
 4. Add its cards and run `validate.py`.
 
@@ -606,7 +626,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-12-16.3`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-12-16.4`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 

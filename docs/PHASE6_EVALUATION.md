@@ -10,9 +10,9 @@ Plan names vs the app: the plan's "Drink wording" switch is the app's **18+ word
 
 Friends & Teammates today: 600 normal cards and 600 Party cards, 200 of each per level, split 120 questions and 80 dares.
 
-**Footnote** (`js/cards.js` `buildFootnote`, line 140). It shows "Did you know?" plus the fact, then two links: "Study: …" (the fact's paper) and "Card idea: …" (the source). It already skips the fact paragraph and the Study link when a card has no fact, so a source-only footnote mostly works today. Only the spacing needs checking.
+**Footnote** (`js/cards.js` `createFootnoteElement`, line 144). It shows "Did you know?" plus the fact, then two links: "Study: …" (the fact's paper) and "Card idea: …" (the source). It already skips the fact paragraph and the Study link when a card has no fact, so a source-only footnote mostly works today. Only the spacing needs checking.
 
-**Save image** (`js/card-image.js` `drawNarration`, line 259). It already returns early when there is no fact. A card without one would show no narration box, and so no source credit. That needs a small decision (question 4).
+**Save image** (`js/card-image.js` `drawFootnote`, line 261). It already returns early when there is no fact. A card without one would show no narration box, and so no source credit. That needs a small decision (question 4).
 
 **Shuffler** (`js/shuffler.js`). It keeps one pool per section, level and kind: `general`, `party` or `adult`. Party mode swaps the main pool from general to party. The 18+ rate deals in blocks (CONFIG `oneInEveryByLevel`) with exactly one 18+ card in a random spot per block. When the 18+ pool runs out it falls back to normal cards until Reset. Normal pools reshuffle when they run out.
 

@@ -51,7 +51,7 @@
   --lavender: #C8B4E3;
   --lavender-shade: #BCA4DC;
   --mauve: #CC9AC2;
-  /* Barkada Nights (beta): sari-sari store colours. Teal like sachet strips,
+  /* Barkada Nights (Beta): sari-sari store colours. Teal like sachet strips,
      hot pink like chip and candy packs. Ink text meets AA on each (8.2, 6.1,
      5.5 and 5.0 to 1). */
   --teal-light: #BFE6DE;
@@ -105,7 +105,7 @@
   --press-distance: 2px;
   /* 18+ cards: width of the accent ring inside the ink outline */
   --accent-ring-width: 5px;
-  /* Starburst sticker (Party badge): size and a 12-point star outline */
+  /* Starburst sticker (Party badge, DARE label): size and a 12-point star outline */
   --starburst-size: 88px;
   --starburst-size-small: 72px;
   /* Smaller stickers for short cards (see "Short cards" below) */
@@ -362,7 +362,7 @@
   --color-dialog-backdrop: var(--lavender-light);
 }
 
-/* Barkada Nights (beta): a teal page, teal buttons and hot pink accents */
+/* Barkada Nights (Beta): a teal page, teal buttons and hot pink accents */
 [data-theme="barkada"] {
   --color-page: var(--teal-light);
   --color-button-primary-background: var(--teal);
@@ -433,7 +433,8 @@ body {
   display: none !important;
 }
 
-/* Holds shared SVG drawings (the level flower); takes up no space */
+/* Holds shared SVG drawings (the level flower and the magnifier, gear and
+   floppy disk icons); takes up no space */
 .svg-defs {
   position: absolute;
   width: 0;
@@ -750,7 +751,7 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
    ========================================================== */
 
 /* The buttons keep their size; a long section name wraps instead */
-/* Home on the left, the section name centred, Save on the right */
+/* Home on the left, the section name centred, big view and Save on the right */
 .app-header {
   display: grid;
   grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
@@ -857,10 +858,11 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
 
 /* ==========================================================
    Card toolbar: the row just above the card, as wide as the card.
-   Switches on the left, the level on the right. When both don't fit on
+   Switches (or the Large Groups gear, or Rate this) on the left, the level
+   (or the Large Groups mode chip) on the right. When both don't fit on
    one line with full words, js/app.js adds .is-compact and they shrink to
-   chips: the switch shows its short label ("18+", "Party") and the level
-   buttons show − and + (screen readers still hear the full words).
+   chips: the switch shows its short label ("18+", "Party", "BFF") and the
+   level buttons show − and + (screen readers still hear the full words).
    ========================================================== */
 .card-toolbar {
   flex: none;
@@ -1066,7 +1068,8 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
 }
 
 /* Dares: a "Dare" starburst sticker above the text (in the section's accent
-   colour; see the starburst rules below) and a "Whole table" line under it */
+   colour; see the starburst rules below) and, where the section has one, a
+   "Whole table" line under it */
 .card__label {
   position: relative;
   flex: none;
@@ -1411,8 +1414,9 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
 }
 
 /* ==========================================================
-   The gated switch (18+ or Party mode): built on a real checkbox,
-   so it works with keyboards and screen readers
+   The switches (the gated switches, and Online in the Large Groups setup
+   form): built on a real checkbox, so they work with keyboards and screen
+   readers
    ========================================================== */
 .switch {
   position: relative;
@@ -1504,7 +1508,7 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   line-height: var(--line-height-heading);
 }
 
-/* A dialog with a heading (the Party mode rules): the heading is the title,
+/* A dialog with a heading (e.g. the Party mode rules): the heading is the title,
    and the message becomes body text with one rule per line */
 .confirm-dialog__heading {
   margin: 0 0 var(--space-medium);
@@ -1745,7 +1749,7 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   flex-direction: column;
 }
 
-/* Move and Mix & Mingle in an online session: flat, dashed and not tickable */
+/* Speed Sharing and This or That in an online session: flat, dashed and not tickable */
 .choice-chip:has(input:disabled) {
   border-style: dashed;
   background: var(--color-card-background);

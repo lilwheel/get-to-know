@@ -213,7 +213,8 @@ function starburstPath(context, x, y, size) {
 // ----------------------------------------------------------
 
 // The middle of the card: on dares the DARE sticker, the text and the
-// "Whole table" line; on questions just the text. The text starts large and
+// section's "who" line ("Whole table"), if it has one; on questions just the
+// text (and a Large Groups card's instruction). The text starts large and
 // shrinks until the whole block fits between the top and the footnote.
 function drawBody(context, card, area) {
   const { questionFontMaxPx, questionFontMinPx, questionFontStepPx } = CONFIG.cardImage;
@@ -277,7 +278,8 @@ function drawBody(context, card, area) {
 
 // The narration box at the bottom of the card: "Did you know?" and the fact,
 // then the study's name as plain text (no links in a picture). A card without
-// a fact shows just "Card idea: …" instead. Returns the box's top.
+// a fact shows just "Card idea: …" instead, and an original card (no fact, no
+// source name) has no box at all. Returns the box's top.
 function drawFootnote(context, card, content) {
   if (!card.factText && !card.sourceName) {
     return content.bottom;
@@ -368,7 +370,8 @@ function drawModeLabel(context, label, centreY) {
   drawCentredText(context, label, CONFIG.cardImage.width / 2, centreY, token('--color-text'));
 }
 
-// "Getting to Know", small and centred at the bottom, in ink.
+// The credit ("Getting to Know", or the section's imageCredit), small and
+// centred at the bottom, in ink.
 function drawCredit(context, credit, baseline) {
   context.font = fontString('display', 30);
   context.fillStyle = token('--color-text');

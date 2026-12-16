@@ -73,11 +73,12 @@ def find_columns(header):
 
 def parse_stars(value):
     """'4', '4 stars' or '4/5' -> 4; anything else -> None."""
-    match = re.search(r"[1-5]", value or "")
-    return int(match.group()) if match else None
+    match = re.match(r"\s*([1-5])(?!\d)", value or "")
+    return int(match.group(1)) if match else None
 
 
 def parse_verdict(value):
+    """'Keep it', 'Tweak it' or 'Drop it' (matched by its first word, any case); else None."""
     text = (value or "").strip().lower()
     for verdict in VERDICTS:
         if verdict.split()[0].lower() in text:
@@ -86,6 +87,7 @@ def parse_verdict(value):
 
 
 def load_bank():
+    """Every Barkada Nights card in the bank, by id."""
     cards = {}
     for path in BANK_PATHS:
         if path.exists():
@@ -96,6 +98,7 @@ def load_bank():
 
 
 def newest_csv():
+    """The most recently changed .csv in feedback/; exit with a hint if there is none."""
     files = sorted(FEEDBACK_DIR.glob("*.csv"), key=lambda p: p.stat().st_mtime)
     if not files:
         sys.exit(f"No .csv found in {FEEDBACK_DIR}. Download the Sheet as CSV and put it there.")
@@ -108,6 +111,7 @@ def cell(text):
 
 
 def main():
+    """Read the export, total the ratings per card and write feedback/REPORT.md."""
     csv_path = Path(sys.argv[1]) if len(sys.argv) > 1 else newest_csv()
     bank = load_bank()
 
@@ -151,8 +155,11 @@ def main():
     table.sort(key=lambda r: (r["average"] if r["average"] is not None else 6,
                               -r["counts"]["Drop it"], r["id"]))
 
-    low = [r for r in table if r["count"] >= MIN_RATINGS and r["average"] is not None and r["average"] < LOW_STARS]
-    drops = [r for r in table if r["count"] >= MIN_RATINGS and r["counts"]["Drop it"] * 2 > sum(r["counts"].values())]
+    # Each flag needs MIN_RATINGS of the answers it is based on: stars for the
+    # low-stars flag, keep/tweak/drop verdicts for the mostly-dropped flag.
+    low = [r for r in table if len(ratings[r["id"]]["stars"]) >= MIN_RATINGS and r["average"] < LOW_STARS]
+    drops = [r for r in table if sum(r["counts"].values()) >= MIN_RATINGS
+             and r["counts"]["Drop it"] * 2 > sum(r["counts"].values())]
     unrated = sorted(set(bank) - set(ratings))
 
     # Average stars per level

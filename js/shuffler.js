@@ -172,6 +172,7 @@ function dealFromMainPool(state, section, level, options) {
   return state.pools.get(key).splice(index, 1)[0];
 }
 
+// Any one item of a list, at random.
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

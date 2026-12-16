@@ -30,9 +30,9 @@ A Beta button on its own row (44 px tap height + gap) would make the closed home
 
 **New, small and generic (in CONFIG, not hard-coded):**
 - **Section gate** (`sections.barkada.gate`: heading, message, storageKey). `chooseSection()` shows `askToConfirm()` the first time per session, as the Large Groups setup form does. Cancel stays on the homepage. `restorePlace()` won't reopen Barkada after a reload in a new tab until the gate is confirmed again.
-- **Per-section level names** (`sections.barkada.levelNames`: Kulitan / Chismis / Kanal). These fall back to the global Light / Personal / Deep, and are used by the level indicator, its screen-reader label and the Save image.
+- **Per-section level names** (`sections.barkada.levelNames`: Kulitan / Chismis / Kanal). These fall back to the global Light / Personal / Deep, and are used by the level indicator, its screen-reader label and the Save image. Since then: Kanal / Kanalers / Kanalest (decision 5 below).
 - **Per-section Save credit** (`sections.barkada.imageCredit`: "Getting to Know — Barkada Nights (Beta)"). It falls back to `CONFIG.cardImage.credit`.
-- **Rate this** (P8-4): `CONFIG.feedbackFormPrefillUrl` (the plan's FEEDBACK_FORM_PREFILL_URL), with CARD_ID_HERE replaced by the URL-encoded card id. When the setting is empty, the button is hidden. Shown only where `sections[id].feedback` is true. The "rated" ticks are stored in localStorage as a list of card ids.
+- **Rate this** (P8-4): `CONFIG.feedbackFormPrefillUrl` (the plan's FEEDBACK_FORM_PREFILL_URL), with CARD_ID_HERE replaced by the URL-encoded card id. When the setting is empty, the button is hidden. Shown only where `sections[id].feedback` is true. The "rated" ticks are stored in localStorage as a list of card ids. Since then: P8-4 built it as one `CONFIG.feedback` object instead: `formUrl`, `cardIdPlaceholder`, the `sections` list that shows it (`['barkada']`), the labels and the storage key (`getting-to-know.rated-ids`).
 
 ## 2. The scrolling Beta area at the test sizes
 

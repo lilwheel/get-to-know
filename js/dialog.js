@@ -1,8 +1,9 @@
 // ==========================================================
 // Confirmation dialog
 // One reusable "are you sure?" dialog, built on the <dialog> element
-// in index.html. Used for the 18+ age check, the Party mode rules, Reset,
-// and (with only one button) the Large Groups mode help.
+// in index.html. Used for the switches (the 18+ age check, and the Party
+// mode, 18+ wording and We go way back screens), the Barkada Nights gate,
+// Reset, and (with only one button) the Large Groups mode help.
 // ==========================================================
 
 const dialogElement = document.getElementById('confirm-dialog');
@@ -49,8 +50,8 @@ function showText(heading, message) {
   dialogElement.setAttribute('aria-labelledby', hasHeading ? headingElement.id : messageElement.id);
 }
 
-// True while any dialog (this one or the saving fallback) is on screen, so
-// other keyboard shortcuts can pause.
+// True while any dialog (this one, the Large Groups setup form, the big view
+// or the saving fallback) is on screen, so other keyboard shortcuts can pause.
 export function isDialogOpen() {
   return document.querySelector('dialog[open]') !== null;
 }

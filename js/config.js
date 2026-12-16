@@ -1,11 +1,13 @@
 // ==========================================================
 // App settings
 // The one CONFIG object (plus a small helper that reads it). Every
-// tunable number and section setting in the JavaScript lives here. Animation durations and easings live in CSS variables
-// (css/styles.css) so prefers-reduced-motion can change them in one place.
+// tunable number and section setting in the JavaScript lives here.
+// Animation durations and easings live in CSS variables (css/styles.css)
+// so prefers-reduced-motion can change them in one place.
 // ==========================================================
 
-// True if a section shows the named toggle ('adult', 'party' or 'adultWording').
+// True if a section shows the named toggle ('adult', 'party', 'adultWording'
+// or 'wayBack').
 // Used by the shuffler and the app, so a toggle can never affect another section.
 export function sectionHasToggle(section, toggleName) {
   const sectionSettings = CONFIG.sections[section];
@@ -40,7 +42,9 @@ export const CONFIG = {
   //                   pictures, instead of cardImage.credit
   //   dareWho:        (optional) the line under a dare instead of cardLabels.dareWho
   //                   ("Whole table"); '' shows none (a dare may be for one person)
-  // To add a section: add it here, add its cards, and give it a theme in css/styles.css.
+  // To add a section: add it here and to startScreenRows (or betaSections)
+  // below, add its cards, and give it a theme in css/styles.css (README,
+  // "Add a section").
   sections: {
     // Warm-ups for a whole room: classes, lectures, youth groups and training.
     // Always clean (ages 12 and up): no switches of any kind.
@@ -94,8 +98,9 @@ export const CONFIG = {
   // The choice lives in sessionStorage, so it resets when the tab closes.
   //   label:              the text beside the switch
   //   shortLabel:         the switch's text on narrow cards, where it shrinks to a chip
-  //   cardFlag:           the card field that marks this toggle's cards ("adult" or
-  //                       "party"), or null for a switch that only changes wording
+  //   cardFlag:           the card field that marks this toggle's cards ("adult",
+  //                       "party" or "nostalgic"), or null for a switch that only
+  //                       changes wording
   //   storageKey:         where the choice is kept (sessionStorage)
   //   confirm:            what the dialog shows: an optional heading, the message
   //                       (each line on its own line), and the button text
@@ -221,7 +226,7 @@ export const CONFIG = {
     sticker: 'Beta',
   },
 
-  // Large Groups: the setup form, the five modes and their timings.
+  // Large Groups: the setup form, the four modes and their timings.
   groups: {
     // Remembered for this tab only (sessionStorage), like the switches.
     storageKey: 'getting-to-know.groups-setup',
@@ -312,7 +317,8 @@ export const CONFIG = {
   // Words shown on cards.
   cardLabels: {
     dare: 'Dare',
-    // Every dare is done by the whole table (decided for Phase 2).
+    // Every dare is done by the whole table (decided for Phase 2). A section
+    // can set its own line, or none, with sections[id].dareWho.
     dareWho: 'Whole table',
     pass: 'Pass',
     // The small badges on Party mode cards and 18+ cards.
@@ -334,7 +340,8 @@ export const CONFIG = {
     scale: 2,
     // The small credit at the bottom of the picture, in ink.
     credit: 'Getting to Know',
-    // File name: getting-to-know-icebreaker-L2.png
+    // File name: getting-to-know-icebreaker-L2.png (Large Groups: the mode
+    // instead of the level, e.g. getting-to-know-groups-pair-share.png)
     fileNamePrefix: 'getting-to-know',
     // The card text starts at this size and shrinks a step at a time until
     // everything fits on the card, so nothing is ever cut off.
@@ -365,8 +372,9 @@ export const CONFIG = {
   lowestLevel: 1,
   deepestLevel: 3,
 
-  // Storage keys for saved progress (localStorage). The toggles' keys are
-  // with each toggle above.
+  // Storage keys for saved progress (localStorage). The other keys sit with
+  // what they store above: each toggle, the Barkada Nights gate, feedback
+  // (Rate this ticks) and groups (the Large Groups setup).
   storageKeys: {
     seenIds: 'getting-to-know.seen-ids',
     place: 'getting-to-know.place',

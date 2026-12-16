@@ -14,8 +14,8 @@ const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 let isFading = false;
 
 // Apply a named theme ("neutral", "icebreaker", "dating", "dating-adult",
-// "friends", "friends-party", "friends-party-adult", or any Friends theme
-// with "-wayback" on the end) to the whole page,
+// "friends", "friends-party", "friends-party-adult", any Friends theme
+// with "-wayback" on the end, "groups" or "barkada") to the whole page,
 // and colour the phone's browser toolbar to match.
 export function applyTheme(themeName) {
   document.body.dataset.theme = themeName;

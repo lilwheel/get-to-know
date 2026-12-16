@@ -11,33 +11,33 @@
   <!-- Release version: the "?v=" tag on the stylesheet and every script.
        GitHub Pages lets browsers keep files for up to 10 minutes; a new tag
        makes them fetch fresh copies straight away. When you release changes,
-       replace every "v=2026-12-16.3" on this page with a new value (the date). -->
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-16.3">
+       replace every "v=2026-12-16.4" on this page with a new value (the date). -->
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-16.4">
   <!-- The import map gives each JavaScript module the same version tag, so the
        modules' own imports (e.g. "./config.js") also load fresh copies.
        Every file in js/ must be listed here. -->
   <script type="importmap">
     {
       "imports": {
-        "./js/big-view.js": "./js/big-view.js?v=2026-12-16.3",
-        "./js/app.js": "./js/app.js?v=2026-12-16.3",
-        "./js/card-image.js": "./js/card-image.js?v=2026-12-16.3",
-        "./js/cards.js": "./js/cards.js?v=2026-12-16.3",
-        "./js/config.js": "./js/config.js?v=2026-12-16.3",
-        "./js/debug.js": "./js/debug.js?v=2026-12-16.3",
-        "./js/dialog.js": "./js/dialog.js?v=2026-12-16.3",
-        "./js/feedback.js": "./js/feedback.js?v=2026-12-16.3",
-        "./js/groups.js": "./js/groups.js?v=2026-12-16.3",
-        "./js/save.js": "./js/save.js?v=2026-12-16.3",
-        "./js/shuffler.js": "./js/shuffler.js?v=2026-12-16.3",
-        "./js/storage.js": "./js/storage.js?v=2026-12-16.3",
-        "./js/swipe.js": "./js/swipe.js?v=2026-12-16.3",
-        "./js/theme.js": "./js/theme.js?v=2026-12-16.3",
-        "./js/timing.js": "./js/timing.js?v=2026-12-16.3"
+        "./js/big-view.js": "./js/big-view.js?v=2026-12-16.4",
+        "./js/app.js": "./js/app.js?v=2026-12-16.4",
+        "./js/card-image.js": "./js/card-image.js?v=2026-12-16.4",
+        "./js/cards.js": "./js/cards.js?v=2026-12-16.4",
+        "./js/config.js": "./js/config.js?v=2026-12-16.4",
+        "./js/debug.js": "./js/debug.js?v=2026-12-16.4",
+        "./js/dialog.js": "./js/dialog.js?v=2026-12-16.4",
+        "./js/feedback.js": "./js/feedback.js?v=2026-12-16.4",
+        "./js/groups.js": "./js/groups.js?v=2026-12-16.4",
+        "./js/save.js": "./js/save.js?v=2026-12-16.4",
+        "./js/shuffler.js": "./js/shuffler.js?v=2026-12-16.4",
+        "./js/storage.js": "./js/storage.js?v=2026-12-16.4",
+        "./js/swipe.js": "./js/swipe.js?v=2026-12-16.4",
+        "./js/theme.js": "./js/theme.js?v=2026-12-16.4",
+        "./js/timing.js": "./js/timing.js?v=2026-12-16.4"
       }
     }
   </script>
-  <script type="module" src="js/app.js?v=2026-12-16.3"></script>
+  <script type="module" src="js/app.js?v=2026-12-16.4"></script>
 </head>
 <body data-theme="neutral">
   <!-- One background layer per theme; css/styles.css fades between them -->
@@ -61,7 +61,7 @@
         <h1 id="app-title" class="start-screen__title">Question Cards</h1>
         <p class="start-screen__subtitle">Ask each other anything. If it's awkward, blame the cards.</p>
       </div>
-      <!-- js/app.js adds one button per section, from CONFIG.sections -->
+      <!-- js/app.js adds one button per section, row by row from CONFIG.startScreenRows -->
       <div id="section-choices" class="section-choices"></div>
       <!-- Reset and Beta share one quiet row, so the homepage keeps its height -->
       <div class="start-links">
@@ -96,8 +96,9 @@
       </header>
 
       <div class="card-area">
-        <!-- The row just above the card: the section's switches on the left,
-             the level on the right. On narrow cards both shrink to chips
+        <!-- The row just above the card: the section's switches (or the Large
+             Groups gear, or Rate this) on the left, the level (or the Large
+             Groups mode chip) on the right. On narrow cards both shrink to chips
              (css/styles.css "Card toolbar"). -->
         <div class="card-toolbar">
           <!-- The section's gated switches (18+ in Dating; Party mode, 18+ wording
@@ -109,8 +110,9 @@
           <button id="groups-settings-button" class="toggle-button icon-button" type="button" hidden>
             <svg class="save-icon gear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gear"></use></svg>
           </button>
-          <!-- Beta sections: opens the feedback form for the card on top in a new tab.
-               js/app.js fills in the link and shows a tick once you've tapped it. -->
+          <!-- Rate this (sections in CONFIG.feedback, Barkada Nights): opens the feedback
+               form for the card on top in a new tab. js/app.js fills in the link and
+               shows a tick once you've tapped it. -->
           <a id="rate-button" class="toggle-button rate-button" target="_blank" rel="noopener noreferrer" hidden>
             <span class="rate-button__tick" aria-hidden="true" hidden>✓</span><span class="rate-button__label">Rate this</span>
           </a>
@@ -161,8 +163,9 @@
       <p id="toast" class="toast" role="status" hidden></p>
     </section>
 
-    <!-- Confirmation dialog used by js/dialog.js (18+ check, Party mode rules, Reset).
-         The heading is only shown when a dialog has one (Party mode rules). -->
+    <!-- Confirmation dialog used by js/dialog.js (the switches, the Barkada Nights
+         gate, Reset and the Large Groups mode help). The heading is only shown
+         when a dialog has one (e.g. the Party mode rules). -->
     <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-dialog-message">
       <form method="dialog">
         <h2 id="confirm-dialog-heading" class="confirm-dialog__heading" hidden></h2>

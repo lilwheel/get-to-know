@@ -21,7 +21,7 @@ Plan names vs the app: "Share" is the **Save** button (the floppy disk, top righ
 
 **New code (small, in its own module):** `js/groups.js` holds the setup form (read and write the setup, enable Start, the online rule, help pop-ups) and the two timers. `app.js` only calls it, so the other sections' code paths stay as they are.
 
-**Section settings in CONFIG:** `CONFIG.sections.groups` gets `usesLevels: false` and `setupForm: true`. `CONFIG.groups` holds the five modes (name, one-line instruction, help text, online line, available online yes/no), the time table, the age bands, group sizes, the countdown (10 s) and pair timer (30 s each) lengths, and every label. Renaming the section or tweaking a time is a CONFIG edit.
+**Section settings in CONFIG:** `CONFIG.sections.groups` gets `usesLevels: false` and `setupForm: true`. `CONFIG.groups` holds the five modes (name, one-line instruction, help text, online line, available online yes/no), the time table, the age bands, group sizes, the countdown (10 s) and pair timer (30 s each) lengths, and every label. Renaming the section or tweaking a time is a CONFIG edit. Since then: four modes (see "Mode change" below).
 
 ## 2. Mode, age and online filtering in the shuffler
 

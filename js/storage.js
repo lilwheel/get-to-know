@@ -35,8 +35,9 @@ export function save(key, value, areaName = 'local') {
   }
 }
 
-// Delete saved values from localStorage (used by Reset). The 18+ and Party
-// mode choices in sessionStorage are left alone; they clear when the tab closes.
+// Delete saved values from localStorage (used by Reset). What's in
+// sessionStorage (the switches, the Barkada Nights gate, the Large Groups
+// setup) is left alone; it clears when the tab closes.
 export function clearSaved(keys) {
   try {
     keys.forEach((key) => localStorage.removeItem(key));

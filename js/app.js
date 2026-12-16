@@ -5,7 +5,8 @@
 // Back/Next, Save, the big view, and the section's gated switches: 18+ in
 // Dating; Party mode, 18+ wording and We go way back in Friends &
 // Teammates). Large Groups opens its setup form first (js/groups.js) and
-// has no levels. Remembers your place between visits.
+// has no levels; Barkada Nights (in the Beta area) asks its 18+ gate first
+// and has a Rate this link. Remembers your place between visits.
 // ==========================================================
 
 import { isBigViewOpen, openBigView, updateBigView } from './big-view.js';
@@ -58,7 +59,8 @@ const elements = {
   errorMessage: document.getElementById('error-message'),
 };
 
-// Shown if a section and level has no questions at all.
+// Shown if a section and level has no questions at all (with the section's
+// own emptyText, if it has one: Large Groups).
 const EMPTY_CARD = {
   id: 'empty',
   type: 'question',
@@ -79,7 +81,8 @@ const session = {
   factsById: new Map(),
   section: null,
   level: CONFIG.lowestLevel,
-  // Gated switches confirmed in this tab, by name ('adult', 'party').
+  // Gated switches confirmed in this tab, by name ('adult', 'party',
+  // 'adultWording', 'wayBack').
   // Each one only counts in its own section; see isToggleOnHere().
   toggles: { adult: false, party: false, adultWording: false, wayBack: false },
   // Large Groups: size, age, online and modes, from its setup form.
@@ -249,6 +252,7 @@ function canRateSection(section) {
   return Boolean(formUrl) && sections.includes(section);
 }
 
+// The card ids Rate this was tapped on, kept in localStorage for the tick.
 function ratedCardIds() {
   const ids = loadSaved(CONFIG.feedback.storageKey, []);
   return Array.isArray(ids) ? ids : [];
@@ -365,6 +369,7 @@ function showGroupsCard(question) {
   startCardTimer(timerElement, question ? question.mode : null);
 }
 
+// Large Groups: the chip above the card, e.g. "Pair Share · about 2 min".
 function updateModeChip(question) {
   const label = modeLabel(buildCardContent(question));
   elements.modeChip.textContent = label;
@@ -451,8 +456,9 @@ function canChangeToggle(toggleName) {
   return requiredToggle === undefined || isToggleOnHere(requiredToggle);
 }
 
-// True if a card may be shown right now: 18+ and Party cards need their switch on.
-// (18+ wording has no cards of its own; it only changes Party cards' wording.)
+// True if a card may be shown right now: 18+, Party and nostalgic cards need
+// their switch on. (18+ wording has no cards of its own; it only changes
+// Party cards' wording.)
 function isCardAllowedNow(question) {
   return Object.keys(CONFIG.toggles).every((toggleName) => {
     const { cardFlag } = CONFIG.toggles[toggleName];
@@ -499,7 +505,7 @@ function turnOffToggle(toggleName) {
 }
 
 // Store a switch's choice for this tab only (sessionStorage), and update
-// the page's theme in case this switch has a look of its own (Party mode).
+// the page's theme (every switch changes it: themeWhenOn or themeModifier).
 function setToggle(toggleName, isOn) {
   session.toggles[toggleName] = isOn;
   save(CONFIG.toggles[toggleName].storageKey, isOn, 'session');
@@ -533,7 +539,8 @@ function loadToggles() {
   }
 }
 
-// Show the open section's switches (none in Icebreaker), with labels and states.
+// Show the open section's switches (none in Icebreaker, Large Groups or
+// Barkada Nights), with labels and states.
 function updateToggleDisplay() {
   const toggleNames = currentToggleNames();
   elements.toggleSetting.hidden = toggleNames.length === 0;
@@ -640,7 +647,8 @@ function openSection(section, level, resumeCardId) {
 }
 
 // The saved card to put back on top, if it belongs to the open section
-// and is allowed right now (an 18+ or Party card needs its switch on).
+// and is allowed right now (an 18+, Party or nostalgic card needs its switch
+// on, and a Large Groups card must fit the setup).
 function findResumableQuestion(cardId) {
   const question = cardId ? session.shuffler.findById(cardId) : null;
   if (question === null || question.section !== session.section) {
@@ -665,8 +673,9 @@ function closeCardStack() {
 }
 
 // A section button was pressed: resume that section if it's where you
-// were last, otherwise start it at level 1. A section with a setup form
-// (Large Groups) shows the form first; closing it stays on the start screen.
+// were last, otherwise start it at level 1. A gated section (Barkada Nights)
+// asks once per tab first, and a section with a setup form (Large Groups)
+// shows the form first; Cancel, Home or Escape stays on the start screen.
 async function chooseSection(section) {
   if (!isGateConfirmed(section)) {
     applyTheme(section);

@@ -10,9 +10,9 @@ These replace the matching recommendations further down.
    - Changes the drinking and drops "harmless". "Take a sip" becomes "drink".
    - "harmless", "the harmless kind", "harmlessly" and "harmless only" are removed. Each sentence still has to read well and stay legal and low-risk.
    - In-card "…or passes" is removed too; the Pass button stays on every card.
-   - Affected cards: 54 sip cards and 19 "harmless" cards (69 in all).
+   - Affected cards: 54 sip cards and 19 "harmless" cards (69 in all, as 4 cards have both).
 2. **Wording approach is now a second field, `text_classic` (approach A), on those 69 cards.** Removing "harmless" means rewording sentences, not swapping one word, so placeholders would get clumsy. This adds about 8 KB.
-3. **Rules screen in Classic:** "Any drink can be water or a soft drink." Passing and looking after each other stay.
+3. **Rules screen in Classic:** "Any drink can be water or a soft drink." Passing and looking after each other stay. Since then: both rules screens say "non-alcoholic" ("Any drink can be non-alcoholic", "Any sip can be non-alcoholic"; `CONFIG.toggles` in `js/config.js`).
 4. **The Classic switch:**
    - It is an 18+ toggle framed like Dating's: label "Include 18+ wording" and a confirm screen ("Everyone playing confirms they are 18 or older").
    - It sits next to Party mode. It can only be changed while Party mode is on; otherwise it shows as unavailable (dashed, like disabled buttons).
@@ -57,7 +57,7 @@ There are no audio files: the click is made on the fly with Web Audio, and nothi
 
 **Today:**
 - 600 Party cards. Only **54** mention drinking (5 more say "cheers", meaning applaud).
-- Phrases: "takes a sip" ×35, "take a sip" ×14, plus "takes one sip, and the round ends" (5 cards) and "takes a sip or passes" (6).
+- Phrases: "takes a sip" ×35, "take a sip" ×14, plus "takes one sip, and the round ends" (5 cards). 5 of the "takes a sip" cards say "takes a sip or passes".
 - The other 546 Party cards contain no drinking at all, so Classic would not change them.
 
 **Original Classic phrasing:** it doesn't exist.
@@ -141,10 +141,10 @@ Measured on the live site in Friends & Teammates:
   - Left: the section's switches (18+ in Dating; Party mode, and Drink wording once Party mode is on, in Friends).
   - Right: the level group: a Shallower button, the three flowers, a Deeper button.
 - **The card**, which gains about 75 px of height (two rows become one).
-- **Bottom:** Back, Share and Next only.
+- **Bottom:** Back, Share and Next only. Since then: Save (the plan's Share) moved to the header's top right during Phase 5, as three bottom buttons felt crowded, so the bottom keeps only Back and Next.
 - **At 375 px:** the level group is 306 px and the Party switch 123 px, which together is wider than the 343 px available. So on narrow screens:
   - The level buttons become "−" / "+" chips beside the flowers, with screen-reader labels "Go shallower" / "Go deeper".
-  - The switches become short chips ("18+", "Party", "Classic").
+  - The switches become short chips ("18+", "Party", "Classic"). Since then: the Classic switch is "Include 18+ wording", whose chip says "18+", and We go way back's says "BFF".
 - All buttons become at least 44 px tall.
 
 ## 6. Proposed order of work

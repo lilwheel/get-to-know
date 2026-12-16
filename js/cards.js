@@ -21,7 +21,7 @@ const HIDDEN_DEPTH = CONFIG.maxCardsInPage;
 
 // Build a card stack inside containerElement.
 // getCardAt(position) returns what that card shows: {id, type, text, factText,
-// factCitation, factUrl, sourceName, sourceUrl, canPass, isParty, isAdult},
+// factCitation, factUrl, sourceName, sourceUrl, canPass, dareWho, isParty, isAdult},
 // plus on Large Groups cards {modeName, timeText, instruction, timerStart}.
 // onCardShown(position) runs whenever a new card settles on top.
 // forgetCardsAfter(position) runs just before the upcoming cards are rebuilt,
@@ -97,7 +97,8 @@ function createCardElement(stack, card) {
 }
 
 // Build the middle of the card. A dare gets a small "Dare" label above the
-// text and a "Whole table" line under it; a question is just its text.
+// text and its section's "who" line ("Whole table") under it, if it has one;
+// a question is just its text (plus the instruction on Large Groups cards).
 function createBodyElement(card) {
   const bodyElement = document.createElement('div');
   bodyElement.className = 'card__body';

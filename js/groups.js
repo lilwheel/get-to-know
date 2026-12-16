@@ -2,8 +2,9 @@
 // Large Groups
 // The setup form shown when the section opens (and from the gear button):
 // group size, audience age, online session and the modes to deal. Also
-// says which cards fit a setup, and how long a mode takes. Every word and
-// number comes from CONFIG.groups.
+// says which cards fit a setup and how long a mode takes, and runs the
+// Think & Pop and Pair Share timers. Every word and number comes from
+// CONFIG.groups.
 // ==========================================================
 
 import { CONFIG } from './config.js';
@@ -137,6 +138,7 @@ export function startCardTimer(timerElement, mode) {
   runningTimer = setInterval(show, 250);
 }
 
+// Stop the running timer, if any (a new card, or the stack closing).
 export function stopCardTimer() {
   clearInterval(runningTimer);
   runningTimer = null;
@@ -152,6 +154,7 @@ function renderTimer(timerElement, label, time, isDone) {
   }
 }
 
+// Change an element's text only if it's different, so nothing redraws needlessly.
 function setTextIfChanged(element, text) {
   if (element.textContent !== text) {
     element.textContent = text;
@@ -168,6 +171,7 @@ function formatSeconds(seconds, stepSeconds) {
 // Building the form (once, from CONFIG.groups)
 // ----------------------------------------------------------
 
+// Fill in the form's labels and choices the first time it opens.
 function buildFormOnce() {
   if (isFormBuilt) {
     return;
@@ -251,6 +255,7 @@ function showModeHelp(mode) {
 // Filling, reading and updating the form
 // ----------------------------------------------------------
 
+// Set every field of the form to a setup.
 function fillForm(setup) {
   setRadio('size', setup.size);
   setRadio('age', setup.age);
@@ -263,12 +268,14 @@ function fillForm(setup) {
   updateFormState();
 }
 
+// Tick the radio chip with this value in a group (size or age).
 function setRadio(name, value) {
   for (const input of formElement.querySelectorAll(`input[name="${name}"]`)) {
     input.checked = input.value === value;
   }
 }
 
+// The setup the form shows now.
 function readForm() {
   const checkedValue = (name) => formElement.querySelector(`input[name="${name}"]:checked`)?.value;
   return {
@@ -299,6 +306,7 @@ function updateFormState() {
   noteElement.textContent = picked.length > 0 ? '' : settings.labels.pickMode;
 }
 
+// The modes' tick boxes.
 function modeInputs() {
   return [...formElement.querySelectorAll('input[name="mode"]')];
 }

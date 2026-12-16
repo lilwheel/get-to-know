@@ -1,12 +1,21 @@
 """Validate the question bank, its sources and its facts.
 
 Checks data/sources.json, data/facts.json and data/questions.json and prints:
-  - question counts per section and level (adult questions counted separately)
-  - missing or invalid fields
-  - source_ids that are not in sources.json
+  - card counts per section and level (total, 18+, party, nostalgic and
+    dares), Large Groups cards per mode and age band, how many party cards
+    have Classic wording, and how many cards have a research fact
+  - missing or invalid fields, and ids that are badly formed, don't match
+    their section and level (or mode), or are used twice
+  - sources with missing fields or a non-https url (an "original" source
+    needs no url), and duplicate source ids or urls
+  - source_ids that are not in sources.json, and a framework that doesn't
+    match its source
+  - facts with missing fields, a text over MAX_FACT_CHARACTERS, a non-https
+    url, bad sections or adult_only, or a duplicate id
   - fact_ids that are not in facts.json, facts used outside their sections,
-    18+ facts on cards that aren't 18+, and facts no card uses. A fact is
-    optional: a card shows one only where it says something about that card
+    18+ facts on cards that aren't 18+, party cards whose fact mentions
+    drinking, and facts no card uses. A fact is optional: a card shows one
+    only where it says something about that card
   - facts repeated on more than MAX_CARDS_PER_FACT cards (listed by count)
   - nostalgic cards ("We go way back") outside Friends, or marked party or 18+
   - Barkada Nights cards ("barkada"): source "original-barkada", never 18+,
@@ -57,7 +66,7 @@ SECTION_ID_PREFIX = {"icebreaker": "ice", "dating": "date", "friends": "fri", "g
 SECTIONS = tuple(SECTION_ID_PREFIX)
 LEVELLED_SECTIONS = ("icebreaker", "dating", "friends", "barkada")
 
-# Barkada Nights (beta): original cards, behind the section's own 18+ gate.
+# Barkada Nights (Beta): original cards, behind the section's own 18+ gate.
 BARKADA_SECTION = "barkada"
 BARKADA_SOURCE = "original-barkada"
 # Words to look at again before a Barkada card ships: slurs and punch-down
@@ -81,7 +90,7 @@ GROUPS_MODES = tuple(GROUPS_MODE_ID_PART)
 GROUPS_AGES = ("12-15", "16-18", "adults")
 GROUPS_ID_PATTERN = re.compile(r"^grp-(" + "|".join(GROUPS_MODE_ID_PART.values()) + r")-(\d{4})$")
 # Child safety: words a classroom card for 12-year-olds should never contain
-# (romance, alcohol, private details, bodies, money and beliefs). Whole words.
+# (romance, alcohol, private details, bodies, money, beliefs and loss). Whole words.
 GROUPS_BANNED_WORDS = ("date", "dating", "crush", "kiss", "kissing", "boyfriend", "girlfriend",
                        "romantic", "romance", "sexy", "drink", "drinks", "drunk", "alcohol", "beer",
                        "wine", "party", "sip", "address", "phone number", "instagram", "snapchat",
@@ -97,8 +106,9 @@ PARTY_SECTIONS = ("friends",)
 NOSTALGIC_SECTIONS = ("friends",)
 
 # Every card has these. "fact_id" is optional (only where the finding says
-# something about that card) and "text_classic" only on some party cards.
-# Large Groups cards have "mode" and "ages" instead of "level".
+# something about that card), "text_classic" only on some party cards and
+# "trend_year" only on some Barkada Nights cards. Large Groups cards have
+# "mode" and "ages" instead of "level".
 QUESTION_FIELDS = ("id", "section", "level", "category", "adult", "type", "party",
                    "nostalgic", "text", "framework", "source_id")
 GROUPS_QUESTION_FIELDS = tuple(f for f in QUESTION_FIELDS if f != "level") + ("mode", "ages")
@@ -356,7 +366,7 @@ def check_question_id(question, label):
         return []
     match = QUESTION_ID_PATTERN.match(str(question.get("id", "")))
     if not match:
-        return [f"{label}: id must look like ice-1-0001, date-2-0042 or fri-3-0007"]
+        return [f"{label}: id must look like ice-1-0001, date-2-0042, fri-3-0007 or bkd-1-0001"]
     prefix, level_text, _ = match.groups()
     problems = []
     if SECTION_ID_PREFIX.get(question.get("section")) != prefix:
@@ -367,7 +377,8 @@ def check_question_id(question, label):
 
 
 def check_placement_rules(question, label):
-    """Check 18+ cards sit only in Dating levels 2-3, and party cards only in Friends."""
+    """Check 18+ cards sit only in Dating levels 2-3, party cards only in Friends,
+    and nostalgic cards only in Friends and never as party or 18+ cards."""
     problems = []
     if question.get("adult") is True:
         if question.get("section") not in ADULT_SECTIONS:
@@ -385,7 +396,8 @@ def check_placement_rules(question, label):
 
 
 def check_text_rules(question, label):
-    """Check the wording: open-ended questions, and dares that aren't questions."""
+    """Check the wording: open-ended questions and dares that aren't questions,
+    plus the Party, Large Groups and Barkada Nights rules for those cards."""
     problems = []
     text = question.get("text")
     if not is_filled_string(text):
@@ -565,7 +577,7 @@ def texts_of(questions, groups):
 
 def print_counts(questions):
     """Print a table of cards per section and level, split into the kinds that matter:
-    18+ cards (Dating), party cards (Friends), and dares."""
+    18+ cards (Dating), party and nostalgic cards (Friends), and dares."""
     totals, adult, party, dares, nostalgic = Counter(), Counter(), Counter(), Counter(), Counter()
     for question in questions:
         if isinstance(question, dict):

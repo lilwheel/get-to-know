@@ -42,6 +42,7 @@ export function updateBigView(card, cardElement) {
   }
 }
 
+// True while the big view is on screen.
 export function isBigViewOpen() {
   return dialogElement.open;
 }
@@ -50,6 +51,7 @@ export function isBigViewOpen() {
 // Filling in and sizing
 // ----------------------------------------------------------
 
+// Fill in the question, and the mode, instruction and timer where there are any.
 function showCard({ text, modeLine, instruction }, cardElement) {
   modeElement.textContent = modeLine || '';
   modeElement.hidden = !modeLine;
@@ -96,6 +98,7 @@ function mirrorTimer(cardTimer) {
   timerObserver.observe(cardTimer, { subtree: true, childList: true, characterData: true, attributes: true });
 }
 
+// Stop copying the card's timer.
 function stopObservingTimer() {
   if (timerObserver) {
     timerObserver.disconnect();
@@ -103,6 +106,7 @@ function stopObservingTimer() {
   }
 }
 
+// The big view closed: stop following the timer and the window size.
 function stopWatching() {
   stopObservingTimer();
   window.removeEventListener('resize', fitQuestion);

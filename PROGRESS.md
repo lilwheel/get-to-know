@@ -82,7 +82,7 @@ Decisions (2026-11-25):
 
 ## Phase 4
 
-Paused — not started (wording toggle moved to Phase 5). Card ratings are not being built.
+Paused — not started (wording toggle moved to Phase 5). Card ratings are not being built. Since then: Phase 8 added card feedback for Barkada Nights only (Rate this, a link to a Google Form).
 
 ## Phase 5: Remove sound, layout fix, drink wording, share as image
 
@@ -112,7 +112,7 @@ Plan: `Getting to Know — Phase 6 Build Plan` (owner's copy). Evaluation and wo
 - [x] P6-4 — The switch (2026-11-29, commit d3c8d47; 30 swipes: 15 nostalgic with Party mode off and on, at every level)
 - [x] P6-5 — Final check and deploy (2026-11-29, commit 0eee34b; live on GitHub Pages, release 2026-11-29.3; confirmed by the owner on a phone)
 
-## Phase 7: Big Groups warm-ups
+## Phase 7: Big Groups warm-ups (the section is called Large Groups)
 
 Plan: `Getting to Know — Phase 7 Build Plan` (owner's copy). Evaluation and working notes: `docs/PHASE7_EVALUATION.md`. One step at a time; wait for "continue" after each checkpoint.
 
@@ -139,8 +139,14 @@ Plan: `PHASE8_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE
 - [x] P8-2 — Barkada Nights section, schema and validator (2026-12-15, commit 37fb8d7; 10 sample cards)
 - [x] P8-3a — Card bank: Level 1 (Kanal) (2026-12-15, commit 407ef17; 50 cards, 30 questions and 20 dares)
 - [x] P8-3b — Card bank: Level 2 (Kanalers) (2026-12-15, commit 6773ee3; 50 cards, 30 questions and 20 dares)
-- [x] P8-3c — Card bank: Level 3 (Kanalest): 50 cards (30 questions, 20 dares), reviewed for punching down
-- [x] P8-4 — Rate this button: Barkada Nights toolbar link to the Google Form (card id prefilled), "✓ Rated" kept in localStorage
-- [x] P8-5 — Feedback script and prompt: scripts/ingest_feedback.py writes feedback/REPORT.md (git-ignored); docs/FEEDBACK_PROMPT.md; tested with a made-up CSV (low stars, mostly-drop, unknown and blank ids, pipes and line breaks in comments)
-- [x] P8-6 — Accessibility and layout check (2026-12-16): Beta area and Barkada Nights at all sizes; keyboard only (Beta button, modal 18+ gate with focus on Cancel, Rate this focus ring); under-cards inert; reduced motion; WCAG AA. Fixed: home screen now scrolls to the open Beta area on short phones
-- [x] P8-7 — Final check and deploy (2026-12-16): sample-barkada.json merged into data/questions.json and deleted (150 Barkada cards); README covers the Beta area, Barkada Nights and the feedback loop; every section re-tested at 375×667
+- [x] P8-3c — Card bank: Level 3 (Kanalest) (2026-12-15, commit 45dbf52; 50 cards, 30 questions and 20 dares, reviewed for punching down)
+  - Voice rewrite of all three levels in the barkada voice (2026-12-16, commits a60c2a3 and df23186)
+- [x] P8-4 — Rate this button (2026-12-16, commit fada8d3): Barkada Nights toolbar link to the Google Form (card id prefilled), "✓ Rated" kept in localStorage
+- [x] P8-5 — Feedback script and prompt (2026-12-16, commit a76ce25): scripts/ingest_feedback.py writes feedback/REPORT.md (git-ignored); docs/FEEDBACK_PROMPT.md; tested with a made-up CSV (low stars, mostly-drop, unknown and blank ids, pipes and line breaks in comments)
+- [x] P8-6 — Accessibility and layout check (2026-12-16, fix in commit 3b592f1): Beta area and Barkada Nights at all sizes; keyboard only (Beta button, modal 18+ gate with focus on Cancel, Rate this focus ring); under-cards inert; reduced motion; WCAG AA. Fixed: home screen now scrolls to the open Beta area on short phones
+- [x] P8-7 — Final check and deploy (2026-12-16, commit 3dc4cb4; release 2026-12-16.3): data/sample-barkada.json merged into data/questions.json and deleted (150 Barkada cards); README covers the Beta area, Barkada Nights and the feedback loop; every section re-tested at 375×667
+
+## Maintenance (2026-12-16)
+
+- [x] New card batch: 527 cards. Icebreaker +32 per level, Dating +32 / +35 / +35 (10 of each deeper level 18+), Friends & Teammates +35 per level (15 Party, 4 nostalgic, about 13 dares each), Large Groups +32 per mode, Barkada Nights +32 per level (19 questions, 13 dares). Bank: 4,467 cards.
+- [x] Consistency pass across README, PROGRESS, docs and code comments (historical evaluations kept, with "Since then" notes). Feedback report: flags now need 3 of the answers they're based on; a stray "10" no longer reads as 1 star. Release tag 2026-12-16.4.
