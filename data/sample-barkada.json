@@ -8,7 +8,7 @@
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "text": "Sino sa family GC ang Marites-in-chief, at ano ang pinaka-OA niyang \"Share ko lang po\" na fake news?",
+    "text": "Sino sa family GC niyo ang pinaka-madalas mag-share ng fake news?",
     "framework": "Original",
     "source_id": "original-barkada"
   },
@@ -21,7 +21,7 @@
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "text": "Anong chismis sa family GC ang pinaka-walang kwenta pero pinag-usapan ng tatlong araw?",
+    "text": "Ano yung pinaka-walang kwentang pinag-awayan sa family GC niyo?",
     "framework": "Original",
     "source_id": "original-barkada"
   },
@@ -29,12 +29,12 @@
     "id": "bkd-1-0003",
     "section": "barkada",
     "level": 1,
-    "category": "Family group chat",
+    "category": "Reunion survival",
     "adult": false,
     "type": "dare",
     "party": false,
     "nostalgic": false,
-    "text": "I-roast ang family GC niyo in 20 seconds. Bawal ang pangalan, puro \"'yung isang tita\" lang.",
+    "text": "Gayahin mo yung tita mong nagtatanong kung bakit wala ka pang jowa.",
     "framework": "Original",
     "source_id": "original-barkada"
   },
@@ -47,7 +47,7 @@
     "type": "dare",
     "party": false,
     "nostalgic": false,
-    "text": "Tita impression, guilt-trip edition: batiin ang barkada na parang tita na nagtatampo. \"Ay, hindi ka na nagpaparamdam, ha.\"",
+    "text": "Ikwento mo yung pinaka-awkward na tanong sa'yo sa huling reunion.",
     "framework": "Original",
     "source_id": "original-barkada"
   },
