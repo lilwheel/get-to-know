@@ -1,2 +1,5 @@
 REVIEW-PAGE.html
 __pycache__/
+
+# Local-only notes; never commit
+docs/VOICE_GUIDE.md
