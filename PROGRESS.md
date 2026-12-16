@@ -150,3 +150,4 @@ Plan: `PHASE8_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE
 
 - [x] New card batch: 527 cards. Icebreaker +32 per level, Dating +32 / +35 / +35 (10 of each deeper level 18+), Friends & Teammates +35 per level (15 Party, 4 nostalgic, about 13 dares each), Large Groups +32 per mode, Barkada Nights +32 per level (19 questions, 13 dares). Bank: 4,467 cards.
 - [x] Consistency pass across README, PROGRESS, docs and code comments (historical evaluations kept, with "Since then" notes). Feedback report: flags now need 3 of the answers they're based on; a stray "10" no longer reads as 1 star. Release tag 2026-12-16.4.
+- [x] Bug fixes: when one Large Groups setup runs out and reshuffles, only its own cards become unseen again (other modes and ages keep their seen cards); check_contrast.py now fails on a missing or misspelt theme block instead of passing on neutral colours. Release tag 2026-12-16.5.

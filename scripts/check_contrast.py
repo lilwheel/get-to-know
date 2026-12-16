@@ -58,14 +58,13 @@ NEUTRAL_ONLY_PAIRS = [
 # Reading colours from the stylesheet
 # ----------------------------------------------------------
 
-def read_variable_block(css_text, selector, required=True):
+def read_variable_block(css_text, selector):
     """Return {variable name: value} from the first rule with this exact selector,
     written at the start of a line (so "body[data-theme=...]" rules elsewhere,
     like the Large Groups projector sizes, are never mistaken for the theme).
-    A section theme that isn't written yet (required=False) counts as no overrides."""
+    Every theme in THEMES must have its block: a missing or misspelt one stops
+    the check, rather than quietly passing on the neutral colours."""
     match = re.search(r"(?m)^" + re.escape(selector) + r"\s*\{(.*?)\}", css_text, re.DOTALL)
-    if match is None and not required:
-        return {}
     if match is None:
         sys.exit(f"Couldn't find the rule '{selector}' in css/styles.css.")
     return dict(re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", match.group(1)))
@@ -76,7 +75,7 @@ def build_theme_variables(css_text):
     root_variables = read_variable_block(css_text, ":root")
     themes = {"neutral": root_variables}
     for theme in THEMES[1:]:
-        overrides = read_variable_block(css_text, f'[data-theme="{theme}"]', required=False)
+        overrides = read_variable_block(css_text, f'[data-theme="{theme}"]')
         themes[theme] = {**root_variables, **overrides}
     return themes
 

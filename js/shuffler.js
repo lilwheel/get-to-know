@@ -161,7 +161,7 @@ function dealFromMainPool(state, section, level, options) {
   }
   let index = lastMatchingIndex(state.pools.get(key), matches);
   if (index === -1) {
-    reshufflePool(state, key);
+    reshufflePool(state, key, matches);
     index = lastMatchingIndex(state.pools.get(key), matches);
   }
   if (index === -1) {
@@ -314,18 +314,22 @@ function unrecordPlannedDeal(state, question) {
 // Reshuffling
 // ----------------------------------------------------------
 
-// Refill an emptied pool: everything in it becomes unseen again, except
-// cards already dealt into the stack. The last card shown goes to the
-// bottom so it doesn't come straight back.
-function reshufflePool(state, key) {
-  const allQuestions = state.questionsByPool.get(key);
-  allQuestions.forEach((question) => state.seenIds.delete(question.id));
-  let refill = allQuestions.filter((question) => !state.dealtButNotShownIds.has(question.id));
+// Refill a pool that has no matching cards left: every card that passes
+// `matches` becomes unseen again, except cards already dealt into the stack.
+// Cards that don't match (Large Groups cards for other modes or ages) keep
+// their place: unseen ones stay in the pool, seen ones stay seen. The last
+// card shown goes to the bottom so it doesn't come straight back.
+function reshufflePool(state, key, matches = () => true) {
+  const matching = state.questionsByPool.get(key).filter(matches);
+  matching.forEach((question) => state.seenIds.delete(question.id));
+  let recycled = matching.filter((question) => !state.dealtButNotShownIds.has(question.id));
   // Tiny pools can have every card already dealt; then allow repeats.
-  if (refill.length === 0) {
-    refill = allQuestions;
+  if (recycled.length === 0) {
+    recycled = matching;
   }
-  refill = shuffle(refill);
+  // Nothing matching is left in the pool (that's why it's reshuffling), so
+  // what's there is unseen non-matching cards; keep them alongside.
+  let refill = shuffle([...state.pools.get(key), ...recycled]);
   moveLastShownToBottom(refill, state.lastShownIdByPool.get(key));
   state.pools.set(key, refill);
   debugLog('Pool reshuffled', { pool: key, cards: refill.length });
