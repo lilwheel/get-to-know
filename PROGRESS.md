@@ -140,7 +140,7 @@ Plan: `PHASE8_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE
 - [x] P8-3a — Card bank: Level 1 (Kanal) (2026-12-15, commit 407ef17; 50 cards, 30 questions and 20 dares)
 - [x] P8-3b — Card bank: Level 2 (Kanalers) (2026-12-15, commit 6773ee3; 50 cards, 30 questions and 20 dares)
 - [x] P8-3c — Card bank: Level 3 (Kanalest): 50 cards (30 questions, 20 dares), reviewed for punching down
-- [ ] P8-4 — Rate this button
+- [x] P8-4 — Rate this button: Barkada Nights toolbar link to the Google Form (card id prefilled), "✓ Rated" kept in localStorage
 - [ ] P8-5 — Feedback script and prompt
 - [ ] P8-6 — Accessibility and layout check
 - [ ] P8-7 — Final check and deploy

@@ -203,6 +203,20 @@ export const CONFIG = {
   // Each id is a section in `sections`; promoting one to the homepage means
   // moving its id from here into startScreenRows.
   betaSections: ['barkada'],
+  // Beta card feedback: "Rate this" opens a Google Form in a new tab with the
+  // card id filled in. Nothing is sent from the app itself; the only thing kept
+  // is the list of card ids you have tapped "Rate this" on (for the tick).
+  // Leave formUrl empty to hide the button.
+  feedback: {
+    formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScNUXy4ZL4jMYvNw1PrG4KQPPyp-_D4UfekTnCWi1VeeT4foA/viewform?usp=pp_url&entry.720184681=CARD_ID_HERE',
+    cardIdPlaceholder: 'CARD_ID_HERE',
+    sections: ['barkada'],
+    label: 'Rate this',
+    ratedLabel: 'Rated',
+    hint: 'opens a Google Form in a new tab',
+    storageKey: 'getting-to-know.rated-ids',
+  },
+
   betaLabels: {
     button: 'Beta',
     intro: "Try new sections before they're finished. Tell us what you think.",

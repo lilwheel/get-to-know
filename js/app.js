@@ -39,6 +39,7 @@ const elements = {
   cardToolbar: document.querySelector('.card-toolbar'),
   toggleSetting: document.getElementById('toggle-setting'),
   groupsSettingsButton: document.getElementById('groups-settings-button'),
+  rateButton: document.getElementById('rate-button'),
   levelControls: document.querySelector('.level-controls'),
   modeChip: document.getElementById('groups-mode-chip'),
   switchTemplate: document.getElementById('switch-template'),
@@ -241,6 +242,50 @@ function forgetCardsAfter(position) {
   });
 }
 
+// Beta feedback: the Rate this link is shown only in the listed sections,
+// and only once a form link is set in CONFIG.feedback.
+function canRateSection(section) {
+  const { formUrl, sections } = CONFIG.feedback;
+  return Boolean(formUrl) && sections.includes(section);
+}
+
+function ratedCardIds() {
+  const ids = loadSaved(CONFIG.feedback.storageKey, []);
+  return Array.isArray(ids) ? ids : [];
+}
+
+// Point Rate this at the card on top and show whether it's been rated.
+function updateRateButton(question) {
+  const button = elements.rateButton;
+  if (!canRateSection(session.section) || question === null) {
+    button.hidden = true;
+    button.removeAttribute('href');
+    return;
+  }
+  const { formUrl, cardIdPlaceholder, label, ratedLabel, hint } = CONFIG.feedback;
+  const isRated = ratedCardIds().includes(question.id);
+  button.hidden = false;
+  button.href = formUrl.replace(cardIdPlaceholder, encodeURIComponent(question.id));
+  button.dataset.cardId = question.id;
+  button.classList.toggle('is-rated', isRated);
+  button.querySelector('.rate-button__tick').hidden = !isRated;
+  button.querySelector('.rate-button__label').textContent = isRated ? ratedLabel : label;
+  button.setAttribute('aria-label', `${isRated ? `${ratedLabel}. ${label} again` : label} (${hint})`);
+}
+
+// Tapping the link remembers the card, so it shows a tick next time.
+function markCardRated() {
+  const cardId = elements.rateButton.dataset.cardId;
+  if (!cardId) {
+    return;
+  }
+  const ids = ratedCardIds();
+  if (!ids.includes(cardId)) {
+    save(CONFIG.feedback.storageKey, [...ids, cardId]);
+  }
+  updateRateButton(session.history[session.currentPosition] ?? null);
+}
+
 // A card settled on top: record it, save progress, give feedback, log it.
 function handleCardShown(position) {
   session.currentPosition = position;
@@ -262,6 +307,7 @@ function handleCardShown(position) {
   if (CONFIG.sections[session.section].setupForm) {
     showGroupsCard(question);
   }
+  updateRateButton(question);
   if (isBigViewOpen()) {
     updateBigView(bigViewCard(question), topCardElement());
   }
@@ -577,6 +623,7 @@ function openSection(section, level, resumeCardId) {
   applyTheme(currentThemeName());
   // Large Groups: the gear reopens the setup form; no level controls
   elements.groupsSettingsButton.hidden = !CONFIG.sections[section].setupForm;
+  elements.rateButton.hidden = !canRateSection(section);
   elements.modeChip.hidden = !CONFIG.sections[section].setupForm;
   elements.levelControls.hidden = !usesLevels;
   if (usesLevels) {
@@ -770,6 +817,7 @@ function connectControls() {
   elements.nextButton.addEventListener('click', () => session.cardStack.showNext('left'));
   elements.saveButton.addEventListener('click', saveCurrentCard);
   elements.bigViewButton.addEventListener('click', showBigView);
+  elements.rateButton.addEventListener('click', markCardRated);
   elements.bigViewButton.setAttribute('aria-label', CONFIG.bigView.open);
   elements.bigViewButton.title = CONFIG.bigView.open;
   // A click anywhere in the big view closes it (Close and Escape do too)

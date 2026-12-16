@@ -858,6 +858,21 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   gap: var(--space-small);
 }
 
+/* Beta sections: Rate this, a link styled as a button, on the toolbar's left */
+.rate-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xsmall);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.rate-button[hidden],
+.rate-button__tick[hidden] {
+  display: none;
+}
+
 /* Neither group shrinks or wraps, so js/app.js can tell when they don't fit */
 .toggle-group,
 .level-controls {
