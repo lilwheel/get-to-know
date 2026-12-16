@@ -15,9 +15,7 @@ export function sectionHasToggle(section, toggleName) {
 export const CONFIG = {
   // Data files, loaded once at startup. Every card file in the list is merged
   // into one bank, so cards could be split across files later if needed.
-  // data/sample-barkada.json holds 10 Barkada Nights sample cards until the
-  // real bank is written (Phase 8, P8-3); then it's deleted.
-  questionFileUrls: ['data/questions.json', 'data/sample-barkada.json'],
+  questionFileUrls: ['data/questions.json'],
   sourcesUrl: 'data/sources.json',
   // The research findings shown in each card's footnote ("Did you know?").
   factsUrl: 'data/facts.json',

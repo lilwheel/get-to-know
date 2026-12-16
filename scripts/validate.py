@@ -47,8 +47,6 @@ from pathlib import Path
 # ----------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS_PATH = PROJECT_ROOT / "data" / "questions.json"
-# Barkada Nights sample cards, loaded by the app until the real bank replaces them.
-SAMPLE_BARKADA_PATH = PROJECT_ROOT / "data" / "sample-barkada.json"
 SOURCES_PATH = PROJECT_ROOT / "data" / "sources.json"
 FACTS_PATH = PROJECT_ROOT / "data" / "facts.json"
 
@@ -608,7 +606,7 @@ def main():
     if len(sys.argv) > 1:
         questions_paths = [Path(arg).resolve() for arg in sys.argv[1:]]
     else:
-        questions_paths = [QUESTIONS_PATH] + ([SAMPLE_BARKADA_PATH] if SAMPLE_BARKADA_PATH.exists() else [])
+        questions_paths = [QUESTIONS_PATH]
     sources = load_json_list(SOURCES_PATH)
     facts = load_json_list(FACTS_PATH)
     questions = [question for path in questions_paths for question in load_json_list(path)]

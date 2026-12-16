@@ -33,9 +33,8 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 FEEDBACK_DIR = PROJECT_ROOT / "feedback"
 REPORT_PATH = FEEDBACK_DIR / "REPORT.md"
-# Every card file the app loads; missing files are skipped.
-BANK_PATHS = [PROJECT_ROOT / "data" / "questions.json",
-              PROJECT_ROOT / "data" / "sample-barkada.json"]
+# Every card file the app loads (CONFIG.questionFileUrls); missing files are skipped.
+BANK_PATHS = [PROJECT_ROOT / "data" / "questions.json"]
 SECTION = "barkada"
 LEVEL_NAMES = {1: "Kanal", 2: "Kanalers", 3: "Kanalest"}
 

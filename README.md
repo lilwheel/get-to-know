@@ -7,7 +7,7 @@ Swipeable question cards for getting to know each other. There are four sections
 - **Icebreaker:** first dates and people who have just met.
 - **Large Groups:** warm-ups for a whole room (classes, lectures, youth groups, training), ages 12 and up. A setup form (with a Home button) picks the group size, audience age, online or in the room, and the modes (Think & Pop, Pair Share, Speed Sharing, This or That) from a dropdown that lists what is ticked and opens by itself when nothing is. Each card shows its mode and time above it (e.g. "Think & Pop · about 2 min", by group size), a one-line instruction under the question, and on Think & Pop and Pair Share a timer that starts by itself and never blocks anything (10 seconds of thinking time; 30 seconds each with a "Swap!"). On a projector or big screen (900 px and wider) the card widens and the text grows with the screen's height so the back of the room can read it (a 40 px question at 1280 × 720). Always clean: no switches. 300 cards, 75 per mode.
 - **Friends & Teammates:** a group around a table. Questions plus dares (quick activities for the whole table), with a Pass button on every card, an optional Party mode, and "We go way back" for old friends (half the cards become shared memories and catch-ups).
-- **Barkada Nights (Beta):** Filipino barkada humour in Taglish (kanal jokes, swardspeak, Gen Z slang, podcast formats like Hot seat and Spill the tea), adults only behind a once-per-session gate. Plays like Friends & Teammates without switches; levels are Kanal, Kanalers and Kanalest. Original cards, so no footnote. In progress (Phase 8): 10 sample cards in `data/sample-barkada.json`.
+- **Barkada Nights (Beta):** Filipino barkada humour in Taglish (kanal jokes, swardspeak, Gen Z slang, podcast formats like Hot seat and Spill the tea), adults only behind a once-per-session gate. Plays like Friends & Teammates without switches; levels are Kanal, Kanalers and Kanalest. Original cards, so no footnote. 150 cards (50 per level, 30 questions and 20 dares each). A **Rate this** link on each card opens a Google Form with the card id filled in; see [Barkada Nights feedback](#barkada-nights-feedback).
 - **Dating:** couples a few months in. Includes optional 18+ questions.
 
 The app is a static site: plain HTML, CSS and JavaScript. It has no backend, no build step, no accounts and no tracking.
@@ -58,7 +58,7 @@ Nothing needs installing apart from Python 3, which is used only for the local s
 
 | Screen | What's on it |
 | --- | --- |
-| Start screen | Title, the section buttons in rows from `CONFIG.startScreenRows` (Icebreaker and Large Groups share the top row), then one quiet row with "Reset seen cards · Beta ▾". Beta opens the Beta area below: a short intro and a smaller button with a "Beta" sticker for each section in `CONFIG.betaSections`. It's closed on every visit, so the closed homepage never scrolls; opening it scrolls it into view (instantly with reduced motion). |
+| Start screen | Title, the section buttons in rows from `CONFIG.startScreenRows` (Icebreaker and Large Groups share the top row), then one quiet row with "Reset seen cards · Beta ▾". Beta opens the Beta area below: a short intro and a smaller button with a "Beta" sticker for each section in `CONFIG.betaSections`. It's closed on every visit, so the closed homepage never scrolls; opening it scrolls it into view (instantly with reduced motion). The page itself is locked against scrolling (so it doesn't bounce while a card is dragged), so on the start screen the `.app` box is the scroller, letting short phones reach the open Beta area. |
 | Card screen | A header with Home on the left, the section name in the middle, and the magnifier (big view) and Save (the floppy disk) on the right; a toolbar just above the card with the section's gated switches on the left (18+ in Dating; Party mode, 18+ wording and We go way back in Friends & Teammates) and Go Shallower / three level flowers / Go Deeper on the right; the card stack; and Back / Next at the bottom. |
 
 Only one screen shows at a time. A third element, the error message, replaces both if the data can't load.
@@ -274,7 +274,7 @@ In developer tools, go to **Application** (Chrome) or **Storage** (Firefox), the
 | Dating | 350 | 420 (120 are 18+) | 420 (120 are 18+) |
 | Friends & Teammates | 400 (200 Party) | 400 (200 Party) | 400 (200 Party) |
 
-That's 3,340 cards in total. Each Friends level has 120 questions and 80 dares in normal play and the same split in Party mode. Dating's 18+ questions are 40% of each level's 300 regular questions. With 18+ and Party mode off, every pool still has at least 200 cards.
+Barkada Nights (Beta) has 50 cards per level (Kanal, Kanalers, Kanalest), each 30 questions and 20 dares; Large Groups' counts are in `validate.py`'s output. That's 3,340 cards in the three original sections. Each Friends level has 120 questions and 80 dares in normal play and the same split in Party mode. Dating's 18+ questions are 40% of each level's 300 regular questions. With 18+ and Party mode off, every pool still has at least 200 cards.
 
 | Level | Icebreaker | Dating | Friends & Teammates | Party mode |
 | --- | --- | --- | --- | --- |
@@ -509,7 +509,7 @@ python3 scripts/check_contrast.py
 
 ## 7. Saved data
 
-Everything stays in the browser on the device. Nothing is sent anywhere.
+Everything stays in the browser on the device. The app sends nothing; Rate this is a plain link to a Google Form, and only what someone types into that form reaches the owner's Sheet.
 
 | Key | Where | What it holds | Cleared by |
 | --- | --- | --- | --- |
@@ -519,6 +519,7 @@ Everything stays in the browser on the device. Nothing is sent anywhere.
 | `getting-to-know.party-mode` | sessionStorage | `true` if Party mode is on | Closing the tab |
 | `getting-to-know.adult-wording` | sessionStorage | `true` if 18+ wording is on (only while Party mode is on) | Closing the tab, or turning Party mode off |
 | `getting-to-know.way-back` | sessionStorage | `true` if We go way back is on | Closing the tab |
+| `getting-to-know.rated-ids` | localStorage | Barkada Nights card ids you've tapped Rate this on (for the ✓ Rated tick). The answers themselves go to Google Forms, not the app. | Clearing site data |
 | `getting-to-know.groups-setup` | sessionStorage | The Large Groups setup: `size`, `age`, `online` and the ticked `modes` | Closing the tab |
 
 The keys keep the original "getting-to-know" prefix. Renaming them would make returning visitors lose their place.
@@ -535,6 +536,7 @@ If saved data is unreadable (edited by hand, or from an old version), `loadPlace
 | --- | --- | --- |
 | `questionFileUrls`, `sourcesUrl` | `data/…json` | Where the data files are. Every card file in the list is merged into one bank. |
 | `sections` | Icebreaker, Dating, Friends & Teammates | One entry per section, in start-screen order: `name`, `hint` (the line under the name), `hasPassButton` and `toggles` (its switches, left to right). Adding a section starts here. |
+| `feedback` | the form's prefill link, `['barkada']` | Rate this: `formUrl` (the Google Form prefill link, with `cardIdPlaceholder` where the card id goes; empty hides the button), the `sections` that show it, its labels and the localStorage key for the tick. |
 | `longCardTextCharacters` | 110 | Card text longer than this is set a little smaller (`.card__question--long`) so it fits with the footnote. |
 | `cardLabels` | Dare, Whole table, Pass, Party, 18+ | Words shown on cards. |
 | `levelNames` | Light, Personal, Deep | Level names shown under the dots. |
@@ -584,6 +586,16 @@ If saved data is unreadable (edited by hand, or from an old version), `loadPlace
 3. Give it a theme: a `[data-theme="family"]` block of colour roles in `css/styles.css`, a background layer `<div class="theme-backdrop" data-theme="family">` in `index.html`, and a matching line in the `body[data-theme=…] .theme-backdrop[…]` list in the CSS. Add `"family"` to `THEMES` in `scripts/check_contrast.py` and run it.
 4. Add its cards and run `validate.py`.
 
+<a id="barkada-nights-feedback"></a>
+**Act on Barkada Nights feedback**
+
+Ratings land in the Google Sheet behind the form (Card ID, stars 1–5, Keep it / Tweak it / Drop it, comment).
+1. In the Sheet, File → Download → Comma-separated values (.csv). Save it in `feedback/` in the repo.
+2. Run `python3 scripts/ingest_feedback.py`. It reads the newest CSV there and writes `feedback/REPORT.md`: responses, average stars per level, flags (under 3 stars or mostly "Drop it" once a card has 3+ ratings, ids not in the bank, cards with no ratings yet) and a worst-first table with the comments.
+3. Paste `docs/FEEDBACK_PROMPT.md` into a new Claude Code session to get a table of proposed keeps, rewrites and removals; approve rows before anything changes.
+
+**Privacy:** the repo and site are public. `feedback/` is git-ignored: never commit it, and never copy comments outside it. Check `git status` shows nothing from `feedback/` before every commit.
+
 **Change the title or subtitle**
 Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also change `<title>` (the browser tab).
 
@@ -594,7 +606,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-12-16.2`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-12-16.3`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 

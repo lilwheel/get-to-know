@@ -142,5 +142,5 @@ Plan: `PHASE8_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE
 - [x] P8-3c — Card bank: Level 3 (Kanalest): 50 cards (30 questions, 20 dares), reviewed for punching down
 - [x] P8-4 — Rate this button: Barkada Nights toolbar link to the Google Form (card id prefilled), "✓ Rated" kept in localStorage
 - [x] P8-5 — Feedback script and prompt: scripts/ingest_feedback.py writes feedback/REPORT.md (git-ignored); docs/FEEDBACK_PROMPT.md; tested with a made-up CSV (low stars, mostly-drop, unknown and blank ids, pipes and line breaks in comments)
-- [ ] P8-6 — Accessibility and layout check
-- [ ] P8-7 — Final check and deploy
+- [x] P8-6 — Accessibility and layout check (2026-12-16): Beta area and Barkada Nights at all sizes; keyboard only (Beta button, modal 18+ gate with focus on Cancel, Rate this focus ring); under-cards inert; reduced motion; WCAG AA. Fixed: home screen now scrolls to the open Beta area on short phones
+- [x] P8-7 — Final check and deploy (2026-12-16): sample-barkada.json merged into data/questions.json and deleted (150 Barkada cards); README covers the Beta area, Barkada Nights and the feedback loop; every section re-tested at 375×667
