@@ -556,6 +556,19 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   justify-content: safe center;
   gap: var(--space-large);
   text-align: center;
+  /* Grows past the window when the Beta area is open, instead of spilling out */
+  height: auto;
+  min-height: 100%;
+}
+
+/* The page itself never scrolls (it would bounce while a card is dragged), so
+   on the start screen the app box scrolls instead. Without this a short phone
+   can't reach the Beta area once it's open. */
+.app:has(> .start-screen:not([hidden])) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Opening Beta scrolls it fully into view, shadow and margin included */
+  scroll-padding-block: var(--space-medium);
 }
 
 /* Keeps the title and subtitle to a readable line length on wide screens */
