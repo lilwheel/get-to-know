@@ -115,3 +115,13 @@ Every card except Barkada Nights (4,221) was compared with the text of the sourc
 | `fri-3-0226` | What's the most ambitious thing on your bucket list? | Which dream of yours feels almost too big to say out loud? |
 | `fri-3-0374` | What's the most spontaneous thing you've ever done with friends? | When did you and your friends last drop everything and just go? |
 | `grp-pair-0005` | What's the best advice anyone has ever given you? | Which piece of advice do you still use today, and who gave it to you? |
+
+## P9-5: accessibility and layout
+
+- **Layout:** Rate in all 12 section and mode states, the open More area and both pages, at 375 × 667, 820 × 1180, 1280 × 720 and 1024 × 600. No overflow, no overlaps, every link and button on them at least 44 px tall.
+- **Keyboard:** home, More, both pages and Back, the Barkada Nights prompt, and Rate all work with Tab, Shift+Tab and Enter. Every control shows a focus ring. A page's title takes the focus when it opens, and going back returns to the link you used.
+- **Screen readers:** checked by the names and headings the browser exposes, not with a real screen reader. Rate says "Rate this card (opens a Google Form in a new tab)".
+- **Reduced motion:** every animation drops to 1 ms and More opens without smooth scrolling.
+- **Contrast:** text on the new pages is at least 9.7:1, and all twelve themes pass AA.
+- **Known limit, from before Phase 9:** at 320 × 568 (a first-generation iPhone SE) the longest Friends cards don't fit. That size isn't one of the four.
+- **Not tested:** a real phone, a real screen reader, and scrolling the pages with Page Down or the arrow keys (the test browser doesn't scroll by key).
