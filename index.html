@@ -11,33 +11,34 @@
   <!-- Release version: the "?v=" tag on the stylesheet and every script.
        GitHub Pages lets browsers keep files for up to 10 minutes; a new tag
        makes them fetch fresh copies straight away. When you release changes,
-       replace every "v=2026-12-16.5" on this page with a new value (the date). -->
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-16.5">
+       replace every "v=2026-12-25.1" on this page with a new value (the date). -->
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-25.1">
   <!-- The import map gives each JavaScript module the same version tag, so the
        modules' own imports (e.g. "./config.js") also load fresh copies.
        Every file in js/ must be listed here. -->
   <script type="importmap">
     {
       "imports": {
-        "./js/big-view.js": "./js/big-view.js?v=2026-12-16.5",
-        "./js/app.js": "./js/app.js?v=2026-12-16.5",
-        "./js/card-image.js": "./js/card-image.js?v=2026-12-16.5",
-        "./js/cards.js": "./js/cards.js?v=2026-12-16.5",
-        "./js/config.js": "./js/config.js?v=2026-12-16.5",
-        "./js/debug.js": "./js/debug.js?v=2026-12-16.5",
-        "./js/dialog.js": "./js/dialog.js?v=2026-12-16.5",
-        "./js/feedback.js": "./js/feedback.js?v=2026-12-16.5",
-        "./js/groups.js": "./js/groups.js?v=2026-12-16.5",
-        "./js/save.js": "./js/save.js?v=2026-12-16.5",
-        "./js/shuffler.js": "./js/shuffler.js?v=2026-12-16.5",
-        "./js/storage.js": "./js/storage.js?v=2026-12-16.5",
-        "./js/swipe.js": "./js/swipe.js?v=2026-12-16.5",
-        "./js/theme.js": "./js/theme.js?v=2026-12-16.5",
-        "./js/timing.js": "./js/timing.js?v=2026-12-16.5"
+        "./js/big-view.js": "./js/big-view.js?v=2026-12-25.1",
+        "./js/app.js": "./js/app.js?v=2026-12-25.1",
+        "./js/card-image.js": "./js/card-image.js?v=2026-12-25.1",
+        "./js/cards.js": "./js/cards.js?v=2026-12-25.1",
+        "./js/config.js": "./js/config.js?v=2026-12-25.1",
+        "./js/debug.js": "./js/debug.js?v=2026-12-25.1",
+        "./js/dialog.js": "./js/dialog.js?v=2026-12-25.1",
+        "./js/feedback.js": "./js/feedback.js?v=2026-12-25.1",
+        "./js/groups.js": "./js/groups.js?v=2026-12-25.1",
+        "./js/pages.js": "./js/pages.js?v=2026-12-25.1",
+        "./js/save.js": "./js/save.js?v=2026-12-25.1",
+        "./js/shuffler.js": "./js/shuffler.js?v=2026-12-25.1",
+        "./js/storage.js": "./js/storage.js?v=2026-12-25.1",
+        "./js/swipe.js": "./js/swipe.js?v=2026-12-25.1",
+        "./js/theme.js": "./js/theme.js?v=2026-12-25.1",
+        "./js/timing.js": "./js/timing.js?v=2026-12-25.1"
       }
     }
   </script>
-  <script type="module" src="js/app.js?v=2026-12-16.5"></script>
+  <script type="module" src="js/app.js?v=2026-12-25.1"></script>
 </head>
 <body data-theme="neutral">
   <!-- One background layer per theme; css/styles.css fades between them -->
@@ -63,19 +64,29 @@
       </div>
       <!-- js/app.js adds one button per section, row by row from CONFIG.startScreenRows -->
       <div id="section-choices" class="section-choices"></div>
-      <!-- Reset and Beta share one quiet row, so the homepage keeps its height -->
+      <!-- Reset and More share one quiet row, so the homepage keeps its height -->
       <div class="start-links">
         <button id="reset-button" class="text-button" type="button">Reset seen cards</button>
         <span class="start-links__dot" aria-hidden="true">·</span>
-        <button id="beta-button" class="text-button beta-button" type="button" aria-expanded="false" aria-controls="beta-area">
-          <span id="beta-button-label" class="beta-button__label"></span><span class="beta-button__arrow" aria-hidden="true">▾</span>
+        <button id="more-button" class="text-button more-button" type="button" aria-expanded="false" aria-controls="more-area">
+          <span id="more-button-label" class="more-button__label"></span><span class="more-button__arrow" aria-hidden="true">▾</span>
         </button>
       </div>
-      <!-- Beta area: closed on every visit. js/app.js lists CONFIG.betaSections here. -->
-      <div id="beta-area" class="beta-area" hidden>
-        <p id="beta-intro" class="beta-area__intro"></p>
-        <div id="beta-choices" class="beta-choices"></div>
+      <!-- More area: closed on every visit. js/app.js lists CONFIG.moreItems here. -->
+      <div id="more-area" class="more-area" hidden>
+        <p id="more-intro" class="more-area__intro"></p>
+        <div id="more-choices" class="more-choices"></div>
       </div>
+    </section>
+
+    <!-- Page screen: About the cards, or Support these Meaningful Movements.
+         js/pages.js fills in whichever one the address asks for. -->
+    <section id="page-screen" class="screen page-screen" aria-labelledby="page-title" hidden>
+      <header class="app-header">
+        <button id="page-back-button" class="toggle-button" type="button">&larr; Back</button>
+        <h1 id="page-title" class="app-header__title" tabindex="-1"></h1>
+      </header>
+      <div id="page-body" class="page-body"></div>
     </section>
 
     <!-- Card screen: the card stack and its controls -->

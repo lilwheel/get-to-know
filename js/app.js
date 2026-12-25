@@ -1,11 +1,12 @@
 // ==========================================================
 // App entry point
-// Loads the data once, then runs the two screens: the start screen
-// (pick a section) and the card screen (the stack, level controls,
+// Loads the data once, then runs the three screens: the start screen
+// (pick a section), the page screen (About and Movements, js/pages.js) and
+// the card screen (the stack, level controls,
 // Back/Next, Save, the big view, and the section's gated switches: 18+ in
 // Dating; Party mode, 18+ wording and We go way back in Friends &
 // Teammates). Large Groups opens its setup form first (js/groups.js) and
-// has no levels; Barkada Nights (in the Beta area) asks its 18+ gate first
+// has no levels; Barkada Nights (in the More area) asks its 18+ gate first
 // and has a Rate this link. Remembers your place between visits.
 // ==========================================================
 
@@ -19,10 +20,12 @@ import { playCardChangeFeedback } from './feedback.js';
 import {
   describeMode, groupsCardMatcher, loadGroupsSetup, openGroupsSetup, startCardTimer, stopCardTimer,
 } from './groups.js';
+import { closePage, openPage, pageIdFromUrl } from './pages.js';
 import { saveImage } from './save.js';
 import { createShuffler } from './shuffler.js';
 import { clearSaved, loadSaved, save } from './storage.js';
 import { applyTheme, changeScreenWithFade } from './theme.js';
+import { readCssDurationMs, wait } from './timing.js';
 
 // ----------------------------------------------------------
 // Setup: page elements and the current session
@@ -32,9 +35,10 @@ const elements = {
   cardScreen: document.getElementById('card-screen'),
   sectionChoices: document.getElementById('section-choices'),
   resetButton: document.getElementById('reset-button'),
-  betaButton: document.getElementById('beta-button'),
-  betaArea: document.getElementById('beta-area'),
-  betaChoices: document.getElementById('beta-choices'),
+  moreButton: document.getElementById('more-button'),
+  moreArea: document.getElementById('more-area'),
+  moreChoices: document.getElementById('more-choices'),
+  pageBackButton: document.getElementById('page-back-button'),
   homeButton: document.getElementById('home-button'),
   sectionTitle: document.getElementById('section-title'),
   cardToolbar: document.querySelector('.card-toolbar'),
@@ -91,6 +95,8 @@ const session = {
   currentPosition: 0,   // which entry of history is on top
   cardStack: null,
   isFirstCardOfVisit: true,
+  // True if the open page was reached from another screen, not a direct link
+  pageOpenedFromHome: false,
 };
 
 // ----------------------------------------------------------
@@ -596,15 +602,72 @@ function restartVisitWithout(cardFlag) {
 // Screens
 // ----------------------------------------------------------
 
-// Show the start screen and close any open card stack. The Beta area
-// starts closed on every visit.
+// Show the start screen and close any open card stack or page. The More
+// area starts closed on every visit.
 function showStartScreen() {
   closeCardStack();
-  setBetaAreaOpen(false);
+  closePage();
+  setMoreAreaOpen(false);
   elements.cardScreen.hidden = true;
   elements.startScreen.hidden = false;
   applyTheme('neutral');
   saveStartScreenVisit();
+}
+
+// Show one of the pages (About, Movements) instead of the start or card screen.
+function showPage(pageId) {
+  closeCardStack();
+  elements.startScreen.hidden = true;
+  elements.cardScreen.hidden = true;
+  applyTheme('neutral');
+  openPage(pageId);
+}
+
+// The address changed: a page link in the More area, the browser's Back or
+// Forward, or an address typed in. Show the page it names; leaving a page
+// goes back to the start screen, with the More area open at that page's link.
+async function handleAddressChange(event) {
+  const leavingPageId = pageIdFromUrl(event.oldURL);
+  const nextPageId = pageIdFromUrl(event.newURL);
+  if (nextPageId === null && leavingPageId === null) {
+    return;
+  }
+  session.pageOpenedFromHome = nextPageId !== null && leavingPageId === null;
+  // An open dialog (e.g. a setup form) would sit on top of the page
+  document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
+  const showNewScreen = () => {
+    // Read the address again: it may have changed during the fade
+    const pageId = pageIdFromUrl(window.location.href);
+    if (pageId !== null) {
+      showPage(pageId);
+    } else {
+      showStartScreenAtLink(leavingPageId);
+    }
+  };
+  // A fade already running ignores this one, so wait and try again
+  while (!(await changeScreenWithFade(showNewScreen))) {
+    await wait(readCssDurationMs('--duration-theme-fade'));
+  }
+}
+
+// The start screen as you left it for a page: More open, that link focused.
+function showStartScreenAtLink(pageId) {
+  showStartScreen();
+  setMoreAreaOpen(true);
+  elements.moreChoices.querySelector(`[href="#${pageId}"]`)?.focus({ preventScroll: true });
+}
+
+// A page's Back button: the homepage. If the page was opened from there, step
+// back in the browser's history, so its own Back button doesn't come here
+// again; if it was opened from a direct link, just drop the page's address.
+function leavePage() {
+  if (session.pageOpenedFromHome) {
+    window.history.back();
+    return;
+  }
+  const pageId = pageIdFromUrl(window.location.href);
+  window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  changeScreenWithFade(() => showStartScreenAtLink(pageId));
 }
 
 // Open a section at a level. If resumeCardId names a card from this
@@ -749,29 +812,35 @@ function renderSectionButtons() {
   }
 }
 
-// The Beta area's buttons: smaller section buttons with a "Beta" sticker.
-function renderBetaButtons() {
-  document.getElementById('beta-button-label').textContent = CONFIG.betaLabels.button;
-  document.getElementById('beta-intro').textContent = CONFIG.betaLabels.intro;
-  for (const sectionId of CONFIG.betaSections) {
-    const button = createSectionButton(sectionId);
-    button.classList.add('section-button--beta');
-    const sticker = document.createElement('span');
-    sticker.className = 'beta-sticker';
-    sticker.textContent = CONFIG.betaLabels.sticker;
-    button.prepend(sticker);
-    elements.betaChoices.append(button);
+// The More area's items: smaller section buttons, and links to the pages.
+function renderMoreItems() {
+  document.getElementById('more-button-label').textContent = CONFIG.moreLabels.button;
+  document.getElementById('more-intro').textContent = CONFIG.moreLabels.intro;
+  for (const { section, page } of CONFIG.moreItems) {
+    const item = section ? createSectionButton(section) : createPageLink(page);
+    item.classList.add('section-button--small');
+    elements.moreChoices.append(item);
   }
 }
 
-// Open or close the Beta area. Opening scrolls it into view (smoothly,
+// One link to a page. It looks like a section button in quiet paper colours;
+// being a real link, it changes the address (see handleAddressChange).
+function createPageLink(pageId) {
+  const link = document.createElement('a');
+  link.className = 'section-button section-button--page';
+  link.href = `#${pageId}`;
+  link.append(...createButtonText(CONFIG.pages[pageId].title, CONFIG.pages[pageId].hint));
+  return link;
+}
+
+// Open or close the More area. Opening scrolls it into view (smoothly,
 // unless the person prefers reduced motion).
-function setBetaAreaOpen(isOpen) {
-  elements.betaArea.hidden = !isOpen;
-  elements.betaButton.setAttribute('aria-expanded', String(isOpen));
+function setMoreAreaOpen(isOpen) {
+  elements.moreArea.hidden = !isOpen;
+  elements.moreButton.setAttribute('aria-expanded', String(isOpen));
   if (isOpen) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    elements.betaArea.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    elements.moreArea.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
   }
 }
 
@@ -783,17 +852,28 @@ function createSectionButton(sectionId) {
   button.className = 'section-button';
   button.dataset.theme = sectionId;
 
-  const nameElement = document.createElement('span');
-  nameElement.className = 'section-button__name';
-  nameElement.textContent = section.name;
-  const hintElement = document.createElement('span');
-  hintElement.className = 'section-button__hint';
-  hintElement.textContent = section.hint;
-  button.append(nameElement, hintElement);
+  if (section.sticker) {
+    const sticker = document.createElement('span');
+    sticker.className = 'section-sticker';
+    sticker.textContent = section.sticker;
+    button.append(sticker);
+  }
+  button.append(...createButtonText(section.name, section.hint));
 
   const openThisSection = () => chooseSection(sectionId);
   button.addEventListener('click', () => changeScreenWithFade(openThisSection));
   return button;
+}
+
+// The two lines on a section button or page link: its name and its hint.
+function createButtonText(name, hint) {
+  const nameElement = document.createElement('span');
+  nameElement.className = 'section-button__name';
+  nameElement.textContent = name;
+  const hintElement = document.createElement('span');
+  hintElement.className = 'section-button__hint';
+  hintElement.textContent = hint;
+  return [nameElement, hintElement];
 }
 
 // The gear in Large Groups: change the setup without losing your place. The
@@ -817,9 +897,11 @@ async function changeGroupsSetup() {
 // Connect every button and the arrow keys. Runs once at startup.
 function connectControls() {
   renderSectionButtons();
-  renderBetaButtons();
+  renderMoreItems();
   elements.resetButton.addEventListener('click', resetProgress);
-  elements.betaButton.addEventListener('click', () => setBetaAreaOpen(elements.betaArea.hidden));
+  elements.moreButton.addEventListener('click', () => setMoreAreaOpen(elements.moreArea.hidden));
+  elements.pageBackButton.addEventListener('click', leavePage);
+  window.addEventListener('hashchange', handleAddressChange);
   elements.homeButton.addEventListener('click', () => changeScreenWithFade(showStartScreen));
   elements.shallowerButton.addEventListener('click', () => changeLevel(-1));
   elements.deeperButton.addEventListener('click', () => changeLevel(1));
@@ -915,8 +997,9 @@ function showToast(message) {
 // Error display
 // ----------------------------------------------------------
 
-// Show a plain, specific error message in place of both screens.
+// Show a plain, specific error message in place of every screen.
 function showError(message) {
+  closePage();
   elements.startScreen.hidden = true;
   elements.cardScreen.hidden = true;
   elements.errorMessage.textContent = message;
@@ -956,8 +1039,14 @@ async function startApp() {
   restorePlace();
 }
 
-// Reopen the section and level you were on, or show the start screen.
+// Show the page the address names, if any. Otherwise reopen the section and
+// level you were on, or show the start screen.
 function restorePlace() {
+  const pageId = pageIdFromUrl(window.location.href);
+  if (pageId !== null) {
+    showPage(pageId);
+    return;
+  }
   const place = loadPlace();
   debugLog('Restoring place', place);
   // Large Groups resumes only if this tab still has a setup with a mode

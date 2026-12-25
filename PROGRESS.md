@@ -157,7 +157,7 @@ Plan: `PHASE8_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE
 Plan: `PHASE9_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE9_EVALUATION.md`. One step at a time; wait for "continue" after each checkpoint.
 
 - [x] P9-0 — Evaluation (2026-12-25, no code changes)
-- [ ] P9-1 — More area
+- [x] P9-1 — More area (2026-12-25, release 2026-12-25.1): Beta renamed to More; Barkada Nights (Beta sticker kept), About the cards and Support these Meaningful Movements; #about and #support addresses with Back; both pages are empty shells for now
 - [ ] P9-2 — Feedback everywhere
 - [ ] P9-3 — About the cards page
 - [ ] P9-4 — Support these Meaningful Movements page

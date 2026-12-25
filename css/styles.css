@@ -183,6 +183,8 @@
   --radius-small: 6px;
   --error-max-width: 32rem;
   --start-intro-max-width: 34rem;
+  /* The pages' text column, about 70 characters a line */
+  --page-max-width: 42rem;
   --level-indicator-min-width: 5rem;
   --control-button-min-width: 8rem;
   /* Minimum tap heights: main buttons, then smaller toggles and switches */
@@ -551,24 +553,25 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
 .start-screen {
   align-items: center;
   justify-content: center;
-  /* "safe" keeps the top reachable when the Beta area makes it taller than
+  /* "safe" keeps the top reachable when the More area makes it taller than
      the window: it then starts at the top and the page scrolls (browsers
      without "safe" keep the line above) */
   justify-content: safe center;
   gap: var(--space-large);
   text-align: center;
-  /* Grows past the window when the Beta area is open, instead of spilling out */
+  /* Grows past the window when the More area is open, instead of spilling out */
   height: auto;
   min-height: 100%;
 }
 
 /* The page itself never scrolls (it would bounce while a card is dragged), so
-   on the start screen the app box scrolls instead. Without this a short phone
-   can't reach the Beta area once it's open. */
-.app:has(> .start-screen:not([hidden])) {
+   on the start screen and the pages the app box scrolls instead. Without this a short phone
+   can't reach the More area once it's open. */
+.app:has(> .start-screen:not([hidden])),
+.app:has(> .page-screen:not([hidden])) {
   overflow-y: auto;
   overscroll-behavior: contain;
-  /* Opening Beta scrolls it fully into view, shadow and margin included */
+  /* Opening More scrolls it fully into view, shadow and margin included */
   scroll-padding-block: var(--space-medium);
 }
 
@@ -662,7 +665,7 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   padding: var(--space-small);
 }
 
-/* Reset and Beta: one quiet row of text buttons under the section buttons.
+/* Reset and More: one quiet row of text buttons under the section buttons.
    Each is a full 44 px tap target; the row's small negative margins keep the
    homepage exactly as tall as before, so it still fits without scrolling. */
 .start-links {
@@ -681,7 +684,7 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   color: var(--color-text-muted);
 }
 
-.beta-button {
+.more-button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xsmall);
@@ -689,21 +692,22 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
 }
 
 /* Only the word is underlined, so the arrow can turn without a line */
-.beta-button__label {
+.more-button__label {
   text-decoration: underline;
 }
 
-.beta-button__arrow {
+.more-button__arrow {
   transition: transform var(--duration-switch) ease;
 }
 
-.beta-button[aria-expanded="true"] .beta-button__arrow {
+.more-button[aria-expanded="true"] .more-button__arrow {
   transform: rotate(180deg);
 }
 
-/* The Beta area: an intro line and smaller section buttons, each with a
-   "Beta" sticker. It only appears when the Beta button opens it. */
-.beta-area {
+/* The More area: an intro line, smaller section buttons (a section still
+   being tested has a "Beta" sticker) and links to the pages. It only appears
+   when the More button opens it. */
+.more-area {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -711,28 +715,38 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   width: var(--section-button-width);
 }
 
-.beta-area__intro {
+.more-area__intro {
   margin: 0;
   color: var(--color-text-muted);
 }
 
-.beta-choices {
+.more-choices {
   display: flex;
   flex-direction: column;
   gap: var(--space-medium);
   width: 100%;
 }
 
-.section-button--beta {
+.section-button--small {
   position: relative;
   padding: var(--space-medium);
 }
 
-.section-button--beta .section-button__name {
+.section-button--small .section-button__name {
   font-size: var(--font-size-section-name-split);
 }
 
-.beta-sticker {
+/* A link to a page, not a card section: paper, like the quieter buttons */
+.section-button--page {
+  background: var(--color-button-background);
+  text-decoration: none;
+}
+
+.section-button--page:active {
+  background: var(--color-button-pressed);
+}
+
+.section-sticker {
   position: absolute;
   top: calc(var(--space-small) * -1);
   right: var(--space-medium);
@@ -744,6 +758,39 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   font-size: var(--font-size-sticker);
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-label);
+}
+
+/* ==========================================================
+   Page screen (js/pages.js): Back and the title, then inked panels.
+   Grows with its content; the app box scrolls (see .app above).
+   ========================================================== */
+.page-screen {
+  height: auto;
+  min-height: 100%;
+}
+
+.page-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-medium);
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+}
+
+.page-panel {
+  margin: 0;
+  padding: var(--space-medium);
+  border: var(--outline-width) solid var(--color-outline);
+  border-radius: var(--radius-large);
+  background: var(--color-button-background);
+  box-shadow: var(--shadow-hard) var(--color-shadow);
+}
+
+/* The title takes the focus when a page opens, only so that keyboards and
+   screen readers start there; it isn't a control, so it shows no ring */
+#page-title:focus {
+  outline: none;
 }
 
 /* ==========================================================

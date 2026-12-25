@@ -26,9 +26,10 @@ export function applyTheme(themeName) {
 
 // Fade the content out, run changeScreen (which shows the new screen and
 // applies its theme), then fade back in. Extra presses during a fade are ignored.
+// Returns true if the screen changed, false if it was ignored.
 export async function changeScreenWithFade(changeScreen) {
   if (isFading) {
-    return;
+    return false;
   }
   isFading = true;
   appElement.classList.add('is-fading');
@@ -36,4 +37,5 @@ export async function changeScreenWithFade(changeScreen) {
   changeScreen();
   appElement.classList.remove('is-fading');
   isFading = false;
+  return true;
 }

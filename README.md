@@ -2,7 +2,7 @@
 
 **Ask each other anything. If it's awkward, blame the cards.**
 
-Swipeable question cards for getting to know each other. There are four sections, plus beta sections in the homepage's Beta area:
+Swipeable question cards for getting to know each other. There are four sections, plus a More area on the homepage with Barkada Nights (still in beta) and two reading pages, About the cards and Support these Meaningful Movements:
 
 - **Icebreaker:** first dates and people who have just met.
 - **Large Groups:** warm-ups for a whole room (classes, lectures, youth groups, training), ages 12 and up. A setup form (with a Home button) picks the group size, audience age, online or in the room, and the modes (Think & Pop, Pair Share, Speed Sharing, This or That) from a dropdown that lists what is ticked and opens by itself when nothing is. Each card shows its mode and time above it (e.g. "Think & Pop · about 2 min", by group size), a one-line instruction under the question, and on Think & Pop and Pair Share a timer that starts by itself and never blocks anything (10 seconds of thinking time; 30 seconds each with a "Swap!"). On a projector or big screen (900 px and wider) the card widens and the text grows with the screen's height so the back of the room can read it (a 40 px question at 1280 × 720). Always clean: no switches. 300 cards, 75 per mode.
@@ -54,14 +54,15 @@ Nothing needs installing apart from Python 3, which is used only for the local s
 
 ## 2. How the app works
 
-### The two screens
+### The three screens
 
 | Screen | What's on it |
 | --- | --- |
-| Start screen | Title, the section buttons in rows from `CONFIG.startScreenRows` (Icebreaker and Large Groups share the top row), then one quiet row with "Reset seen cards · Beta ▾". Beta opens the Beta area below: a short intro and a smaller button with a "Beta" sticker for each section in `CONFIG.betaSections`. It's closed on every visit, so the closed homepage never scrolls; opening it scrolls it into view (instantly with reduced motion). The page itself is locked against scrolling (so it doesn't bounce while a card is dragged), so on the start screen the `.app` box is the scroller, letting short phones reach the open Beta area. |
+| Start screen | Title, the section buttons in rows from `CONFIG.startScreenRows` (Icebreaker and Large Groups share the top row), then one quiet row with "Reset seen cards · More ▾". More opens the More area below: a short intro and one smaller button for each item in `CONFIG.moreItems`, either a section (Barkada Nights, with its "Beta" sticker) or a link to a page. It's closed on every visit, so the closed homepage never scrolls; opening it scrolls it into view (instantly with reduced motion). The page itself is locked against scrolling (so it doesn't bounce while a card is dragged), so on the start screen the `.app` box is the scroller, letting short phones reach the open More area. |
+| Page screen | A Back button, the page's title and its content (`js/pages.js`), in the neutral theme. Each page has its own address, its id in `CONFIG.pages`: `#about` and `#support`. The browser's Back and Forward work, a direct link opens the page (it wins over your saved place, which is kept), and an address that isn't a page is ignored. Leaving a page returns to the start screen with More open. |
 | Card screen | A header with Home on the left, the section name in the middle, and the magnifier (big view) and Save (the floppy disk) on the right; a toolbar just above the card with the section's gated switches on the left (18+ in Dating; Party mode, 18+ wording and We go way back in Friends & Teammates; in Large Groups the gear that reopens the setup form, in Barkada Nights Rate this) and Go Shallower / three level flowers / Go Deeper on the right (in Large Groups the mode chip instead); the card stack; and Back / Next at the bottom. |
 
-Only one screen shows at a time. A third element, the error message, replaces both if the data can't load. The dialogs (confirmations and gates, the Large Groups setup form, the big view and the saving fallback) open on top of the card or start screen.
+Only one screen shows at a time. A fourth element, the error message, replaces them all if the data can't load. The dialogs (confirmations and gates, the Large Groups setup form, the big view and the saving fallback) open on top of the card or start screen.
 
 ### What happens at startup (`js/app.js`, `startApp`)
 
@@ -69,8 +70,8 @@ Only one screen shows at a time. A third element, the error message, replaces bo
 2. Fetch every card file in `CONFIG.questionFileUrls`, `data/sources.json` and `data/facts.json` together, and merge the card files into one bank. This happens once per visit.
 3. If any of them fails, show a plain error message and stop.
 4. Read this tab's switches and Large Groups setup from sessionStorage, then build the shuffler (`js/shuffler.js`). It sorts every question into a pool by section, level and kind (normal, 18+, Party or nostalgic), leaving out cards you've already seen.
-5. Add the section buttons and the Beta area's buttons to the start screen, then connect every button and the arrow keys.
-6. Restore your place. If you were on the card screen last time, reopen the same section, level and card (Large Groups only if this tab still has a setup with a mode ticked, Barkada Nights only if its gate was confirmed in this tab). Otherwise show the start screen.
+5. Add the section buttons and the More area's items to the start screen, then connect every button and the arrow keys.
+6. If the address names a page (`#about`, `#support`), show it. Otherwise restore your place. If you were on the card screen last time, reopen the same section, level and card (Large Groups only if this tab still has a setup with a mode ticked, Barkada Nights only if its gate was confirmed in this tab). Otherwise show the start screen.
 
 ### How a card gets on screen
 
@@ -160,10 +161,10 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
 
 | File | What it does | Main functions |
 | --- | --- | --- |
-| `index.html` | The single page: one background layer per theme (twelve), the start screen with its Beta area, the card screen, the dialogs (confirm, the Large Groups setup form, the big view and the saving fallback), the screen-reader announcer and the error message. Loads `css/styles.css` and `js/app.js`, each with a release version tag, plus an import map that gives every script the same tag (see [Deploying](#10-deploying)). | — |
+| `index.html` | The single page: one background layer per theme (twelve), the start screen with its More area, the page screen, the card screen, the dialogs (confirm, the Large Groups setup form, the big view and the saving fallback), the screen-reader announcer and the error message. Loads `css/styles.css` and `js/app.js`, each with a release version tag, plus an import map that gives every script the same tag (see [Deploying](#10-deploying)). | — |
 | `css/styles.css` | All styling. It starts with design tokens (palette, colour roles, sizes, timings), then the section theme overrides (Icebreaker, Dating, Friends, Friends Party, Dating 18+, Friends Party 18+, Large Groups, Barkada Nights and the three We go way back shades), then the components in page order. | — |
 | `js/config.js` | The one `CONFIG` object: every tunable number and name in the JavaScript. See [Settings](#8-settings-you-can-change). | — |
-| `js/app.js` | Entry point and coordinator. Loads data, switches screens, deals cards into the stack, handles levels, the gated switches (18+, Party mode, 18+ wording and We go way back), the Beta area, the Barkada Nights gate, Rate this, the big view, Save, Reset and keyboard, and saves your place. | `startApp`, `chooseSection`, `openSection`, `getCardAt`, `handleCardShown`, `changeLevel`, `handleToggleChange` |
+| `js/app.js` | Entry point and coordinator. Loads data, switches screens, deals cards into the stack, handles levels, the gated switches (18+, Party mode, 18+ wording and We go way back), the More area, page addresses, the Barkada Nights gate, Rate this, the big view, Save, Reset and keyboard, and saves your place. | `startApp`, `chooseSection`, `openSection`, `getCardAt`, `handleCardShown`, `changeLevel`, `handleToggleChange` |
 | `js/cards.js` | The card stack on screen. Builds card elements, keeps at most 3 in the page, flies the top card off for Next, slides one back in for Back, and rebuilds the upcoming cards after a level change. | `createCardStack`, `showNext`, `showPrevious`, `refreshUpcoming` |
 | `js/swipe.js` | Dragging a card with touch or mouse (pointer events). Follows the pointer on each animation frame. On release it decides swipe or snap back: past 30% of the screen width, or a fast flick in the same direction. | `attachSwipe`, `getSwipeDirection` |
 | `js/shuffler.js` | The pools of questions and the dealing rules: no repeats, reshuffle when empty, 18+ only in Dating and nostalgic cards only in Friends, each mixed in at a fixed rate, Party cards only in Friends, an optional `matches` test (the Large Groups setup), returning cards that were lined up but never shown. | `createShuffler`, `dealNext`, `putBack`, `markShown`, `takeOut` |
@@ -173,6 +174,7 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
 | `js/storage.js` | Safe read, write and clear for localStorage and sessionStorage. If storage is blocked, the app carries on without saving. | `loadSaved`, `save`, `clearSaved` |
 | `js/timing.js` | Reads animation durations from CSS variables and waits for them. | `readCssDurationMs`, `wait` |
 | `js/card-image.js` | Draws the card on top as a 1080 × 1350 picture with the Canvas API (no library): the theme's colours, the fonts, ink outline and hard shadow, stickers, the "Did you know?" fact with the study's name (no links), or "Card idea: …" when the card has no fact, the level flowers (in Large Groups: the instruction under the question, and the mode and time in the flowers' place) and the "Getting to Know" credit. The card text shrinks until it fits, so nothing is cut off. | `drawCardImage`, `canvasToPngBlob`, `cardImageFontsReady` |
+| `js/pages.js` | The reading pages: which page an address names, and filling in and showing the page screen. | `pageIdFromUrl`, `openPage`, `closePage` |
 | `js/groups.js` | Large Groups: the setup form (group size, age, online, modes, the "?" help), which cards fit a setup, what a card shows about its mode (name, time, instruction), and the Think & Pop and Pair Share timers. Everything it shows comes from `CONFIG.groups`. | `loadGroupsSetup`, `openGroupsSetup`, `groupsCardMatcher`, `minutesFor`, `describeMode`, `startCardTimer`, `stopCardTimer` |
 | `js/big-view.js` | The magnifier button's full-screen view of the card on top: the question as large as it fits (found by halving the font-size range), plus a Large Groups card's mode, instruction and a live copy of its timer. Arrow keys change the card behind it; a click, Close or Escape closes it. | `openBigView`, `updateBigView`, `isBigViewOpen` |
 | `js/save.js` | Saves the picture on the device, never uploading it: the share sheet on iPhone and iPad ("Save Image" puts it in Photos), a normal download everywhere else, and a full-screen "Press and hold the image to save it" fallback. | `saveImage` |
@@ -200,6 +202,7 @@ index.html ──loads──► app.js
                         ├── theme.js ──► timing.js  (colours and the fade)
                         ├── dialog.js     (confirmations)
                         ├── groups.js ──► dialog.js (Large Groups setup, modes and timers)
+                        ├── pages.js      (About and Movements)
                         ├── big-view.js   (the magnifier's full-screen card)
                         ├── feedback.js   (vibration)
                         ├── card-image.js (the picture for Save)
@@ -553,7 +556,8 @@ If saved data is unreadable (edited by hand, or from an old version), `loadPlace
 | `questionFileUrls`, `sourcesUrl`, `factsUrl` | `data/…json` | Where the data files are. Every card file in the list is merged into one bank. |
 | `sections` | Large Groups, Barkada Nights, Icebreaker, Friends & Teammates, Dating | One entry per section: `name`, `hint` (the line under the name), `hasPassButton` and `toggles` (its switches, left to right), plus optional `usesLevels`, `setupForm`, `emptyText`, `levelNames`, `gate` (a once-per-tab confirm before it opens), `imageCredit` and `dareWho`. Adding a section starts here. |
 | `startScreenRows` | `[['icebreaker', 'groups'], ['friends'], ['dating']]` | The homepage's rows of section buttons, top to bottom; a row of two splits into equal halves. |
-| `betaSections`, `betaLabels` | `['barkada']`; Beta, the intro line, Beta | The sections in the Beta area, and the Beta button's, intro's and sticker's words. Promoting a section means moving its id into `startScreenRows`. |
+| `moreItems`, `moreLabels` | Barkada Nights, `about`, `support`; More, the intro line | The More area's items, top to bottom (each a `section` or a `page`), and the button's and intro's words. Promoting a section means moving its id into `startScreenRows`. |
+| `pages` | `about`, `support` | The reading pages. The key is the page's address (`#about`). `title`, `hint` (the line in the More area) and `emptyText` (shown while the page has no content). |
 | `groups` | see `js/config.js` | Large Groups: the setup form's defaults, sizes, age bands and labels, the four modes (name, instruction, help, online line, minutes per group size) and the Think & Pop and Pair Share timers. |
 | `feedback` | the form's prefill link, `['barkada']` | Rate this: `formUrl` (the Google Form prefill link, with `cardIdPlaceholder` where the card id goes; empty hides the button), the `sections` that show it, its labels and the localStorage key for the tick. |
 | `longCardTextCharacters` | 110 | Card text longer than this is set a little smaller (`.card__question--long`) so it fits with the footnote. |
@@ -601,7 +605,7 @@ If saved data is unreadable (edited by hand, or from an old version), `loadPlace
 2. Run `python3 scripts/check_contrast.py`. Every line must say PASS.
 
 **Add a section**
-1. Add an entry to `CONFIG.sections` in `js/config.js`. Its key is the section id used in the data (for example `"family"`). Then add the id to `CONFIG.startScreenRows` (or `CONFIG.betaSections`), or it gets no button.
+1. Add an entry to `CONFIG.sections` in `js/config.js`. Its key is the section id used in the data (for example `"family"`). Then add the id to `CONFIG.startScreenRows` (or `CONFIG.moreItems`), or it gets no button.
 2. Add the id and its id prefix to `SECTION_ID_PREFIX` in `scripts/validate.py`, and to `LEVELLED_SECTIONS` if it has levels (so the counts table shows it).
 3. Give it a theme: a `[data-theme="family"]` block of colour roles in `css/styles.css`, a background layer `<div class="theme-backdrop" data-theme="family">` in `index.html`, and a matching line in the `body[data-theme=…] .theme-backdrop[…]` list in the CSS. Add `"family"` to `THEMES` in `scripts/check_contrast.py` and run it.
 4. Add its cards and run `validate.py`.
@@ -626,7 +630,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-12-16.5`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-12-25.1`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 

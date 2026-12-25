@@ -40,9 +40,10 @@ export const CONFIG = {
   //                   section opens: heading, message, confirm label, storage key
   //   imageCredit:    (optional) the credit at the bottom of this section's Save
   //                   pictures, instead of cardImage.credit
+  //   sticker:        (optional) a small sticker on the section's button ("Beta")
   //   dareWho:        (optional) the line under a dare instead of cardLabels.dareWho
   //                   ("Whole table"); '' shows none (a dare may be for one person)
-  // To add a section: add it here and to startScreenRows (or betaSections)
+  // To add a section: add it here and to startScreenRows (or moreItems)
   // below, add its cards, and give it a theme in css/styles.css (README,
   // "Add a section").
   sections: {
@@ -62,6 +63,7 @@ export const CONFIG = {
     barkada: {
       name: 'Barkada Nights',
       hint: 'Kanal humour for your barkada (18+)',
+      sticker: 'Beta',
       hasPassButton: true,
       toggles: [],
       levelNames: { 1: 'Kanal', 2: 'Kanalers', 3: 'Kanalest' },
@@ -202,10 +204,31 @@ export const CONFIG = {
   // sections splits into two equal halves side by side.
   startScreenRows: [['icebreaker', 'groups'], ['friends'], ['dating']],
 
-  // The Beta area under the homepage buttons: sections still being tested.
-  // Each id is a section in `sections`; promoting one to the homepage means
-  // moving its id from here into startScreenRows.
-  betaSections: ['barkada'],
+  // The More area under the homepage buttons, top to bottom. Each item is
+  // either a section (an id in `sections`; promoting one to the homepage means
+  // moving its id from here into startScreenRows) or a page (an id in `pages`).
+  moreItems: [{ section: 'barkada' }, { page: 'about' }, { page: 'support' }],
+  moreLabels: {
+    button: 'More',
+    intro: 'New sections, where the cards come from, and causes we love.',
+  },
+
+  // The reading pages (js/pages.js). The key is also the page's address:
+  // "#about". title: its heading; hint: the line under its name in the More
+  // area; emptyText: what it says while it has nothing to show.
+  pages: {
+    about: {
+      title: 'About the cards',
+      hint: 'Where the questions come from',
+      emptyText: "We're still writing this page. Check back soon.",
+    },
+    support: {
+      title: 'Support these Meaningful Movements',
+      hint: "Causes we love and think you'll love too",
+      emptyText: "We're picking the first movements to feature. Check back soon.",
+    },
+  },
+
   // Beta card feedback: "Rate this" opens a Google Form in a new tab with the
   // card id filled in. Nothing is sent from the app itself; the only thing kept
   // is the list of card ids you have tapped "Rate this" on (for the tick).
@@ -218,12 +241,6 @@ export const CONFIG = {
     ratedLabel: 'Rated',
     hint: 'opens a Google Form in a new tab',
     storageKey: 'getting-to-know.rated-ids',
-  },
-
-  betaLabels: {
-    button: 'Beta',
-    intro: "Try new sections before they're finished. Tell us what you think.",
-    sticker: 'Beta',
   },
 
   // Large Groups: the setup form, the four modes and their timings.
