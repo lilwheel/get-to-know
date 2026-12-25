@@ -839,6 +839,14 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   font-weight: var(--font-weight-bold);
 }
 
+/* A link that looks like a button (Visit) */
+.page-button {
+  display: inline-flex;
+  align-items: center;
+  margin-top: var(--space-medium);
+  text-decoration: none;
+}
+
 .page-definitions {
   margin: var(--space-small) 0 0;
 }

@@ -11,6 +11,7 @@ import { buildAboutPage } from './about.js';
 import { CONFIG } from './config.js';
 import { debugLog } from './debug.js';
 import { loadJsonFile } from './load-json.js';
+import { buildMovementsPage } from './movements.js';
 import { createPanel, createText } from './page-parts.js';
 
 const screenElement = document.getElementById('page-screen');
@@ -20,9 +21,9 @@ const bodyElement = document.getElementById('page-body');
 // The browser tab's title on the homepage, put back when a page closes.
 const homeDocumentTitle = document.title;
 
-// What turns each page's data file into its content. A page without one
-// shows its emptyText.
-const PAGE_BUILDERS = { about: buildAboutPage };
+// What turns each page's data file into its content. A builder that returns
+// nothing (no movements listed yet) leaves the page showing its emptyText.
+const PAGE_BUILDERS = { about: buildAboutPage, support: buildMovementsPage };
 
 // The page that is open, or null. Checked after loading, in case it closed.
 let openPageId = null;
@@ -56,12 +57,9 @@ export async function openPage(pageId, bank) {
 // A page's content, or a panel saying why there is none.
 async function buildContent(pageId, bank) {
   const { dataUrl, emptyText } = CONFIG.pages[pageId];
-  const buildPage = PAGE_BUILDERS[pageId];
-  if (!buildPage) {
-    return [createPanel(createText(emptyText))];
-  }
   try {
-    return buildPage(await loadJsonFile(dataUrl), bank);
+    const content = PAGE_BUILDERS[pageId](await loadJsonFile(dataUrl), bank);
+    return content.length > 0 ? content : [createPanel(createText(emptyText))];
   } catch (error) {
     return [createPanel(createText(error.message))];
   }

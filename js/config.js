@@ -226,8 +226,8 @@ export const CONFIG = {
 
   // The reading pages (js/pages.js). The key is also the page's address:
   // "#about". title: its heading; hint: the line under its name in the More
-  // area; dataUrl: its data file; emptyText: what it says while it has nothing
-  // to show.
+  // area; dataUrl: its data file; emptyText: (optional) what it says while
+  // its data file is empty.
   pages: {
     about: {
       title: 'About the cards',
@@ -262,6 +262,11 @@ export const CONFIG = {
     support: {
       title: 'Support these Meaningful Movements',
       hint: "Causes we love and think you'll love too",
+      dataUrl: 'data/movements.json',
+      // The note above the organisations, and each one's button
+      intro: "Causes we love and think you'll love too. We're not affiliated with them, and we don't earn anything from these links.",
+      visitLabel: 'Visit',
+      visitHint: 'opens in a new tab',
       emptyText: "We're picking the first movements to feature. Check back soon.",
     },
   },

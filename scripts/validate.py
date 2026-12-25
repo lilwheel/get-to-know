@@ -1,7 +1,7 @@
 """Validate the question bank, its sources and its facts.
 
-Checks data/sources.json, data/facts.json, data/frameworks.json and
-data/questions.json and prints:
+Checks data/sources.json, data/facts.json, data/frameworks.json,
+data/movements.json and data/questions.json and prints:
   - card counts per section and level (total, 18+, party, nostalgic and
     dares), Large Groups cards per mode and age band, how many party cards
     have Classic wording, and how many cards have a research fact
@@ -19,6 +19,8 @@ data/questions.json and prints:
     only where it says something about that card
   - frameworks without an explanation (or with a very long one), and sources
     cards use that would be missing from the About the cards page
+  - Meaningful Movements with a missing field, a long description, a link that
+    isn't plain https (or has a tracking code), or an unknown category
   - facts repeated on more than MAX_CARDS_PER_FACT cards (listed by count)
   - nostalgic cards ("We go way back") outside Friends, or marked party or 18+
   - Barkada Nights cards ("barkada"): source "original-barkada", never 18+,
@@ -62,6 +64,7 @@ QUESTIONS_PATH = PROJECT_ROOT / "data" / "questions.json"
 SOURCES_PATH = PROJECT_ROOT / "data" / "sources.json"
 FACTS_PATH = PROJECT_ROOT / "data" / "facts.json"
 FRAMEWORKS_PATH = PROJECT_ROOT / "data" / "frameworks.json"
+MOVEMENTS_PATH = PROJECT_ROOT / "data" / "movements.json"
 
 # Sections and the id prefix each one uses ("ice-1-0001", "fri-2-0042",
 # "grp-pair-0001").
@@ -119,6 +122,12 @@ GROUPS_QUESTION_FIELDS = tuple(f for f in QUESTION_FIELDS if f != "level") + ("m
 # The About the cards page: "id" is the framework text sources and cards use,
 # "name" is what the page calls it.
 FRAMEWORK_FIELDS = ("id", "name", "explanation")
+# The Meaningful Movements page. Add a category here before using it.
+MOVEMENT_FIELDS = ("name", "description", "url", "category")
+MOVEMENT_CATEGORIES = ("Environment", "Community", "Mental health", "Education", "LGBTQ+", "Animals")
+MAX_MOVEMENT_WORDS = 24                # descriptions stay under 25 words
+# Tracking or referral codes in a link: nothing may be added to these links.
+TRACKING_PARAMETER = re.compile(r"[?&](utm_\w+|ref|referrer|affiliate|aff|fbclid|gclid)=", re.IGNORECASE)
 SOURCE_FIELDS = ("id", "name", "title", "url", "framework")
 # Every fact names its study (citation, title, url) and keeps the exact words
 # it was checked against (evidence), so anyone can re-check it.
@@ -275,6 +284,41 @@ def check_frameworks(frameworks, sources, questions):
     for framework in explained:
         if is_filled_string(framework) and framework not in used_frameworks:
             problems.append(f"{framework}: in frameworks.json but no card uses it")
+    return problems
+
+
+# ----------------------------------------------------------
+# Movement checks (the Support these Meaningful Movements page)
+# ----------------------------------------------------------
+
+def check_movements(movements):
+    """Check every organisation has all fields, a short description, a plain https link
+    and a known category. An empty list is fine: the page says to check back soon."""
+    problems = []
+    for index, movement in enumerate(movements):
+        label = f"movement #{index + 1}"
+        if not isinstance(movement, dict):
+            problems.append(f"{label}: must be an object")
+            continue
+        if is_filled_string(movement.get("name")):
+            label = movement["name"]
+        for field in MOVEMENT_FIELDS:
+            if not is_filled_string(movement.get(field)):
+                problems.append(f"{label}: missing or empty '{field}' (movements.json)")
+        words = len(str(movement.get("description") or "").split())
+        if words > MAX_MOVEMENT_WORDS:
+            problems.append(f"{label}: description has {words} words (max {MAX_MOVEMENT_WORDS})")
+        url = movement.get("url")
+        if is_filled_string(url) and not re.fullmatch(r"https://[^\s/.]+(\.[^\s/.]+)+(/\S*)?", url):
+            problems.append(f"{label}: '{url}' isn't a valid https link")
+        if is_filled_string(url) and TRACKING_PARAMETER.search(url):
+            problems.append(f"{label}: remove the tracking or referral code from the link")
+        category = movement.get("category")
+        if is_filled_string(category) and category not in MOVEMENT_CATEGORIES:
+            problems.append(f"{label}: unknown category '{category}' (known: {', '.join(MOVEMENT_CATEGORIES)})")
+    for field in ("name", "url"):
+        for duplicate in find_duplicate_values(m.get(field) for m in movements if isinstance(m, dict) and m.get(field)):
+            problems.append(f"Duplicate movement {field}: {duplicate}")
     return problems
 
 
@@ -667,17 +711,19 @@ def main():
     sources = load_json_list(SOURCES_PATH)
     facts = load_json_list(FACTS_PATH)
     frameworks = load_json_list(FRAMEWORKS_PATH)
+    movements = load_json_list(MOVEMENTS_PATH)
     questions = [question for path in questions_paths for question in load_json_list(path)]
     print(f"Checking {', '.join(path.name for path in questions_paths)}")
     sources_by_id = {s["id"]: s for s in sources if isinstance(s, dict) and is_filled_string(s.get("id"))}
     facts_by_id = {f["id"]: f for f in facts if isinstance(f, dict) and is_filled_string(f.get("id"))}
 
-    print(f"Sources: {len(sources)}   Facts: {len(facts)}   Frameworks: {len(frameworks)}")
+    print(f"Sources: {len(sources)}   Facts: {len(facts)}   Frameworks: {len(frameworks)}   Movements: {len(movements)}")
     print_counts(questions)
 
     problems = check_sources(sources)
     problems += check_facts(facts)
     problems += check_frameworks(frameworks, sources, questions)
+    problems += check_movements(movements)
     problems += check_questions(questions, sources_by_id, facts_by_id)
     problems += check_unused_facts(facts_by_id, questions)
     problems += check_repeated_facts(questions)
