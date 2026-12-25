@@ -229,17 +229,19 @@ export const CONFIG = {
     },
   },
 
-  // Beta card feedback: "Rate this" opens a Google Form in a new tab with the
-  // card id filled in. Nothing is sent from the app itself; the only thing kept
-  // is the list of card ids you have tapped "Rate this" on (for the tick).
-  // Leave formUrl empty to hide the button.
+  // Card feedback: the Rate link in every card's footnote opens a Google Form
+  // in a new tab with the card id filled in. Nothing is sent from the app
+  // itself; the only thing kept is the list of card ids you have tapped Rate
+  // on (for the tick). Leave formUrl empty to hide the link everywhere.
   feedback: {
     formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScNUXy4ZL4jMYvNw1PrG4KQPPyp-_D4UfekTnCWi1VeeT4foA/viewform?usp=pp_url&entry.720184681=CARD_ID_HERE',
     cardIdPlaceholder: 'CARD_ID_HERE',
-    sections: ['barkada'],
-    label: 'Rate this',
-    ratedLabel: 'Rated',
-    hint: 'opens a Google Form in a new tab',
+    // What the link shows before and after you tap it
+    label: '★ Rate',
+    ratedLabel: '✓ Rated',
+    // What screen readers hear instead
+    spokenLabel: 'Rate this card (opens a Google Form in a new tab)',
+    spokenRatedLabel: 'Rated. Rate this card again (opens a Google Form in a new tab)',
     storageKey: 'getting-to-know.rated-ids',
   },
 
@@ -345,6 +347,8 @@ export const CONFIG = {
     factIntro: 'Did you know?',
     study: 'Study',
     cardSource: 'Card idea',
+    // Beside the Rate link on cards with no source to link (Barkada Nights)
+    original: 'Original card',
   },
 
   // Save: the picture of the card (js/card-image.js) and how it's saved (js/save.js).
@@ -391,7 +395,7 @@ export const CONFIG = {
 
   // Storage keys for saved progress (localStorage). The other keys sit with
   // what they store above: each toggle, the Barkada Nights gate, feedback
-  // (Rate this ticks) and groups (the Large Groups setup).
+  // (Rate ticks) and groups (the Large Groups setup).
   storageKeys: {
     seenIds: 'getting-to-know.seen-ids',
     place: 'getting-to-know.place',

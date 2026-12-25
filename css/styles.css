@@ -183,6 +183,11 @@
   --radius-small: 6px;
   --error-max-width: 32rem;
   --start-intro-max-width: 34rem;
+  /* The Rate link in the footnote: its width, and how far its tap area reaches
+     over the footnote's padding (a little further on short cards) */
+  --rate-link-width: 3.75rem;
+  --rate-link-overlap: 8px;
+  --rate-link-overlap-compact: 10px;
   /* The pages' text column, about 70 characters a line */
   --page-max-width: 42rem;
   --level-indicator-min-width: 5rem;
@@ -905,7 +910,7 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
 
 /* ==========================================================
    Card toolbar: the row just above the card, as wide as the card.
-   Switches (or the Large Groups gear, or Rate this) on the left, the level
+   Switches (or the Large Groups gear) on the left, the level
    (or the Large Groups mode chip) on the right. When both don't fit on
    one line with full words, js/app.js adds .is-compact and they shrink to
    chips: the switch shows its short label ("18+", "Party", "BFF") and the
@@ -918,21 +923,6 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-small);
-}
-
-/* Beta sections: Rate this, a link styled as a button, on the toolbar's left */
-.rate-button {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xsmall);
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-.rate-button[hidden],
-.rate-button__tick[hidden] {
-  display: none;
 }
 
 /* Neither group shrinks or wraps, so js/app.js can tell when they don't fit */
@@ -1291,6 +1281,34 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   padding: var(--space-xsmall) 0 0;
 }
 
+/* The links in the middle of the row, Rate on its right */
+.card__footnote-row {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space-medium);
+}
+
+.card__footnote-row .card__links {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Rate: a full 44 px tap target that overlaps the box's own padding, so the
+   box grows by a pixel at most. The width leaves room for "Rated", so tapping
+   it never moves the other links. */
+.card__rate {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: var(--rate-link-width);
+  min-height: var(--tap-target-small);
+  margin-block: calc(var(--rate-link-overlap) * -1);
+  color: var(--color-link);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
 /* No finding: the box holds only the "Card idea" link, padded evenly above
    and below so it sits in the middle */
 .card__footnote--source-only .card__source {
@@ -1308,7 +1326,7 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   }
 
   .card__body {
-    gap: var(--space-small);
+    gap: var(--space-xsmall);
   }
 
   .card__question {
@@ -1332,6 +1350,19 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
     padding: var(--space-xsmall) var(--space-small);
     font-size: var(--font-size-footnote-compact);
     line-height: var(--line-height-heading);
+  }
+
+  /* Closer together, which makes up for the room Rate takes */
+  .card__fact {
+    margin-bottom: 0;
+  }
+
+  .card__footnote-row {
+    column-gap: var(--space-small);
+  }
+
+  .card__rate {
+    margin-block: calc(var(--rate-link-overlap-compact) * -1);
   }
 }
 

@@ -11,34 +11,34 @@
   <!-- Release version: the "?v=" tag on the stylesheet and every script.
        GitHub Pages lets browsers keep files for up to 10 minutes; a new tag
        makes them fetch fresh copies straight away. When you release changes,
-       replace every "v=2026-12-25.1" on this page with a new value (the date). -->
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-25.1">
+       replace every "v=2026-12-25.2" on this page with a new value (the date). -->
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-25.2">
   <!-- The import map gives each JavaScript module the same version tag, so the
        modules' own imports (e.g. "./config.js") also load fresh copies.
        Every file in js/ must be listed here. -->
   <script type="importmap">
     {
       "imports": {
-        "./js/big-view.js": "./js/big-view.js?v=2026-12-25.1",
-        "./js/app.js": "./js/app.js?v=2026-12-25.1",
-        "./js/card-image.js": "./js/card-image.js?v=2026-12-25.1",
-        "./js/cards.js": "./js/cards.js?v=2026-12-25.1",
-        "./js/config.js": "./js/config.js?v=2026-12-25.1",
-        "./js/debug.js": "./js/debug.js?v=2026-12-25.1",
-        "./js/dialog.js": "./js/dialog.js?v=2026-12-25.1",
-        "./js/feedback.js": "./js/feedback.js?v=2026-12-25.1",
-        "./js/groups.js": "./js/groups.js?v=2026-12-25.1",
-        "./js/pages.js": "./js/pages.js?v=2026-12-25.1",
-        "./js/save.js": "./js/save.js?v=2026-12-25.1",
-        "./js/shuffler.js": "./js/shuffler.js?v=2026-12-25.1",
-        "./js/storage.js": "./js/storage.js?v=2026-12-25.1",
-        "./js/swipe.js": "./js/swipe.js?v=2026-12-25.1",
-        "./js/theme.js": "./js/theme.js?v=2026-12-25.1",
-        "./js/timing.js": "./js/timing.js?v=2026-12-25.1"
+        "./js/big-view.js": "./js/big-view.js?v=2026-12-25.2",
+        "./js/app.js": "./js/app.js?v=2026-12-25.2",
+        "./js/card-image.js": "./js/card-image.js?v=2026-12-25.2",
+        "./js/cards.js": "./js/cards.js?v=2026-12-25.2",
+        "./js/config.js": "./js/config.js?v=2026-12-25.2",
+        "./js/debug.js": "./js/debug.js?v=2026-12-25.2",
+        "./js/dialog.js": "./js/dialog.js?v=2026-12-25.2",
+        "./js/feedback.js": "./js/feedback.js?v=2026-12-25.2",
+        "./js/groups.js": "./js/groups.js?v=2026-12-25.2",
+        "./js/pages.js": "./js/pages.js?v=2026-12-25.2",
+        "./js/save.js": "./js/save.js?v=2026-12-25.2",
+        "./js/shuffler.js": "./js/shuffler.js?v=2026-12-25.2",
+        "./js/storage.js": "./js/storage.js?v=2026-12-25.2",
+        "./js/swipe.js": "./js/swipe.js?v=2026-12-25.2",
+        "./js/theme.js": "./js/theme.js?v=2026-12-25.2",
+        "./js/timing.js": "./js/timing.js?v=2026-12-25.2"
       }
     }
   </script>
-  <script type="module" src="js/app.js?v=2026-12-25.1"></script>
+  <script type="module" src="js/app.js?v=2026-12-25.2"></script>
 </head>
 <body data-theme="neutral">
   <!-- One background layer per theme; css/styles.css fades between them -->
@@ -108,8 +108,8 @@
 
       <div class="card-area">
         <!-- The row just above the card: the section's switches (or the Large
-             Groups gear, or Rate this) on the left, the level (or the Large
-             Groups mode chip) on the right. On narrow cards both shrink to chips
+             Groups gear) on the left, the level (or the Large Groups mode chip)
+             on the right. On narrow cards both shrink to chips
              (css/styles.css "Card toolbar"). -->
         <div class="card-toolbar">
           <!-- The section's gated switches (18+ in Dating; Party mode, 18+ wording
@@ -121,12 +121,6 @@
           <button id="groups-settings-button" class="toggle-button icon-button" type="button" hidden>
             <svg class="save-icon gear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gear"></use></svg>
           </button>
-          <!-- Rate this (sections in CONFIG.feedback, Barkada Nights): opens the feedback
-               form for the card on top in a new tab. js/app.js fills in the link and
-               shows a tick once you've tapped it. -->
-          <a id="rate-button" class="toggle-button rate-button" target="_blank" rel="noopener noreferrer" hidden>
-            <span class="rate-button__tick" aria-hidden="true" hidden>✓</span><span class="rate-button__label">Rate this</span>
-          </a>
           <template id="switch-template">
             <label class="switch">
               <input class="switch__input" type="checkbox" role="switch">

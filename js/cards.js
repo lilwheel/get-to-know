@@ -21,17 +21,20 @@ const HIDDEN_DEPTH = CONFIG.maxCardsInPage;
 
 // Build a card stack inside containerElement.
 // getCardAt(position) returns what that card shows: {id, type, text, factText,
-// factCitation, factUrl, sourceName, sourceUrl, canPass, dareWho, isParty, isAdult},
+// factCitation, factUrl, sourceName, sourceUrl, canPass, dareWho, isParty, isAdult,
+// isOriginal, rateUrl, isRated},
 // plus on Large Groups cards {modeName, timeText, instruction, timerStart}.
 // onCardShown(position) runs whenever a new card settles on top.
 // forgetCardsAfter(position) runs just before the upcoming cards are rebuilt,
 // so the app can drop the cards it had lined up after that position.
-export function createCardStack({ containerElement, getCardAt, onCardShown, forgetCardsAfter }) {
+// onCardRated(cardId) runs when a card's Rate link is opened.
+export function createCardStack({ containerElement, getCardAt, onCardShown, forgetCardsAfter, onCardRated }) {
   const stack = {
     containerElement,
     getCardAt,
     onCardShown,
     forgetCardsAfter,
+    onCardRated,
     currentPosition: 0,
     isAnimating: false,
     needsUpcomingRefresh: false,
@@ -85,9 +88,9 @@ function createCardElement(stack, card) {
   if (card.timerStart) {
     cardElement.append(createTimerElement(card.timerStart));
   }
-  // No finding and no source link (original cards): no footnote at all
-  if (card.factText || card.sourceUrl) {
-    cardElement.append(createFootnoteElement(card));
+  // Nothing to say, link to or rate (the "no questions" card): no footnote
+  if (card.factText || card.sourceUrl || card.rateUrl) {
+    cardElement.append(createFootnoteElement(stack, card));
   }
   attachSwipe(cardElement, {
     canSwipe: () => cardElement.dataset.depth === '0' && !stack.isAnimating,
@@ -172,13 +175,13 @@ function createPassButton(stack, card) {
   return passButton;
 }
 
-// Build the footnote: "Did you know?" and a research finding, then two links
-// (opening in a new tab): the study behind the finding, and where the card
-// idea came from. Any part is left out when the card has none. Most cards have
-// no finding, so their footnote is just the "Card idea" link (the "no
-// questions" card has no footnote content at all).
-function createFootnoteElement(card) {
-  const { factIntro, study, cardSource } = CONFIG.cardLabels;
+// Build the footnote: "Did you know?" and a research finding, then a row of
+// links (opening in a new tab): the study behind the finding, where the card
+// idea came from, and Rate on the right. Any part is left out when the card
+// has none. Most cards have no finding, so their footnote is one short row.
+// Original cards have no source to link, so that row says "Original card".
+function createFootnoteElement(stack, card) {
+  const { factIntro, study, cardSource, original } = CONFIG.cardLabels;
   const footnoteElement = document.createElement('footer');
   footnoteElement.className = 'card__footnote';
   if (!card.factText) {
@@ -202,13 +205,40 @@ function createFootnoteElement(card) {
   if (card.sourceUrl) {
     links.push(createFootnoteLink(card.sourceUrl, `${cardSource}: ${card.sourceName}`));
   }
-  if (links.length > 0) {
-    const linksElement = document.createElement('p');
-    linksElement.className = 'card__links';
-    linksElement.append(...links);
-    footnoteElement.append(linksElement);
+  const rowElement = document.createElement('div');
+  rowElement.className = 'card__footnote-row';
+  const linksElement = document.createElement('p');
+  linksElement.className = 'card__links';
+  linksElement.append(...links);
+  if (card.isOriginal) {
+    linksElement.append(original);
   }
+  rowElement.append(linksElement);
+  if (card.rateUrl) {
+    rowElement.append(createRateLink(stack, card));
+  }
+  footnoteElement.append(rowElement);
   return footnoteElement;
+}
+
+// Build the Rate link: opens the feedback form for this card in a new tab,
+// and from then on shows a tick.
+function createRateLink(stack, card) {
+  const rateLink = createFootnoteLink(card.rateUrl, '');
+  rateLink.className = 'card__rate';
+  showRated(rateLink, card.isRated);
+  rateLink.addEventListener('click', () => {
+    stack.onCardRated(card.id);
+    showRated(rateLink, true);
+  });
+  return rateLink;
+}
+
+// Set a Rate link's words, on screen and for screen readers.
+function showRated(rateLink, isRated) {
+  const { label, ratedLabel, spokenLabel, spokenRatedLabel } = CONFIG.feedback;
+  rateLink.textContent = isRated ? ratedLabel : label;
+  rateLink.setAttribute('aria-label', isRated ? spokenRatedLabel : spokenLabel);
 }
 
 // Build one footnote link that opens in a new tab.

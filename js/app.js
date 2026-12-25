@@ -6,8 +6,8 @@
 // Back/Next, Save, the big view, and the section's gated switches: 18+ in
 // Dating; Party mode, 18+ wording and We go way back in Friends &
 // Teammates). Large Groups opens its setup form first (js/groups.js) and
-// has no levels; Barkada Nights (in the More area) asks its 18+ gate first
-// and has a Rate this link. Remembers your place between visits.
+// has no levels; Barkada Nights (in the More area) asks its 18+ gate first.
+// Every card's footnote has a Rate link. Remembers your place between visits.
 // ==========================================================
 
 import { isBigViewOpen, openBigView, updateBigView } from './big-view.js';
@@ -44,7 +44,6 @@ const elements = {
   cardToolbar: document.querySelector('.card-toolbar'),
   toggleSetting: document.getElementById('toggle-setting'),
   groupsSettingsButton: document.getElementById('groups-settings-button'),
-  rateButton: document.getElementById('rate-button'),
   levelControls: document.querySelector('.level-controls'),
   modeChip: document.getElementById('groups-mode-chip'),
   switchTemplate: document.getElementById('switch-template'),
@@ -74,6 +73,9 @@ const EMPTY_CARD = {
   factUrl: '',
   sourceName: '',
   sourceUrl: '',
+  isOriginal: false,
+  rateUrl: '',
+  isRated: false,
   canPass: false,
   isParty: false,
   isAdult: false,
@@ -154,10 +156,12 @@ function buildCardContent(question) {
     factText: fact ? fact.text : '',
     factCitation: fact ? fact.citation : '',
     factUrl: fact ? fact.url : '',
-    // An original card (a source marked "original", with no page to link)
-    // gets no footnote at all
+    // An original card (a source marked "original") has no page to link
     sourceName: source && !source.original ? source.name : '',
     sourceUrl: source && !source.original ? source.url : '',
+    isOriginal: Boolean(source && source.original),
+    rateUrl: rateUrlFor(question.id),
+    isRated: ratedCardIds().includes(question.id),
     canPass: CONFIG.sections[question.section].hasPassButton,
     // The line under a dare ("Whole table"), or none in sections that set ''
     dareWho: CONFIG.sections[question.section].dareWho ?? CONFIG.cardLabels.dareWho,
@@ -251,49 +255,26 @@ function forgetCardsAfter(position) {
   });
 }
 
-// Beta feedback: the Rate this link is shown only in the listed sections,
-// and only once a form link is set in CONFIG.feedback.
-function canRateSection(section) {
-  const { formUrl, sections } = CONFIG.feedback;
-  return Boolean(formUrl) && sections.includes(section);
-}
-
-// The card ids Rate this was tapped on, kept in localStorage for the tick.
+// The card ids Rate was tapped on, kept in localStorage for the tick.
 function ratedCardIds() {
   const ids = loadSaved(CONFIG.feedback.storageKey, []);
   return Array.isArray(ids) ? ids : [];
 }
 
-// Point Rate this at the card on top and show whether it's been rated.
-function updateRateButton(question) {
-  const button = elements.rateButton;
-  if (!canRateSection(session.section) || question === null) {
-    button.hidden = true;
-    button.removeAttribute('href');
-    return;
-  }
-  const { formUrl, cardIdPlaceholder, label, ratedLabel, hint } = CONFIG.feedback;
-  const isRated = ratedCardIds().includes(question.id);
-  button.hidden = false;
-  button.href = formUrl.replace(cardIdPlaceholder, encodeURIComponent(question.id));
-  button.dataset.cardId = question.id;
-  button.classList.toggle('is-rated', isRated);
-  button.querySelector('.rate-button__tick').hidden = !isRated;
-  button.querySelector('.rate-button__label').textContent = isRated ? ratedLabel : label;
-  button.setAttribute('aria-label', `${isRated ? `${ratedLabel}. ${label} again` : label} (${hint})`);
+// The feedback form's link with this card's id filled in, or '' (no Rate
+// link) if no form is set in CONFIG.feedback.
+function rateUrlFor(cardId) {
+  const { formUrl, cardIdPlaceholder } = CONFIG.feedback;
+  return formUrl.replace(cardIdPlaceholder, encodeURIComponent(cardId));
 }
 
-// Tapping the link remembers the card, so it shows a tick next time.
-function markCardRated() {
-  const cardId = elements.rateButton.dataset.cardId;
-  if (!cardId) {
-    return;
-  }
+// Opening the form remembers the card, so it shows a tick next time.
+function markCardRated(cardId) {
   const ids = ratedCardIds();
   if (!ids.includes(cardId)) {
     save(CONFIG.feedback.storageKey, [...ids, cardId]);
   }
-  updateRateButton(session.history[session.currentPosition] ?? null);
+  debugLog('Card rated', { cardId });
 }
 
 // A card settled on top: record it, save progress, give feedback, log it.
@@ -317,7 +298,6 @@ function handleCardShown(position) {
   if (CONFIG.sections[session.section].setupForm) {
     showGroupsCard(question);
   }
-  updateRateButton(question);
   if (isBigViewOpen()) {
     updateBigView(bigViewCard(question), topCardElement());
   }
@@ -693,7 +673,6 @@ function openSection(section, level, resumeCardId) {
   applyTheme(currentThemeName());
   // Large Groups: the gear reopens the setup form; no level controls
   elements.groupsSettingsButton.hidden = !CONFIG.sections[section].setupForm;
-  elements.rateButton.hidden = !canRateSection(section);
   elements.modeChip.hidden = !CONFIG.sections[section].setupForm;
   elements.levelControls.hidden = !usesLevels;
   if (usesLevels) {
@@ -706,6 +685,7 @@ function openSection(section, level, resumeCardId) {
     getCardAt,
     onCardShown: handleCardShown,
     forgetCardsAfter,
+    onCardRated: markCardRated,
   });
 }
 
@@ -908,7 +888,6 @@ function connectControls() {
   elements.nextButton.addEventListener('click', () => session.cardStack.showNext('left'));
   elements.saveButton.addEventListener('click', saveCurrentCard);
   elements.bigViewButton.addEventListener('click', showBigView);
-  elements.rateButton.addEventListener('click', markCardRated);
   elements.bigViewButton.setAttribute('aria-label', CONFIG.bigView.open);
   elements.bigViewButton.title = CONFIG.bigView.open;
   // A click anywhere in the big view closes it (Close and Escape do too)
