@@ -1128,7 +1128,7 @@
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "text": "What was the highlight of your week so far?",
+    "text": "Which moment from this week would you happily live again?",
     "framework": "General",
     "source_id": "general-wondermind-first-date"
   },
@@ -7081,7 +7081,7 @@
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "text": "What's the most unexpected thing on your bucket list?",
+    "text": "What's on your bucket list that would surprise the people who know you?",
     "framework": "General",
     "source_id": "general-thoughtcatalog-first-date"
   },
@@ -15660,7 +15660,7 @@
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "text": "What kind of music have you been listening to while you work?",
+    "text": "What music do you play in the background to get through a working day?",
     "framework": "Gottman: Love Maps",
     "source_id": "gottman-love-maps-questions-pdf"
   },
@@ -30982,7 +30982,7 @@
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "text": "What's a risk you took that paid off?",
+    "text": "When did a gamble turn out better than you'd hoped?",
     "framework": "Team: Psychological Safety",
     "source_id": "psychsafety-aristotle-guide"
   },
@@ -31507,7 +31507,7 @@
     "type": "question",
     "party": false,
     "nostalgic": false,
-    "text": "What's something that always makes you laugh, no matter what?",
+    "text": "What can make you laugh even on a terrible day?",
     "fact_id": "laughter-pain-threshold",
     "framework": "General",
     "source_id": "general-teambuilding-icebreakers"
@@ -44102,7 +44102,7 @@
     "type": "question",
     "party": true,
     "nostalgic": false,
-    "text": "What's the most ambitious thing on your bucket list?",
+    "text": "Which dream of yours feels almost too big to say out loud?",
     "framework": "Fast Friends",
     "source_id": "greatergood-fast-friends"
   },
@@ -46065,7 +46065,7 @@
     "type": "question",
     "party": true,
     "nostalgic": false,
-    "text": "What's the most spontaneous thing you've ever done with friends?",
+    "text": "When did you and your friends last drop everything and just go?",
     "fact_id": "hours-make-friends",
     "framework": "General",
     "source_id": "general-atlassian-icebreakers"
@@ -52180,7 +52180,7 @@
       "16-18",
       "adults"
     ],
-    "text": "What's the best advice anyone has ever given you?",
+    "text": "Which piece of advice do you still use today, and who gave it to you?",
     "framework": "Kagan: Structures",
     "source_id": "kagan-overview-emstudio"
   },
@@ -52706,7 +52706,7 @@
       "16-18",
       "adults"
     ],
-    "text": "What's something you've changed your mind about?",
+    "text": "What were you once sure about that you now see differently?",
     "framework": "Kagan: Structures",
     "source_id": "kagan-history"
   },
@@ -52742,7 +52742,7 @@
       "16-18",
       "adults"
     ],
-    "text": "What's the most useful thing you own?",
+    "text": "Which thing you own earns its place every single day?",
     "framework": "Kagan: Structures",
     "source_id": "kagan-structures"
   },
@@ -53339,7 +53339,7 @@
       "16-18",
       "adults"
     ],
-    "text": "What's a fun fact about you that most people here don't know?",
+    "text": "What would surprise most people in this room about you?",
     "framework": "Kagan: Structures",
     "source_id": "kagan-overview-emstudio"
   },
