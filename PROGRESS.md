@@ -151,3 +151,15 @@ Plan: `PHASE8_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE
 - [x] New card batch: 527 cards. Icebreaker +32 per level, Dating +32 / +35 / +35 (10 of each deeper level 18+), Friends & Teammates +35 per level (15 Party, 4 nostalgic, about 13 dares each), Large Groups +32 per mode, Barkada Nights +32 per level (19 questions, 13 dares). Bank: 4,467 cards.
 - [x] Consistency pass across README, PROGRESS, docs and code comments (historical evaluations kept, with "Since then" notes). Feedback report: flags now need 3 of the answers they're based on; a stray "10" no longer reads as 1 star. Release tag 2026-12-16.4.
 - [x] Bug fixes: when one Large Groups setup runs out and reshuffles, only its own cards become unseen again (other modes and ages keep their seen cards); check_contrast.py now fails on a missing or misspelt theme block instead of passing on neutral colours. Release tag 2026-12-16.5.
+
+## Phase 9: Feedback everywhere, More area, About the cards, Meaningful Movements
+
+Plan: `PHASE9_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE9_EVALUATION.md`. One step at a time; wait for "continue" after each checkpoint.
+
+- [x] P9-0 — Evaluation (2026-12-25, no code changes)
+- [ ] P9-1 — More area
+- [ ] P9-2 — Feedback everywhere
+- [ ] P9-3 — About the cards page
+- [ ] P9-4 — Support these Meaningful Movements page
+- [ ] P9-5 — Accessibility and layout check
+- [ ] P9-6 — Final check and deploy
