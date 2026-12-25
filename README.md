@@ -174,7 +174,10 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
 | `js/storage.js` | Safe read, write and clear for localStorage and sessionStorage. If storage is blocked, the app carries on without saving. | `loadSaved`, `save`, `clearSaved` |
 | `js/timing.js` | Reads animation durations from CSS variables and waits for them. | `readCssDurationMs`, `wait` |
 | `js/card-image.js` | Draws the card on top as a 1080 × 1350 picture with the Canvas API (no library): the theme's colours, the fonts, ink outline and hard shadow, stickers, the "Did you know?" fact with the study's name (no links), or "Card idea: …" when the card has no fact, the level flowers (in Large Groups: the instruction under the question, and the mode and time in the flowers' place) and the "Getting to Know" credit. The card text shrinks until it fits, so nothing is cut off. | `drawCardImage`, `canvasToPngBlob`, `cardImageFontsReady` |
-| `js/pages.js` | The reading pages: which page an address names, and filling in and showing the page screen. | `pageIdFromUrl`, `openPage`, `closePage` |
+| `js/pages.js` | The reading pages: which page an address names, loading its data file the first time it's needed, and showing the page screen. | `pageIdFromUrl`, `openPage`, `closePage` |
+| `js/about.js` | Builds About the cards: each framework with its explanation, sections, rough card count and the sources its cards cite, then the sections, levels, modes and switches from CONFIG. | `buildAboutPage` |
+| `js/page-parts.js` | The headings, text and inked panels the reading pages share. | `createHeading`, `createText`, `createPanel` |
+| `js/load-json.js` | Fetches one JSON file, with a plain message if it can't. | `loadJsonFile` |
 | `js/groups.js` | Large Groups: the setup form (group size, age, online, modes, the "?" help), which cards fit a setup, what a card shows about its mode (name, time, instruction), and the Think & Pop and Pair Share timers. Everything it shows comes from `CONFIG.groups`. | `loadGroupsSetup`, `openGroupsSetup`, `groupsCardMatcher`, `minutesFor`, `describeMode`, `startCardTimer`, `stopCardTimer` |
 | `js/big-view.js` | The magnifier button's full-screen view of the card on top: the question as large as it fits (found by halving the font-size range), plus a Large Groups card's mode, instruction and a live copy of its timer. Arrow keys change the card behind it; a click, Close or Escape closes it. | `openBigView`, `updateBigView`, `isBigViewOpen` |
 | `js/save.js` | Saves the picture on the device, never uploading it: the share sheet on iPhone and iPad ("Save Image" puts it in Photos), a normal download everywhere else, and a full-screen "Press and hold the image to save it" fallback. | `saveImage` |
@@ -183,7 +186,8 @@ All four switches are the same shared code, set up in `CONFIG.toggles`. Each sec
 | `fonts/` | Self-hosted web fonts, Latin characters only: Zen Maru Gothic 500 and 700 (body and questions) and Mochiy Pop One (headings and labels), about 41 KB in all, with their licences (`OFL-*.txt`, SIL Open Font License). Nothing is loaded from Google, so no visitor data reaches a third party. | — |
 | `data/sources.json` | The 38 verified sources the cards were based on (the footnote's "Card idea" link), plus `original-barkada` for Barkada Nights' original cards (no link). | — |
 | `data/facts.json` | The 70 checked research findings shown as "Did you know?" in card footnotes, each with its study link. See [Fact format](#fact-format-datafactsjson). | — |
-| `scripts/validate.py` | Offline checker for the three data files (cards, sources and facts). Run it after any data change. | — |
+| `data/frameworks.json` | The plain-English explanations on the About the cards page, one per framework. See [Framework format](#framework-format-dataframeworksjson). | — |
+| `scripts/validate.py` | Offline checker for the data files (cards, sources, facts and frameworks). Run it after any data change. | — |
 | `scripts/check_style.py` | Offline check of the look's rules: no gradients, blurs, CSS filters, blurred shadows or see-through colours, and no colour values outside the Theme tokens block in `css/styles.css`. Run it after any style change. | — |
 | `scripts/check_contrast.py` | Offline WCAG AA contrast check of every colour pair in all twelve themes (neutral, Icebreaker, Dating, Dating 18+, Friends, Friends Party, Friends Party 18+, the three We go way back shades, Large Groups and Barkada Nights), read from `css/styles.css`. Run it after any colour change. | — |
 | `scripts/ingest_feedback.py` | Turns the card feedback export (a CSV in `feedback/`) into `feedback/REPORT.md`, grouped by section. See [Card feedback](#card-feedback). | — |
@@ -202,7 +206,8 @@ index.html ──loads──► app.js
                         ├── theme.js ──► timing.js  (colours and the fade)
                         ├── dialog.js     (confirmations)
                         ├── groups.js ──► dialog.js (Large Groups setup, modes and timers)
-                        ├── pages.js      (About and Movements)
+                        ├── load-json.js  (fetching the data files)
+                        ├── pages.js ──► about.js, page-parts.js (About and Movements)
                         ├── big-view.js   (the magnifier's full-screen card)
                         ├── feedback.js   (vibration)
                         ├── card-image.js (the picture for Save)
@@ -385,6 +390,18 @@ The dare example shows the Friends & Teammates format, and a card without a rese
 
 Only add a source after opening its URL and checking that it loads and matches its title. Never guess a URL.
 
+### Framework format (`data/frameworks.json`)
+
+One entry per framework, in the order the About the cards page shows them:
+
+| Field | Rule |
+| --- | --- |
+| `id` | Exactly the `framework` text used in `data/sources.json` and on the cards. |
+| `name` | What the page calls it. |
+| `explanation` | One or two plain sentences, up to 300 characters: what it is and why it makes good questions. Say no more than the sources do. |
+
+To change an explanation, edit it here and run `validate.py`. Card counts, sections and source links are worked out from the data, so there is nothing else to update. A source no card cites isn't shown.
+
 ### Fact format (`data/facts.json`)
 
 Every card's footnote has a **Card idea** link (the source in `data/sources.json`), or "Original card" in Barkada Nights, and a **Rate** link on the right (see [Card feedback](#card-feedback)). Cards with a `fact_id` also show "Did you know?" and a short research finding, with a **Study** link to its source. A fact looks like this:
@@ -557,7 +574,7 @@ If saved data is unreadable (edited by hand, or from an old version), `loadPlace
 | `sections` | Large Groups, Barkada Nights, Icebreaker, Friends & Teammates, Dating | One entry per section: `name`, `hint` (the line under the name), `hasPassButton` and `toggles` (its switches, left to right), plus optional `usesLevels`, `setupForm`, `emptyText`, `levelNames`, `gate` (a once-per-tab confirm before it opens), `imageCredit` and `dareWho`. Adding a section starts here. |
 | `startScreenRows` | `[['icebreaker', 'groups'], ['friends'], ['dating']]` | The homepage's rows of section buttons, top to bottom; a row of two splits into equal halves. |
 | `moreItems`, `moreLabels` | Barkada Nights, `about`, `support`; More, the intro line | The More area's items, top to bottom (each a `section` or a `page`), and the button's and intro's words. Promoting a section means moving its id into `startScreenRows`. |
-| `pages` | `about`, `support` | The reading pages. The key is the page's address (`#about`). `title`, `hint` (the line in the More area) and `emptyText` (shown while the page has no content). |
+| `pages` | `about`, `support` | The reading pages. The key is the page's address (`#about`). `title`, `hint` (the line in the More area), `dataUrl` (its data file) and `emptyText` (shown while the page has no content). `about` also holds the words on that page that come from nowhere else (headings, notes and the buttons). Each section's, switch's and level's own description is its `about` line (`levelAbout` for levels). |
 | `groups` | see `js/config.js` | Large Groups: the setup form's defaults, sizes, age bands and labels, the four modes (name, instruction, help, online line, minutes per group size) and the Think & Pop and Pair Share timers. |
 | `feedback` | the form's prefill link | The Rate link on every card: `formUrl` (the Google Form prefill link, with `cardIdPlaceholder` where the card id goes; empty hides the link everywhere), its words on screen and for screen readers, and the localStorage key for the tick. |
 | `longCardTextCharacters` | 110 | Card text longer than this is set a little smaller (`.card__question--long`) so it fits with the footnote. |
@@ -632,7 +649,7 @@ Edit the `<h1>` and the `start-screen__subtitle` paragraph in `index.html`. Also
 The site is served by GitHub Pages from the `main` branch, root folder.
 
 1. Run `python3 scripts/validate.py`, `python3 scripts/check_style.py` and `python3 scripts/check_contrast.py`.
-2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-12-25.2`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
+2. **Bump the release version.** In `index.html`, replace every `v=…` value (the stylesheet, the import map and the app script; currently `2026-12-25.3`) with a new one, such as today's date. GitHub Pages lets browsers keep files for up to 10 minutes; a new tag makes phones fetch the new CSS and JavaScript straight away instead of mixing old and new files. `check_style.py` fails if the tags don't all match or a file in `js/` is missing from the import map. The data files don't need this: the app asks the server for fresh copies on every load.
 3. Commit and push to `main`.
 4. Wait 1–2 minutes, then refresh <https://lilwheel.github.io/get-to-know/>.
 

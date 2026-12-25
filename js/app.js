@@ -20,6 +20,7 @@ import { playCardChangeFeedback } from './feedback.js';
 import {
   describeMode, groupsCardMatcher, loadGroupsSetup, openGroupsSetup, startCardTimer, stopCardTimer,
 } from './groups.js';
+import { loadJsonFile } from './load-json.js';
 import { closePage, openPage, pageIdFromUrl } from './pages.js';
 import { saveImage } from './save.js';
 import { createShuffler } from './shuffler.js';
@@ -82,6 +83,8 @@ const EMPTY_CARD = {
 };
 
 const session = {
+  // Every card and source, for the About the cards page
+  bank: { questions: [], sources: [] },
   shuffler: null,
   sourcesById: new Map(),
   factsById: new Map(),
@@ -115,27 +118,6 @@ async function loadAllData() {
   ]);
   const allAreLists = [sources, facts, ...cardLists].every(Array.isArray);
   return allAreLists ? { sources, facts, questions: cardLists.flat() } : null;
-}
-
-// Fetch one JSON file and return its contents, with a clear error if it fails.
-async function loadJsonFile(url) {
-  let response;
-  try {
-    // 'no-cache' asks the server whether the file changed (cheap when it hasn't),
-    // so an updated question bank shows up straight after a release.
-    response = await fetch(url, { cache: 'no-cache' });
-  } catch {
-    // fetch itself fails when offline, or when the page is opened as a file.
-    throw new Error(`Couldn't load ${url}. Check your connection, or open the app through a web server.`);
-  }
-  if (!response.ok) {
-    throw new Error(`Couldn't load ${url}. Check that the file exists.`);
-  }
-  try {
-    return await response.json();
-  } catch {
-    throw new Error(`Couldn't read ${url}. Check that it is valid JSON.`);
-  }
 }
 
 // Combine a question with its fact and source into what a card needs to display.
@@ -600,7 +582,7 @@ function showPage(pageId) {
   elements.startScreen.hidden = true;
   elements.cardScreen.hidden = true;
   applyTheme('neutral');
-  openPage(pageId);
+  openPage(pageId, session.bank);
 }
 
 // The address changed: a page link in the More area, the browser's Back or
@@ -1009,6 +991,7 @@ async function startApp() {
     showError(`No questions found. Check ${CONFIG.questionFileUrls.join(', ')}.`);
     return;
   }
+  session.bank = { questions, sources };
   session.sourcesById = new Map(sources.map((source) => [source.id, source]));
   session.factsById = new Map(facts.map((fact) => [fact.id, fact]));
   loadToggles();

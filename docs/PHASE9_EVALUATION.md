@@ -93,3 +93,25 @@ Files touched: P9-1 `config.js`, `app.js`, `index.html`, `styles.css`, new `page
 4. Should the About page mention the research facts? Suggested: one sentence, without listing 70 studies.
 5. Which name should the pages use? Suggested: "Getting to Know", as in the plan.
 6. The list of organisations is needed by P9-4.
+
+## P9-3: are the cards original?
+
+Every card except Barkada Nights (4,221) was compared with the text of the sources by word overlap. Four pages couldn't be read automatically: One Love, TeamBuilding.com, Group Dynamix and one unused source.
+
+- 18 cards are close to a line in a source (80% or more of the words). Nothing else is.
+- 6 are everyday This or That pairs ("Beach or mountains?", "Cats or dogs?"), and 1 (`fri-3-0306`) asks something different.
+- 11 are worth rewording. The first three match word for word. The suggested rewrites pass `validate.py`:
+
+| Card | Now | Suggested |
+| --- | --- | --- |
+| `ice-1-0087` | What was the highlight of your week so far? | Which moment from this week would you happily live again? |
+| `fri-2-0060` | What's something that always makes you laugh, no matter what? | What can make you laugh even on a terrible day? |
+| `grp-pair-0036` | What's the most useful thing you own? | Which thing you own earns its place every single day? |
+| `fri-2-0021` | What's a risk you took that paid off? | When did a gamble turn out better than you'd hoped? |
+| `grp-pair-0034` | What's something you've changed your mind about? | What were you once sure about that you now see differently? |
+| `grp-pair-0069` | What's a fun fact about you that most people here don't know? | What would surprise most people in this room about you? |
+| `date-1-0229` | What kind of music have you been listening to while you work? | What do you play in the background to get through a working day? |
+| `ice-2-0242` | What's the most unexpected thing on your bucket list? | What's on your bucket list that would surprise the people who know you? |
+| `fri-3-0226` | What's the most ambitious thing on your bucket list? | Which dream of yours feels almost too big to say out loud? |
+| `fri-3-0374` | What's the most spontaneous thing you've ever done with friends? | When did you and your friends last drop everything and just go? |
+| `grp-pair-0005` | What's the best advice anyone has ever given you? | Which piece of advice do you still use today, and who gave it to you? |

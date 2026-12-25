@@ -3,12 +3,15 @@
 // Reading pages opened from the homepage's More area. Each has its own
 // address (its id in CONFIG.pages, e.g. "#about"), so it can be linked
 // directly and the browser's Back button works. One page element in
-// index.html is filled in with whichever page is open. js/app.js decides
-// when to show it.
+// index.html is filled in with whichever page is open; its data file
+// loads the first time it opens. js/app.js decides when to show it.
 // ==========================================================
 
+import { buildAboutPage } from './about.js';
 import { CONFIG } from './config.js';
 import { debugLog } from './debug.js';
+import { loadJsonFile } from './load-json.js';
+import { createPanel, createText } from './page-parts.js';
 
 const screenElement = document.getElementById('page-screen');
 const titleElement = document.getElementById('page-title');
@@ -17,6 +20,13 @@ const bodyElement = document.getElementById('page-body');
 // The browser tab's title on the homepage, put back when a page closes.
 const homeDocumentTitle = document.title;
 
+// What turns each page's data file into its content. A page without one
+// shows its emptyText.
+const PAGE_BUILDERS = { about: buildAboutPage };
+
+// The page that is open, or null. Checked after loading, in case it closed.
+let openPageId = null;
+
 // The page an address points to ("…/#about" gives "about"), or null for
 // the homepage and for any address that isn't a page.
 export function pageIdFromUrl(url) {
@@ -24,25 +34,42 @@ export function pageIdFromUrl(url) {
   return Object.hasOwn(CONFIG.pages, id) ? id : null;
 }
 
-// Fill in a page and show it from the top. The heading takes the focus, so
-// keyboards and screen readers start there.
-export function openPage(pageId) {
-  const { title, emptyText } = CONFIG.pages[pageId];
+// Show a page from the top, then fill it in. The heading takes the focus, so
+// keyboards and screen readers start there. bank is {questions, sources}.
+export async function openPage(pageId, bank) {
+  const { title } = CONFIG.pages[pageId];
+  openPageId = pageId;
   titleElement.textContent = title;
-  const emptyElement = document.createElement('p');
-  emptyElement.className = 'page-panel';
-  emptyElement.textContent = emptyText;
-  bodyElement.replaceChildren(emptyElement);
-
+  bodyElement.replaceChildren();
   document.title = `${title} · ${homeDocumentTitle}`;
   screenElement.hidden = false;
   screenElement.parentElement.scrollTop = 0;
   titleElement.focus({ preventScroll: true });
   debugLog('Page opened', { page: pageId });
+
+  const content = await buildContent(pageId, bank);
+  if (openPageId === pageId) {
+    bodyElement.replaceChildren(...content);
+  }
+}
+
+// A page's content, or a panel saying why there is none.
+async function buildContent(pageId, bank) {
+  const { dataUrl, emptyText } = CONFIG.pages[pageId];
+  const buildPage = PAGE_BUILDERS[pageId];
+  if (!buildPage) {
+    return [createPanel(createText(emptyText))];
+  }
+  try {
+    return buildPage(await loadJsonFile(dataUrl), bank);
+  } catch (error) {
+    return [createPanel(createText(error.message))];
+  }
 }
 
 // Hide the page screen.
 export function closePage() {
+  openPageId = null;
   screenElement.hidden = true;
   document.title = homeDocumentTitle;
 }

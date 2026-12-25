@@ -158,8 +158,8 @@ Plan: `PHASE9_PLAN.md` (owner's copy). Evaluation and working notes: `docs/PHASE
 
 - [x] P9-0 — Evaluation (2026-12-25, no code changes)
 - [x] P9-1 — More area (2026-12-25, commit 169dfcb, release 2026-12-25.1): Beta renamed to More; Barkada Nights (Beta sticker kept), About the cards and Support these Meaningful Movements; #about and #support addresses with Back; both pages are empty shells for now
-- [x] P9-2 — Feedback everywhere (2026-12-25, release 2026-12-25.2): ★ Rate link in every card's footnote (Barkada Nights cards get a slim "Original card" footnote, and lose the toolbar button); feedback report grouped by section, with a column-order fallback; FEEDBACK_PROMPT.md covers each section's rules. Tested with a made-up CSV in three wordings
-- [ ] P9-3 — About the cards page
+- [x] P9-2 — Feedback everywhere (2026-12-25, release 2026-12-25.2): ★ Rate link in every card's footnote (Barkada Nights cards get a slim "Original card" footnote, and lose the toolbar button; commit de709e4); feedback report grouped by section, with a column-order fallback; FEEDBACK_PROMPT.md covers each section's rules. Tested with a made-up CSV in three wordings
+- [x] P9-3 — About the cards page (2026-12-25, release 2026-12-25.3): built from data/frameworks.json, sources.json, the card bank and CONFIG; validator checks every framework and used source; two Gottman sources now point to gottman.com. "Questions are original unless stated" is left off until the owner decides on the near-matches in docs/PHASE9_EVALUATION.md
 - [ ] P9-4 — Support these Meaningful Movements page
 - [ ] P9-5 — Accessibility and layout check
 - [ ] P9-6 — Final check and deploy

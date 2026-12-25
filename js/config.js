@@ -26,6 +26,7 @@ export const CONFIG = {
   // The key is the section id used in the data and as the theme name.
   //   name:           shown on the start button and the card screen header
   //   hint:           the line under the name on the start button
+  //   about:          one sentence on who it's for, on the About the cards page
   //   hasPassButton:  show a Pass button on every card (no penalty for using it)
   //   toggles:        the gated switches this section shows, left to right, from
   //                   `toggles` below (empty for none). A toggle only ever works in
@@ -52,6 +53,7 @@ export const CONFIG = {
     groups: {
       name: 'Large Groups',
       hint: 'Warm-up Exercise for the Room',
+      about: 'Warm-ups for a whole room, such as a class, a workshop or a youth group, from age 12. You choose the group size, ages and modes first.',
       hasPassButton: false,
       toggles: [],
       usesLevels: false,
@@ -63,6 +65,7 @@ export const CONFIG = {
     barkada: {
       name: 'Barkada Nights',
       hint: 'Kanal humour for your barkada (18+)',
+      about: 'Filipino barkada humour in Taglish, for adults only. Still in beta, so expect changes.',
       sticker: 'Beta',
       hasPassButton: true,
       toggles: [],
@@ -79,18 +82,21 @@ export const CONFIG = {
     icebreaker: {
       name: 'Icebreaker',
       hint: 'New Connections and First Dates',
+      about: 'For people who have just met, including on a first date.',
       hasPassButton: false,
       toggles: [],
     },
     friends: {
       name: 'Friends & Teammates',
       hint: 'Questions for the Whole Table',
+      about: 'For a table of friends or colleagues, with questions everyone answers and dares you do together.',
       hasPassButton: true,
       toggles: ['party', 'adultWording', 'wayBack'],
     },
     dating: {
       name: 'Dating',
       hint: 'Getting Deeper and Dreaming Together',
+      about: 'For couples who want to know each other better, from daily life to big dreams.',
       hasPassButton: false,
       toggles: ['adult'],
     },
@@ -100,6 +106,7 @@ export const CONFIG = {
   // The choice lives in sessionStorage, so it resets when the tab closes.
   //   label:              the text beside the switch
   //   shortLabel:         the switch's text on narrow cards, where it shrinks to a chip
+  //   about:              what it does, on the About the cards page
   //   cardFlag:           the card field that marks this toggle's cards ("adult",
   //                       "party" or "nostalgic"), or null for a switch that only
   //                       changes wording
@@ -121,6 +128,7 @@ export const CONFIG = {
     adult: {
       label: 'Include 18+ questions',
       shortLabel: '18+',
+      about: "Mixes in questions about desire, needs and boundaries at the Personal and Deep levels. You both confirm you're 18 or older.",
       cardFlag: 'adult',
       storageKey: 'getting-to-know.include-adult',
       confirm: {
@@ -139,6 +147,7 @@ export const CONFIG = {
     party: {
       label: 'Party mode',
       shortLabel: 'Party',
+      about: 'Swaps in bolder questions and dares, some with a sip. Everyone must be of legal drinking age, any sip can be non-alcoholic, and anyone can pass.',
       cardFlag: 'party',
       storageKey: 'getting-to-know.party-mode',
       confirm: {
@@ -161,6 +170,7 @@ export const CONFIG = {
     adultWording: {
       label: 'Include 18+ wording',
       shortLabel: '18+',
+      about: 'Changes the wording on Party cards, such as “drink” instead of “take a sip”. It needs Party mode to be on.',
       cardFlag: null,
       storageKey: 'getting-to-know.adult-wording',
       confirm: {
@@ -183,6 +193,7 @@ export const CONFIG = {
     wayBack: {
       label: 'We go way back',
       shortLabel: 'BFF',
+      about: 'For friends with history: about half the cards become old memories and catch-ups.',
       cardFlag: 'nostalgic',
       storageKey: 'getting-to-know.way-back',
       confirm: {
@@ -215,12 +226,38 @@ export const CONFIG = {
 
   // The reading pages (js/pages.js). The key is also the page's address:
   // "#about". title: its heading; hint: the line under its name in the More
-  // area; emptyText: what it says while it has nothing to show.
+  // area; dataUrl: its data file; emptyText: what it says while it has nothing
+  // to show.
   pages: {
     about: {
       title: 'About the cards',
       hint: 'Where the questions come from',
-      emptyText: "We're still writing this page. Check back soon.",
+      dataUrl: 'data/frameworks.json',
+      // js/about.js builds the page from the data and from the names in this
+      // file. These are the words that come from nowhere else.
+      originsHeading: 'Where the questions come from',
+      originsIntro: 'Each card starts from an idea about how people get to know each other. Some cards also show a “Did you know?” finding, with a link to the study.',
+      featuresHeading: 'How the app works',
+      featureHeadings: {
+        sections: 'Sections',
+        levels: 'Levels',
+        modes: 'Large Groups modes',
+        switches: 'Switches',
+        buttons: 'Buttons and links',
+      },
+      levelsNote: 'Go Deeper and Go Shallower change the level from the next card.',
+      switchesNote: 'Every switch starts off, and turns off again when you close the tab.',
+      onlineAbout: 'For video calls: leaves out the modes where people need to stand up and move.',
+      buttons: [
+        ['Pass', 'Skips a card with no penalty and no questions asked. It is on every card in Friends & Teammates and Barkada Nights; anywhere else, just tap Next.'],
+        ['Show bigger', 'Fills the screen with the question, so the whole table or room can read it.'],
+        ['Save', 'Saves the card as a picture you can share.'],
+        ['Rate', 'Opens a short form in a new tab, where you can tell us to keep, tweak or drop that card.'],
+      ],
+      closingNote: [
+        'Cards are written by the Getting to Know team, inspired by the sources above.',
+        'Loved a card, or think it needs work? Tap ★ Rate on the card to tell us.',
+      ],
     },
     support: {
       title: 'Support these Meaningful Movements',
@@ -389,6 +426,12 @@ export const CONFIG = {
     1: 'Light',
     2: 'Personal',
     3: 'Deep',
+  },
+  // What each level is like, on the About the cards page.
+  levelAbout: {
+    1: 'Easy, quick to answer and good for warming up.',
+    2: 'Stories, habits and what you really think.',
+    3: 'Values, hopes and things you may not say often.',
   },
   lowestLevel: 1,
   deepestLevel: 3,

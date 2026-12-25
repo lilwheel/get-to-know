@@ -1,6 +1,7 @@
 """Validate the question bank, its sources and its facts.
 
-Checks data/sources.json, data/facts.json and data/questions.json and prints:
+Checks data/sources.json, data/facts.json, data/frameworks.json and
+data/questions.json and prints:
   - card counts per section and level (total, 18+, party, nostalgic and
     dares), Large Groups cards per mode and age band, how many party cards
     have Classic wording, and how many cards have a research fact
@@ -16,6 +17,8 @@ Checks data/sources.json, data/facts.json and data/questions.json and prints:
     18+ facts on cards that aren't 18+, party cards whose fact mentions
     drinking, and facts no card uses. A fact is optional: a card shows one
     only where it says something about that card
+  - frameworks without an explanation (or with a very long one), and sources
+    cards use that would be missing from the About the cards page
   - facts repeated on more than MAX_CARDS_PER_FACT cards (listed by count)
   - nostalgic cards ("We go way back") outside Friends, or marked party or 18+
   - Barkada Nights cards ("barkada"): source "original-barkada", never 18+,
@@ -58,6 +61,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS_PATH = PROJECT_ROOT / "data" / "questions.json"
 SOURCES_PATH = PROJECT_ROOT / "data" / "sources.json"
 FACTS_PATH = PROJECT_ROOT / "data" / "facts.json"
+FRAMEWORKS_PATH = PROJECT_ROOT / "data" / "frameworks.json"
 
 # Sections and the id prefix each one uses ("ice-1-0001", "fri-2-0042",
 # "grp-pair-0001").
@@ -112,12 +116,16 @@ NOSTALGIC_SECTIONS = ("friends",)
 QUESTION_FIELDS = ("id", "section", "level", "category", "adult", "type", "party",
                    "nostalgic", "text", "framework", "source_id")
 GROUPS_QUESTION_FIELDS = tuple(f for f in QUESTION_FIELDS if f != "level") + ("mode", "ages")
+# The About the cards page: "id" is the framework text sources and cards use,
+# "name" is what the page calls it.
+FRAMEWORK_FIELDS = ("id", "name", "explanation")
 SOURCE_FIELDS = ("id", "name", "title", "url", "framework")
 # Every fact names its study (citation, title, url) and keeps the exact words
 # it was checked against (evidence), so anyone can re-check it.
 FACT_TEXT_FIELDS = ("id", "text", "citation", "title", "url", "evidence")
 
 MAX_FACT_CHARACTERS = 160              # keeps the footnote short on a phone card
+MAX_EXPLANATION_CHARACTERS = 300       # one or two sentences on the About page
 MAX_CARDS_PER_FACT = 15                # a finding repeated more often stops being read
 NEAR_DUPLICATE_THRESHOLD = 0.8         # word-overlap (Jaccard) similarity
 QUESTION_ID_PATTERN = re.compile(r"^(" + "|".join(SECTION_ID_PREFIX.values()) + r")-([123])-(\d{4})$")
@@ -230,6 +238,43 @@ def check_sources(sources):
         problems.append(f"Duplicate source id: {duplicate_id}")
     for duplicate_url in find_duplicate_values(s.get("url") for s in sources if isinstance(s, dict) and s.get("url")):
         problems.append(f"Duplicate source url: {duplicate_url}")
+    return problems
+
+
+# ----------------------------------------------------------
+# Framework checks (the About the cards page)
+# ----------------------------------------------------------
+
+def check_frameworks(frameworks, sources, questions):
+    """The About page lists a source under its framework if a card cites it, so every
+    framework needs an explanation, and every source a card uses must land on the page."""
+    problems = []
+    for index, framework in enumerate(frameworks):
+        if not isinstance(framework, dict):
+            problems.append(f"framework #{index + 1}: must be an object")
+            continue
+        label = framework["id"] if is_filled_string(framework.get("id")) else f"framework #{index + 1}"
+        for field in FRAMEWORK_FIELDS:
+            if not is_filled_string(framework.get(field)):
+                problems.append(f"{label}: missing or empty '{field}' (frameworks.json)")
+        length = len(framework.get("explanation") or "")
+        if length > MAX_EXPLANATION_CHARACTERS:
+            problems.append(f"{label}: explanation has {length} characters (max {MAX_EXPLANATION_CHARACTERS})")
+    explained = [f.get("id") for f in frameworks if isinstance(f, dict)]
+    for duplicate_id in find_duplicate_values(explained):
+        problems.append(f"Duplicate framework id: {duplicate_id}")
+
+    framework_by_source = {s["id"]: s.get("framework") for s in sources if isinstance(s, dict) and s.get("id")}
+    for framework in sorted(set(filter(is_filled_string, framework_by_source.values())) - set(explained)):
+        problems.append(f"{framework}: in sources.json but has no explanation in frameworks.json")
+    used_sources = {q.get("source_id") for q in questions if isinstance(q, dict)} & set(framework_by_source)
+    for source_id in sorted(used_sources):
+        if framework_by_source[source_id] not in explained:
+            problems.append(f"{source_id}: used by cards but missing from the About the cards page")
+    used_frameworks = {framework_by_source[source_id] for source_id in used_sources}
+    for framework in explained:
+        if is_filled_string(framework) and framework not in used_frameworks:
+            problems.append(f"{framework}: in frameworks.json but no card uses it")
     return problems
 
 
@@ -614,23 +659,25 @@ def print_groups_counts(questions):
 
 
 def main():
-    """Load the three files, run every check, print a report and set the exit code."""
+    """Load the data files, run every check, print a report and set the exit code."""
     if len(sys.argv) > 1:
         questions_paths = [Path(arg).resolve() for arg in sys.argv[1:]]
     else:
         questions_paths = [QUESTIONS_PATH]
     sources = load_json_list(SOURCES_PATH)
     facts = load_json_list(FACTS_PATH)
+    frameworks = load_json_list(FRAMEWORKS_PATH)
     questions = [question for path in questions_paths for question in load_json_list(path)]
     print(f"Checking {', '.join(path.name for path in questions_paths)}")
     sources_by_id = {s["id"]: s for s in sources if isinstance(s, dict) and is_filled_string(s.get("id"))}
     facts_by_id = {f["id"]: f for f in facts if isinstance(f, dict) and is_filled_string(f.get("id"))}
 
-    print(f"Sources: {len(sources)}   Facts: {len(facts)}")
+    print(f"Sources: {len(sources)}   Facts: {len(facts)}   Frameworks: {len(frameworks)}")
     print_counts(questions)
 
     problems = check_sources(sources)
     problems += check_facts(facts)
+    problems += check_frameworks(frameworks, sources, questions)
     problems += check_questions(questions, sources_by_id, facts_by_id)
     problems += check_unused_facts(facts_by_id, questions)
     problems += check_repeated_facts(questions)

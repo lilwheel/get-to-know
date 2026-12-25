@@ -15,16 +15,16 @@
   },
   {
     "id": "gottman-sound-relationship-house-pdf",
-    "name": "Gottman Love Maps",
-    "title": "Love Maps, by The Gottman Institute",
-    "url": "https://static1.squarespace.com/static/57cf7037d2b857215af71cc5/t/63dac6d2b21c760a5887a53f/1675282130310/love-map-questions.pdf",
+    "name": "The Gottman Institute",
+    "title": "What is The Sound Relationship House?",
+    "url": "https://www.gottman.com/blog/what-is-the-sound-relationship-house/",
     "framework": "Gottman: Sound Relationship House"
   },
   {
     "id": "gottman-fondness-admiration",
     "name": "The Gottman Institute",
-    "title": "Build Love Maps: Gottman Method for Stronger Relationships",
-    "url": "https://relationshipsuite.com/enhancing-daily-connection-building-love-maps-and-strengthening-your-relationship-with-the-gottman-method/",
+    "title": "Share Fondness and Admiration",
+    "url": "https://www.gottman.com/blog/share-fondness-and-admiration/",
     "framework": "Gottman: Fondness and Admiration"
   },
   {
@@ -86,7 +86,7 @@
   {
     "id": "rework-team-effectiveness",
     "name": "Google re:Work",
-    "title": "Understand team effectiveness (Google re:Work)",
+    "title": "Understand team effectiveness",
     "url": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness",
     "framework": "Team: Psychological Safety"
   },
@@ -107,56 +107,56 @@
   {
     "id": "ggia-36-questions",
     "name": "Greater Good in Action",
-    "title": "36 Questions for Increasing Closeness (Greater Good in Action)",
+    "title": "36 Questions for Increasing Closeness",
     "url": "https://ggia.berkeley.edu/practice/36_questions_for_increasing_closeness",
     "framework": "Fast Friends"
   },
   {
     "id": "rascl-fast-friends",
     "name": "Berkeley RASCL",
-    "title": "Research Tools: Fast Friends procedure (Berkeley RASCL)",
+    "title": "Research Tools: Fast Friends procedure",
     "url": "https://rascl.studentorg.berkeley.edu/tools.html",
     "framework": "Fast Friends"
   },
   {
     "id": "greatergood-fast-friends",
     "name": "Greater Good",
-    "title": "36 Questions That Can Help Kids Make Friends (Greater Good)",
+    "title": "36 Questions That Can Help Kids Make Friends",
     "url": "https://greatergood.berkeley.edu/article/item/36_questions_that_can_help_kids_make_friends",
     "framework": "Fast Friends"
   },
   {
     "id": "ggie-make-fast-friends",
     "name": "Greater Good in Education",
-    "title": "Make Fast Friends (Greater Good in Education)",
+    "title": "Make Fast Friends",
     "url": "https://ggie.berkeley.edu/practice/make-fast-friends/",
     "framework": "Fast Friends"
   },
   {
     "id": "cornell-group-games",
     "name": "Cornell Team and Leadership Center",
-    "title": "Group Games and Initiatives (Cornell Team and Leadership Center)",
+    "title": "Group Games and Initiatives",
     "url": "https://scl.cornell.edu/sites/scl/files/downloads/basic_page/Group%20Teambuilding%20Games%20and%20Initiatives%20.pdf",
     "framework": "Team Activity"
   },
   {
     "id": "general-sessionlab-icebreakers",
     "name": "SessionLab",
-    "title": "60 engaging icebreakers (SessionLab)",
+    "title": "60 engaging icebreakers",
     "url": "https://www.sessionlab.com/blog/icebreaker-games/",
     "framework": "General"
   },
   {
     "id": "general-atlassian-icebreakers",
     "name": "Atlassian",
-    "title": "7 icebreaker games to help your team build authentic connections (Atlassian)",
+    "title": "7 icebreaker games to help your team build authentic connections",
     "url": "https://www.atlassian.com/blog/teamwork/icebreaker-games-authentic-connections",
     "framework": "General"
   },
   {
     "id": "general-asana-team-games",
     "name": "Asana",
-    "title": "45 Team building games to bring teams together at work (Asana)",
+    "title": "45 Team building games to bring teams together at work",
     "url": "https://asana.com/resources/team-building-games",
     "framework": "General"
   },
@@ -205,7 +205,7 @@
   {
     "id": "kagan-timed-pair-share",
     "name": "PanSIG",
-    "title": "Spencer Kagan's Cooperative Learning Structures (Jane Joritz-Nakagawa)",
+    "title": "Spencer Kagan's Cooperative Learning Structures, by Jane Joritz-Nakagawa",
     "url": "https://pansig.org/publications/pansig/PGL2/HTML/Nakagawa.htm",
     "framework": "Kagan: Structures"
   },
@@ -261,14 +261,14 @@
   {
     "id": "large-group-ucsd",
     "name": "UC San Diego Sixth College",
-    "title": "Activities for Facilitating Introductions",
+    "title": "Icebreakers, Team Building Activities, and Energizers",
     "url": "https://sixth.ucsd.edu/_files/_home/student-life/icebreakers-teambuilding-activities-energizers.pdf",
     "framework": "Large-group facilitation"
   },
   {
     "id": "original-barkada",
     "name": "Original",
-    "title": "Original — Getting to Know Barkada Nights beta",
+    "title": "No outside source",
     "framework": "Original",
     "original": true
   }

@@ -792,6 +792,69 @@ body[data-theme="barkada"] .theme-backdrop[data-theme="barkada"] {
   box-shadow: var(--shadow-hard) var(--color-shadow);
 }
 
+/* A part of the page: more space above than between panels */
+.page-heading {
+  margin: var(--space-small) 0 0;
+  font-family: var(--font-family-display);
+  font-weight: normal;
+  font-size: var(--font-size-section-name);
+  line-height: var(--line-height-heading);
+}
+
+.page-panel__title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: normal;
+  font-size: var(--font-size-section-name-split);
+  line-height: var(--line-height-heading);
+}
+
+.page-panel__meta {
+  margin: var(--space-xsmall) 0 0;
+  font-size: var(--font-size-footnote);
+  color: var(--color-text-muted);
+}
+
+.page-text {
+  margin: 0;
+}
+
+.page-panel > * + .page-text {
+  margin-top: var(--space-small);
+}
+
+.page-links {
+  margin: var(--space-small) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each link is a full-width row, tall enough to tap */
+.page-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target-small);
+  padding-block: var(--space-xsmall);
+  color: var(--color-link);
+  font-weight: var(--font-weight-bold);
+}
+
+.page-definitions {
+  margin: var(--space-small) 0 0;
+}
+
+.page-definitions dt {
+  font-weight: var(--font-weight-bold);
+}
+
+.page-definitions dd {
+  margin: 0;
+}
+
+.page-definitions dd + dt {
+  margin-top: var(--space-small);
+}
+
 /* The title takes the focus when a page opens, only so that keyboards and
    screen readers start there; it isn't a control, so it shows no ring */
 #page-title:focus {
