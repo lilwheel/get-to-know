@@ -643,13 +643,21 @@ If saved data is unreadable (edited by hand, or from an old version), `loadPlace
 2. Add it to `data/sources.json` with a unique `id`, a short `name` and the right `framework`.
 3. Point questions to it with `source_id`, using the same `framework`. Run `validate.py`.
 
+**Change a framework's explanation (About the cards)**
+Edit its `explanation` in `data/frameworks.json` and run `validate.py`. A source with a new framework needs a new entry there first. See [Framework format](#framework-format-dataframeworksjson).
+
+**Add an organisation (Support these Meaningful Movements)**
+1. Open its link and check that it loads and is the organisation's official page.
+2. Add it to `data/movements.json`. See [Movement format](#movement-format-datamovementsjson).
+3. Run `validate.py`.
+
 **Change a colour**
 1. Change the palette value or role in `css/styles.css`.
 2. Run `python3 scripts/check_contrast.py`. Every line must say PASS.
 
 **Add a section**
-1. Add an entry to `CONFIG.sections` in `js/config.js`. Its key is the section id used in the data (for example `"family"`). Then add the id to `CONFIG.startScreenRows` (or `CONFIG.moreItems`), or it gets no button.
-2. Add the id and its id prefix to `SECTION_ID_PREFIX` in `scripts/validate.py`, and to `LEVELLED_SECTIONS` if it has levels (so the counts table shows it).
+1. Add an entry to `CONFIG.sections` in `js/config.js`. Its key is the section id used in the data (for example `"family"`). Give it an `about` line too, for the About the cards page. Then add the id to `CONFIG.startScreenRows` (or `CONFIG.moreItems`), or it gets no button.
+2. Add its id prefix, name and level names to `SECTIONS` in `scripts/ingest_feedback.py`, and add the id and its id prefix to `SECTION_ID_PREFIX` in `scripts/validate.py`, and to `LEVELLED_SECTIONS` if it has levels (so the counts table shows it).
 3. Give it a theme: a `[data-theme="family"]` block of colour roles in `css/styles.css`, a background layer `<div class="theme-backdrop" data-theme="family">` in `index.html`, and a matching line in the `body[data-theme=…] .theme-backdrop[…]` list in the CSS. Add `"family"` to `THEMES` in `scripts/check_contrast.py` and run it.
 4. Add its cards and run `validate.py`.
 
